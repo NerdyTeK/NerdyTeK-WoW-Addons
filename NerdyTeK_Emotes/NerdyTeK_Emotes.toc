@@ -3,6 +3,7 @@
 ## Notes: Every emote the game has, on a wheel, a bar, or in a searchable window. Chains, favourites and your own lines. Made by TeK / NerdyTeK.
 ## Author: TeK / NerdyTeK
 ## Version: 1.5.2
+## X-Curse-Project-ID: 1845600
 ## SavedVariables: NerdyTeKEmotesDB
 ## IconTexture: Interface\AddOns\NerdyTeK_Emotes\Media\icon
 ## AddonCompartmentFunc: NerdyTeKEmotes_OnCompartmentClick
