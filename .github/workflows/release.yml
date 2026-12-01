@@ -1,0 +1,51 @@
+# Builds the addon zips and publishes a GitHub release whenever a tag named release-... is pushed.
+# The zips are made from the folders in this repository, so the release always matches the code.
+name: Release
+
+on:
+  push:
+    tags: ["release-*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip each addon, and all four together
+        run: |
+          mkdir -p dist
+          : > dist/versions.md
+          for d in NerdyTeK_Alerts NerdyTeK_Emotes NerdyTeK_Journal NerdyTeK_FlightGames; do
+            v=$(grep -m1 '^## Version:' "$d/$d.toc" | sed 's/## Version:[[:space:]]*//' | tr -d '\r')
+            zip -qr "dist/$d-$v.zip" "$d"
+            echo "| $d | $v |" >> dist/versions.md
+          done
+          zip -qr dist/NerdyTeK-all-four.zip NerdyTeK_Alerts NerdyTeK_Emotes NerdyTeK_Journal NerdyTeK_FlightGames
+
+      - name: Write the release notes
+        run: |
+          {
+            echo "NerdyTeK addons for World of Warcraft: Forever (client 1.60, interface 16001)."
+            echo
+            echo "| Addon | Version |"
+            echo "|---|---|"
+            cat dist/versions.md
+            echo
+            echo "**NerdyTeK-all-four.zip** has all four."
+            echo
+            echo "**Install:** close the game, unzip, and put each \`NerdyTeK_...\` folder into \`World of Warcraft\\_forever_\\Interface\\AddOns\`. Then click the TeK coin on your minimap."
+            echo
+            echo "Free to use and share. All rights reserved by TeK (NerdyTeK)."
+          } > dist/notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --title "NerdyTeK addons - ${GITHUB_REF_NAME#release-}" \
+            --notes-file dist/notes.md
