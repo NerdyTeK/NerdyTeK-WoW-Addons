@@ -1,8 +1,10 @@
-# Builds the addon zips and publishes a GitHub release whenever a tag named release-... is pushed.
+# Builds the addon zips and publishes a GitHub release.
+# Start it from the Actions tab: Release -> Run workflow (or by pushing a tag named release-...).
 # The zips are made from the folders in this repository, so the release always matches the code.
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags: ["release-*"]
 
@@ -46,6 +48,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.zip \
-            --title "NerdyTeK addons - ${GITHUB_REF_NAME#release-}" \
+          # a tag push names the release; the Run workflow button names it after today (and the time, if
+          # there is already one today)
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then tag="$GITHUB_REF_NAME"; else tag="release-$(date -u +%Y-%m-%d)"; fi
+          if gh release view "$tag" >/dev/null 2>&1; then tag="$tag-$(date -u +%H%M)"; fi
+          gh release create "$tag" dist/*.zip --target "$GITHUB_SHA" \
+            --title "NerdyTeK addons - ${tag#release-}" \
             --notes-file dist/notes.md
