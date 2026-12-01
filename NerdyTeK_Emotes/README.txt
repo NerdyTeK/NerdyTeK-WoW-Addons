@@ -1,68 +1,240 @@
-NerdyTeK Emotes  v1.5.2          made by TeK / NerdyTeK
-=======================================================
-FOR WORLD OF WARCRAFT: FOREVER ONLY. Not made or tested for retail, Classic or any other version.
+﻿NerdyTeK Emotes
+============================================================
 
-Every emote the game has, on a wheel, a bar, or in a searchable window. Favourites, chains and your
-own lines. Nothing to memorise.
+Version 1.5.3 · made by TeK (NerdyTeK)
 
-THREE WAYS TO USE IT
-  THE WHEEL      hold your key, flick the mouse at the one you want, let go. Letting go in the middle
-                 picks nothing. The mouse wheel turns the pages: 12 slots becomes 36. The middle shows
-                 who you are targeting.
-  THE BAR        a row of buttons for your top favourites, always on screen (off until you turn it on).
-  THE WINDOW     drawers down the side, a search box, a row per emote. Set favourites and build chains.
-  FROM CHAT      /tem dance. Part of the name is enough.
+For World of Warcraft: Forever only (client 1.60, interface 16001). Not made or tested for retail,
+Classic or any other version.
 
-FAVOURITES fill the wheel and the bar in the order you set. With none set, the wheel fills itself from
-what you use most, so it is useful on day one.
+Every emote the game has, on a wheel, a little button, a bar or in a searchable window. Favourites,
+chains of emotes and your own emote lines. Nothing to memorise.
 
-CHAINS are several emotes in a row with a pause between them: wave, bow, smile. A chain always stops
-when a fight starts.
+The list comes straight from your game, so it is right for your client and your language, with
+nothing missing and nothing your server does not have.
 
-YOUR OWN WORDS: the box at the bottom sends any line as an emote: "looks around nervously".
-
-  /tem                     the window
-  /tem wheel               the wheel, without a key (set a key in the game's Key Bindings)
-  /tem bar on|off          the favourites bar
-  /tem chain add hello wave bow smile     build a chain, then /tem chain hello
-  /tem guide  /  /tem tour   the help book, and a short tour
-  /tem help                every command
-
-=======================================================
 INSTALL
-=======================================================
-  1. Close the game.
-  2. Unzip. Put the folder (NerdyTeK_Emotes) into
-       World of Warcraft\_forever_\Interface\AddOns
-  3. Start the game. At the character screen, AddOns (bottom left) should list it, ticked.
-  If it says "out of date", tick "Load out of date AddOns" once.
+-------
 
-=======================================================
-THE NERDYTEK MENU  -  ONE COIN FOR ALL OF THEM
-=======================================================
-  Every NerdyTeK addon puts a TeK coin on the edge of the minimap. With more than one installed you
-  get ONE coin, not one each: click it for a menu with a row per addon, what it is doing right now,
-  and an Open button. Right-click or Shift-click goes straight to this addon.
+You only do this once. Updating is the same steps (see below).
 
-  Eight looks, shared by every NerdyTeK addon: Horde, Alliance, Forsaken, Goblin, Void, Forest, Frost
-  and Graphite. Change it in one and the others follow.
+  1. Close the game completely. Addons are only read when the game starts.
+  2. Download the zip from GitHub (https://github.com/NerdyTeK/NerdyTeK/releases/latest) or the
+     addon's CurseForge page.
+  3. Unzip it. On Windows: right-click the zip, choose Extract All, then Extract.
+  4. Find your AddOns folder. Open the folder you installed WoW Forever in, then go into _forever_ →
+     Interface → AddOns. No AddOns folder inside Interface? Make one: right-click, New → Folder,
+     name it AddOns.
+  5. Move the NerdyTeK_Emotes folder into AddOns. Check it went in right: you should be able to open
+     AddOns\NerdyTeK_Emotes\ and see NerdyTeK_Emotes.toc straight away. If you see another
+     NerdyTeK_Emotes folder inside instead, move that inner one up into AddOns. That doubled folder
+     is the most common reason an addon does not show up.
+  6. Start the game. On the character screen, click AddOns (bottom left) and check NerdyTeK Emotes
+     is ticked. If it says out of date, tick Load out of date AddOns once.
+  7. Log in. A short setup opens the first time. After that, look for the TeK coin on the edge of
+     your minimap.
 
-  Every setting is in a menu, with a tooltip that says what it does. Typing is optional.
+UPDATING
+--------
 
-=======================================================
+Close the game, then do steps 2 to 5 again. When Windows asks, choose Replace the files. Your
+settings are kept: they live in your WTF folder, not in the addon folder.
+
+REMOVING IT
+-----------
+
+Close the game and delete the NerdyTeK_Emotes folder from AddOns. Nothing else on your computer is
+touched.
+
+THE FIRST TIME YOU LOG IN
+-------------------------
+
+A short setup opens by itself. It asks a few questions, can fill your favourites with a sensible
+starting set, and shows you the wheel. You can run it again from the settings (Run the setup) or
+with /tem setup.
+
+FIVE WAYS TO SEND AN EMOTE
+--------------------------
+
+1. The wheel:
+
+  1. Set a key for it, once: open the game's Key Bindings, find the NerdyTeK Emotes section and give
+     Hold for the emote wheel a key.
+  2. Hold the key, move the mouse towards the emote you want, and let go.
+
+  - Letting go near the middle picks nothing, so you can always back out.
+  - Scroll the mouse wheel while it is open to turn the page (more rings of emotes).
+  - No key? Type /tem wheel and click a slice instead. Clicking always works.
+  - It also closes with Escape, a click anywhere else, or by itself after ten seconds.
+  - The middle shows the name of who you are targeting.
+
+2. The little button:
+
+A small round NerdyTeK button you can drag anywhere on your screen. On by default. Left-click it for
+the full list, right-click it for the wheel.
+
+3. The bar:
+
+A row of buttons for your top favourites, always on screen. Off until you turn it on in the settings
+(The bar). Press Move the bar to drag it, then press it again to lock it.
+
+4. The window:
+
+Type /tem, click the little button, or click the TeK coin (with other NerdyTeK addons: Emotes → Open
+in the menu). The window has:
+
+  - Drawers down the left side: Favourites, Recent, Greet, Mood, Fun, Dance, Rude, Combat, Other,
+    and Everything.
+  - A search box: type part of a name.
+  - A row per emote. Click it to do it. The dot on the right of a row makes it a favourite.
+  - A Chains drawer under the others, and a box for your own emote line at the bottom of the window.
+  - The gear button switches to the settings and back.
+
+5. From chat:
+
+/tem dance. Part of the name is enough.
+
+FAVOURITES
+----------
+
+Favourites fill the wheel and the bar in the order you added them: slot one is straight up, then
+clockwise. To change the order, click the dots to take favourites off, then add them back in the
+order you want.
+
+With no favourites set, the wheel fills itself from what you use most, so it is useful from day one.
+/tem suggest fills your favourites with a starting set.
+
+CHAINS
+------
+
+A chain is a few emotes in a row with a pause between them, like wave, bow, smile.
+
+  - Make one: /tem chain add hello wave bow smile makes a chain called hello.
+  - Run it: click it in the Chains drawer, or type /tem chain hello.
+  - Stop it: the Stop the chain button or /tem stop. A chain also stops by itself when a fight
+    starts.
+  - Delete it: /tem chain remove hello.
+  - The pause between steps: Pause in a chain in the settings.
+
+Up to eight steps per chain and twelve chains.
+
+YOUR OWN EMOTE LINE
+-------------------
+
+Type anything in the box at the bottom of the window and press Enter. looks around nervously shows
+as YourName looks around nervously, exactly like /e. /tem e <words> does the same from chat.
+
+SETTINGS
+--------
+
+Press the gear in the window.
+
+  The wheel                     Use the wheel at all.
+  Slots on the wheel            How many emotes go round the ring.
+  Pages                         How many rings. The mouse wheel turns them.
+  Show your target              Their name in the middle of the wheel.
+  The little button / Little button size
+      Show the round button, and how big it is.
+  Pause in a chain              Seconds between the steps of a chain.
+  The bar / Buttons on the bar  Show the favourites bar, and how many buttons it has.
+  Most used first               The emotes you use most go to the top of each drawer.
+  Ask before a rude one         A check before a rude emote is sent. /tem yes sends it.
+  Minimap button                The TeK coin.
+  Share the look                Use the same theme as your other NerdyTeK addons.
+  Theme                         Eight looks.
+
+LIVING WITH OTHER ADDONS
+------------------------
+
+Another emote wheel is the only real clash, and only over the key. Give the key to one of them and
+use the other from its slash command. Roleplay profile addons sit happily beside this one, and
+addons that play a sound when an emote happens work together with it. /tem conflicts lists what you
+have loaded.
+
+EVERY COMMAND
+-------------
+
+Typing is optional: everything is also in the window and the settings.
+
+  /tem                          open or close the emote window
+  /tem <name>                   do that emote (e.g. /tem dance). Part of the name is enough.
+  /tem wheel                    open the wheel without a keybind (click one, or press Escape)
+  /tem bar on|off               the row of favourite buttons
+  /tem move                     unlock the bar so you can drag it (type it again to lock)
+  /tem lock                     lock the bar where it is
+  /tem fav <name>               add or remove a favourite
+  /tem favs                     list your favourites in order
+  /tem suggest                  fill your favourites with a sensible starting set
+  /tem chain add <name> <a> <b> ...
+      build a chain, e.g. /tem chain add hello wave bow smile
+  /tem chain remove <name>      delete one
+  /tem chain <name>             run one
+  /tem stop                     stop a running chain
+  /tem e <words>                send your own emote line, the same as /e
+  /tem yes                      do the rude one it just asked you about
+  /tem setup                    run the first-time setup again
+  /tem guide                    the help book: what everything does, in plain words
+  /tem tour                     a short walk round the addon
+  /tem theme <name>             horde, alliance, forsaken, goblin, void, forest, frost, graphite
+  /tem minimap [reset]          show / hide the minimap coin, or move it to a free spot
+  /tem safe on|off              switch every part of me off, to find out if a problem is me or
+                                another addon
+  /tem conflicts                how I sit next to your other addons
+  /tem status                   is it working? what the game is telling me
+  /tem report                   a block of text to copy into a bug report
+  /tem reset                    put the look back to the start (your favourites and chains are kept)
+  /tem help                     this list
+
+THE TEK COIN AND THE NERDYTEK MENU
+----------------------------------
+
+Every NerdyTeK addon uses a TeK coin on the edge of the minimap.
+
+  - One NerdyTeK addon installed: the coin opens it.
+  - Two or more: you get one coin for all of them, not one each. Click it for the NerdyTeK menu: a
+    row per addon, what it is doing right now, an Open button and its most used buttons. Right-click
+    or Shift-click the coin to go straight to NerdyTeK Emotes.
+  - Moving the coin: drag it round the edge of the minimap.
+  - Looks: eight themes shared by every NerdyTeK addon (Horde, Alliance, Forsaken, Goblin, Void,
+    Forest, Frost, Graphite). Change it at the bottom of the NerdyTeK menu and every addon follows.
+  - A red number on the coin means something is actually wrong. Click the coin to see what, with a
+    button to copy it. No number means nothing is wrong.
+
+Every setting is in a menu, and every button has a tooltip that says what it does. Typing commands
+is optional.
+
 WHAT IT NEVER DOES
-=======================================================
-  It never plays the game for you: nothing is cast, moved, bought, sold or pressed on your behalf.
-  It never changes a game setting, never replaces or wraps another addon's code, and never sends
-  anything anywhere. It stays out of your way in combat.
+------------------
 
-=======================================================
-IF SOMETHING GOES WRONG
-=======================================================
-  /nt errors     every error from every NerdyTeK addon, in one box to copy
-  /nt report     everything about your setup, in one box to copy
-  /tem report        the same for this addon only
-  /tem safe on         switch every part of this addon off, to find out if a problem is this addon or another
-  Copy the box and paste it into a bug report where you downloaded the addon.
+It never plays the game for you: nothing is cast, moved, bought, sold or pressed on your behalf. It
+never changes a game setting, never replaces or wraps the game's code or another addon's, and never
+sends anything anywhere. It stays out of your way in combat.
 
-  Only for World of Warcraft: Forever (client 1.60, interface 16001). Not made or tested for retail or Classic.
+FOUND A BUG? HAVE AN IDEA?
+--------------------------
+
+Report it here: github.com/NerdyTeK/NerdyTeK/issues/new/choose
+(https://github.com/NerdyTeK/NerdyTeK/issues/new/choose) (the Issues link on CurseForge goes to the
+same place). You need a free GitHub account. Pick Report a bug or Suggest an idea and fill in the
+boxes.
+
+The most useful thing you can add is the /nt report box:
+
+  1. In the game, type /nt report.
+  2. Click in the box, press Ctrl+A, then Ctrl+C.
+  3. Paste it into the report.
+
+If something showed an error, type /nt errors and paste that box too.
+
+Wondering if this addon is causing a problem? Type /tem safe on to switch every part of it off, and
+/tem safe off to switch it back on. /tem report gives the report for this addon only.
+
+WHICH GAME
+----------
+
+Only for World of Warcraft: Forever (client 1.60, interface 16001). Not made or tested for retail,
+Classic or any other version.
+
+LICENCE
+-------
+
+Free to use and share. All rights reserved by TeK (NerdyTeK).

@@ -7,27 +7,41 @@ Big crit and kill alerts, an emote wheel, a journal that writes your character's
 
 <p align="center"><b>For World of Warcraft: Forever only.</b> Not made or tested for retail, Classic or any other version.</p>
 
-<p align="center"><a href="../../releases/latest"><b>Download the latest release</b></a> · made by TeK</p>
+<p align="center"><a href="../../releases/latest"><b>Download the latest release</b></a> · <a href="../../issues/new/choose"><b>Report a bug</b></a> · made by TeK</p>
 
 ![SUPER CRIT!! from NerdyTeK Alerts](docs/img/supercrit.webp)
 
-| Addon | What it does | Type |
+| Addon (click for the full guide) | What it does | Type |
 |---|---|---|
-| [**NerdyTeK Alerts**](#nerdytek-alerts) | Three tiers of crit alert, interrupt warnings, PvP kill streaks | `/ta` |
-| [**NerdyTeK Emotes**](#nerdytek-emotes) | Every emote on a wheel, a bar or a searchable window | `/tem` |
-| [**NerdyTeK Journal**](#nerdytek-journal) | Your character's story, written down while you play | `/jn` |
-| [**NerdyTeK Flight Games**](#nerdytek-flight-games) | Eight arcade games and a pretend-chips casino for flight paths | `/fg` |
+| [**NerdyTeK Alerts**](NerdyTeK_Alerts/README.md) | Three tiers of crit alert, interrupt warnings, PvP kill streaks | `/ta` |
+| [**NerdyTeK Emotes**](NerdyTeK_Emotes/README.md) | Every emote on a wheel, a bar or a searchable window | `/tem` |
+| [**NerdyTeK Journal**](NerdyTeK_Journal/README.md) | Your character's story, written down while you play | `/jn` |
+| [**NerdyTeK Flight Games**](NerdyTeK_FlightGames/README.md) | Eight arcade games and a pretend-chips casino for flight paths | `/fg` |
 
 Every setting is in a menu, with a tooltip that says what it does. Typing is optional.
 
 ## Install
 
-1. Close the game.
-2. Download a zip from [Releases](../../releases/latest) and unzip it.
-3. Put each `NerdyTeK_…` folder into `World of Warcraft\_forever_\Interface\AddOns`.
-4. Start the game and click the TeK coin on your minimap.
+1. **Close the game.**
+2. **Download** a zip from [Releases](../../releases/latest) (or CurseForge) and unzip it
+   (right-click → **Extract All**).
+3. **Move each `NerdyTeK_…` folder** into your WoW Forever folder's `_forever_\Interface\AddOns`.
+   Open the folder you moved: you should see its `.toc` file straight away, not another folder with the same name.
+4. **Start the game**, check the addon is ticked under **AddOns** on the character screen, and log in.
+5. A short setup opens the first time. After that, **click the TeK coin** on your minimap.
+
+**Updating:** the same steps, and choose **Replace the files**. Your settings are kept.
+
+Every addon has a **full guide**: every setting, every command, and fixes for the usual problems.
+It is in the addon's folder as `README.txt`, and linked in the table above.
 
 **Only for World of Warcraft: Forever** (client 1.60, interface 16001). Not made or tested for retail or Classic.
+
+## Found a bug? Have an idea?
+
+[**Open a report**](../../issues/new/choose) and pick **Report a bug** or **Suggest an idea**. The form asks for
+everything needed to fix it. The most useful part is the **/nt report** box: in the game type `/nt report`,
+click in the box, press **Ctrl+A** then **Ctrl+C**, and paste it into the form.
 
 ---
 
@@ -44,6 +58,9 @@ Big, clear alerts for the moments that matter in a fight.
 <img src="docs/img/bigcrit.webp" width="49%" alt="BIG CRIT"> <img src="docs/img/killstreak.webp" width="49%" alt="TRIPLE KILL">
 <img src="docs/img/interrupt.webp" width="49%" alt="Interrupt warning"> <img src="docs/img/alerts_window.webp" width="30%" alt="Alerts settings">
 
+**[Read the full guide →](NerdyTeK_Alerts/README.md)**
+
+
 ## NerdyTeK Emotes
 
 Every emote the game has, without memorising a single one.
@@ -54,6 +71,9 @@ Every emote the game has, without memorising a single one.
 - **Your own words.** Type any line and it goes out as an emote.
 
 <img src="docs/img/em_wheel.webp" width="49%" alt="The emote wheel"> <img src="docs/img/em_window.webp" width="49%" alt="The emote window">
+
+**[Read the full guide →](NerdyTeK_Emotes/README.md)**
+
 
 ## NerdyTeK Journal
 
@@ -66,6 +86,9 @@ Your character's story, written down while you play.
 
 <img src="docs/img/journal.webp" width="70%" alt="The journal timeline (sample story)">
 
+**[Read the full guide →](NerdyTeK_Journal/README.md)**
+
+
 ## NerdyTeK Flight Games
 
 Something to do on a long flight path. Mouse only. It offers itself once you've been flying a while and closes the moment you land or a fight starts.
@@ -76,6 +99,8 @@ Something to do on a long flight path. Mouse only. It offers itself once you've 
 <img src="docs/img/casino.webp" width="49%" alt="The casino room"> <img src="docs/img/roulette.webp" width="49%" alt="Roulette">
 <img src="docs/img/blackjack.webp" width="49%" alt="Blackjack"> <img src="docs/img/arcade.webp" width="49%" alt="The arcade">
 
+**[Read the full guide →](NerdyTeK_FlightGames/README.md)**
+
 ---
 
 ## Also by TeK
@@ -85,10 +110,6 @@ Something to do on a long flight path. Mouse only. It offers itself once you've 
 ## What they never do
 
 Nothing is ever cast, moved, bought or pressed for you. No game setting is changed, no other addon's code is replaced or wrapped, and nothing is sent anywhere.
-
-## Found a problem?
-
-Type `/nt errors` in the game. It gathers every error from every NerdyTeK addon into one box. Copy it into a new [issue](../../issues) here.
 
 ## Licence
 

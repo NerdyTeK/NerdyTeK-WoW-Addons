@@ -12,7 +12,7 @@
 
 local ADDON, A = ...
 A.name = ADDON
-A.version = "2.2.0"
+A.version = "2.2.1"
 NerdyTeKFlightGames = A
 
 local PREFIX = "|cffffd133NerdyTeK Flight Games|r: "

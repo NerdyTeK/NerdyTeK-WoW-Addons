@@ -11,6 +11,7 @@ local function Bool(v) return v and "on" or "off" end
 local HELP = {
   { "/ta", "open or close the settings window" },
   { "/ta crit on|off", "the big crit alert" },
+  { "/ta best", "the biggest crit it has seen you land, and the number that would suit you" },
   { "/ta threshold <number>", "the crit damage the alert starts at (e.g. /ta threshold 7500)" },
   { "/ta interrupt on|off", "the interrupt alert" },
   { "/ta mode list|boss|all", "which casts alert: my list only, list + bosses, or every interruptible cast" },
@@ -60,6 +61,12 @@ function A:RunCommand(input)
     local ok, why = A:Set("critThreshold", (rest:gsub(",", "")))
     if not ok then A.Say("type a number, like /ta threshold 7500. (" .. tostring(why) .. ")") return true end
     A.Say("big crit alert starts at " .. A.Display.Commas(A:Get("critThreshold")) .. " damage.")
+    return true
+  elseif cmd == "best" then
+    local best = tonumber(A:Get("critBest")) or 0
+    if best <= 0 then A.Say("no crit of yours seen yet. Land a few, then try again.") return true end
+    A.Say("your biggest crit so far: " .. A.Display.Commas(math.floor(best)) .. ". Three quarters of that is " ..
+      A.Display.Commas(math.floor(best * 0.75)) .. ": /ta threshold " .. math.floor(best * 0.75) .. " uses it.")
     return true
   elseif cmd == "mode" then
     local ok = A:Set("intMode", rest)

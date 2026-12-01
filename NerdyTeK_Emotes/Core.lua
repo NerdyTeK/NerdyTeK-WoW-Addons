@@ -18,7 +18,7 @@
 
 local ADDON, A = ...
 A.name = ADDON
-A.version = "1.5.2"
+A.version = "1.5.3"
 NerdyTeKEmotes = A
 
 local PREFIX = "|cffffd133NerdyTeK Emotes|r: "

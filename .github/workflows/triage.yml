@@ -1,0 +1,69 @@
+# Sorts new bug reports and ideas: labels each one with its addon, and asks for the /nt report box when it
+# is missing. Anything that did not come through the forms is asked to use them and closed.
+name: Sort new issues
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  sort:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label and check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          ev="$GITHUB_EVENT_PATH"
+          n=$(jq -r .issue.number "$ev")
+          author=$(jq -r .issue.user.login "$ev")
+          owner=$(jq -r .repository.owner.login "$ev")
+          body=$(jq -r '.issue.body // ""' "$ev")
+          action=$(jq -r .action "$ev")
+
+          mk() { gh label create "$1" --color "$2" --description "$3" -R "$REPO" --force >/dev/null 2>&1 || true; }
+          mk bug d73a4a "Something is broken"
+          mk idea a2eeef "A suggestion"
+          mk needs-look fbca04 "Not looked at yet"
+          mk needs-info e99695 "Waiting for the /nt report or more details"
+          mk alerts 1d76db "NerdyTeK Alerts"
+          mk emotes 0e8a16 "NerdyTeK Emotes"
+          mk journal 5319e7 "NerdyTeK Journal"
+          mk flight-games c5def5 "NerdyTeK Flight Games"
+
+          # the text under a form heading ("### Which addon?")
+          section() { printf '%s\n' "$body" | awk -v h="### $1" '$0==h{f=1;next} /^### /{f=0} f' | sed '/^[[:space:]]*$/d'; }
+
+          addon=$(section "Which addon?")
+          if [ -z "$addon" ]; then
+            # not from a form
+            if [ "$author" != "$owner" ] && [ "$action" = "opened" ]; then
+              gh issue comment "$n" -R "$REPO" --body "Thanks! Please use one of the forms so the report has what is needed to fix it: https://github.com/$REPO/issues/new/choose"
+              gh issue close "$n" -R "$REPO" --reason "not planned"
+            fi
+            exit 0
+          fi
+
+          case "$addon" in
+            *Alerts*) gh issue edit "$n" -R "$REPO" --add-label alerts ;;
+            *Emotes*) gh issue edit "$n" -R "$REPO" --add-label emotes ;;
+            *Journal*) gh issue edit "$n" -R "$REPO" --add-label journal ;;
+            *Flight*) gh issue edit "$n" -R "$REPO" --add-label flight-games ;;
+          esac
+
+          if printf '%s\n' "$body" | grep -q '^### What went wrong?'; then
+            report=$(section "The /nt report box" | grep -v -E '^```|_No response_' | tr -d '[:space:]')
+            labels=$(jq -r '[.issue.labels[].name] | join(",")' "$ev")
+            if [ ${#report} -lt 40 ]; then
+              if ! echo ",$labels," | grep -q ',needs-info,'; then
+                gh issue edit "$n" -R "$REPO" --add-label needs-info
+                gh issue comment "$n" -R "$REPO" --body "Thanks for the report! To fix it I need the **/nt report** box: in the game type \`/nt report\`, click in the box, press **Ctrl+A** then **Ctrl+C**, and paste it here (edit your report or add a comment)."
+              fi
+            elif echo ",$labels," | grep -q ',needs-info,'; then
+              gh issue edit "$n" -R "$REPO" --remove-label needs-info
+            fi
+          fi

@@ -93,7 +93,7 @@ local function Define()
           GOLD .. "Pairs|r  the memory game. Turn two cards over at a time; matches stay up. No clock: the fewer turns, the higher the score.",
           GOLD .. "Murloc Smash|r  click the murlocs as they pop out of the holes, leave the red bombs alone. Forty seconds.",
           " ",
-          GOLD .. "THE CASINO|r  (its own card on the list of games) - pretend chips only. Your gold is never touched. You start with 1,000 chips, the three games " ..
+          GOLD .. "THE CASINO|r  (its own card on the list of games) - pretend chips only. Your gold is never touched. You start with 1,000 chips, the six games " ..
             "share them, and if you run out the house spots you another 1,000. Pick a chip (10, 25, 100, 500) to set your bet. " ..
             BLUE .. "Cash out|r ends the game: your best is the most chips you walked away with. Leave in the middle of a hand " ..
             "and the bet comes back next time.",

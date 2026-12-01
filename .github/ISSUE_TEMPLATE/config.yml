@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to use the addons (full guides)
+    url: https://github.com/NerdyTeK/NerdyTeK#readme
+    about: Install steps, every setting and every command. Most questions are answered here.

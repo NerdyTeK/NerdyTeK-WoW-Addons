@@ -427,15 +427,20 @@ function O:BuildSettings()
       refreshers[#refreshers + 1] = function() s:SetOn(A:Get(key)) end
     end)
   end
+  -- steps of 0.2 add up to 1.4000000000000001: keep every number to one decimal place
+  local function Tenths(v) return math.floor(v * 10 + 0.5) / 10 end
   local function number(col, label, hint, tip, key, step)
     row(col, label, hint, tip, function(right, y)
-      local plus = K.Button(p, 26, 26, "+", function() A:Set(key, (A:Get(key) or 0) + step) Refresh() end, nil, "More", tip)
+      local plus = K.Button(p, 26, 26, "+", function() A:Set(key, Tenths((A:Get(key) or 0) + step)) Refresh() end, nil, "More", tip)
       plus:SetPoint("TOPRIGHT", p, "TOPLEFT", right, y - 2)
       local val = K.Text(p, K.Font("bold"), COL.gold, "", 40, "CENTER")
       val:SetPoint("RIGHT", plus, "LEFT", -2, 0)
-      local minus = K.Button(p, 26, 26, "-", function() A:Set(key, (A:Get(key) or 0) - step) Refresh() end, nil, "Less", tip)
+      local minus = K.Button(p, 26, 26, "-", function() A:Set(key, Tenths((A:Get(key) or 0) - step)) Refresh() end, nil, "Less", tip)
       minus:SetPoint("RIGHT", val, "LEFT", -2, 0)
-      refreshers[#refreshers + 1] = function() val:SetText(tostring(A:Get(key))) end
+      refreshers[#refreshers + 1] = function()
+        local v = tonumber(A:Get(key)) or 0
+        val:SetText(v == math.floor(v) and tostring(v) or string.format("%.1f", v))
+      end
     end)
   end
 
@@ -448,6 +453,7 @@ function O:BuildSettings()
   toggle(1, "The little button", "Drag it anywhere",
     "A small round icon you can put anywhere on screen. Click it for this window, right-click it for the wheel.", "launcher")
   number(1, "Little button size", "In pixels", "How big the little button is, in pixels.", "launcherSize", 2)
+  number(1, "Pause in a chain", "Seconds between steps", "How long a chain waits between one emote and the next (0.2 to 5 seconds).", "chainGap", 0.2)
 
   toggle(2, "The bar", "Your top favourites",
     "A row of buttons for your first favourites, always on screen. Use Move the bar below to place it.", "bar")

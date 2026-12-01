@@ -6,12 +6,14 @@ local function Bool(v) return v and "on" or "off" end
 local HELP = {
   { "/fg", "open the games (or close them if they are open)" },
   { "/fg pong | bricks | dodge | pegs | snake | gryphon | pairs | whack", "go straight to that game" },
+  { "/fg casino", "the casino: pretend chips only, your gold is never touched" },
+  { "/fg blackjack | poker | plinko | roulette | slots | wheel", "go straight to that casino game" },
   { "/fg settings", "the settings window" },
   { "/fg on | off", "switch the whole addon on or off" },
   { "/fg after <seconds>", "how long you must be flying before it offers a game" },
   { "/fg ask | auto | never", "what it does once a flight is long enough" },
   { "/fg hard easy|normal|hard", "how fast the games are" },
-  { "/fg scores", "your best scores" },
+  { "/fg scores", "your best scores (/fg best works too)" },
   { "/fg theme <name>", "the look, shared with my other addons" },
   { "/fg minimap", "show or hide the minimap coin" },
   { "/fg safe on|off", "switch every part of me off" },
@@ -76,7 +78,7 @@ function A:RunCommand(input)
     if not A:Set("difficulty", rest) then A.Say("type easy, normal or hard.") return true end
     A.Say("difficulty: " .. A:Get("difficulty"))
     return true
-  elseif cmd == "scores" then
+  elseif cmd == "scores" or cmd == "best" then
     A.Say("your best:")
     for _, id in ipairs(A.Games:All()) do
       local b = A:Best(id)

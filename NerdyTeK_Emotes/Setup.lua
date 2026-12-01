@@ -100,8 +100,7 @@ local function Define()
         return Join(
           "Favourites fill the wheel and the bar, " .. BLUE .. "in the order you added them|r. Slot one is " ..
             "straight up, then clockwise.",
-          "In the Favourites drawer each row has a " .. GOLD .. "^|r button to move it earlier, so you can put " ..
-            "the one you use most where your hand already goes.",
+          "To change the order, click the dots to take them off, then add them back in the order you want.",
           GOLD .. "/tem fav <name>|r adds or removes one from chat. " .. GOLD .. "/tem favs|r lists them in order.",
           "With no favourites set, the wheel fills itself from what you use most, so it is useful on day one.")
       end },
@@ -109,12 +108,12 @@ local function Define()
         return Join(
           "A chain is a few emotes with a pause between them.",
           GOLD .. "/tem chain add hello wave bow smile|r  builds one called 'hello'.",
-          GOLD .. "/tem chain hello|r  runs it. They also appear as buttons along the bottom of the window.",
+          GOLD .. "/tem chain hello|r  runs it. They also have a drawer of their own in the window.",
           GOLD .. "/tem chain remove hello|r  deletes it.",
           " ",
           GREEN .. "A chain always stops|r when a fight starts, when you run another, or when you press Stop. " ..
             "Eight steps and twelve chains is the limit, which is more than anyone needs.",
-          "The pause between steps is in Settings.")
+          "The pause between steps is " .. GOLD .. "Pause in a chain|r in Settings.")
       end },
       { title = "Your own words", subtitle = "Custom emote lines", text = function()
         return Join(

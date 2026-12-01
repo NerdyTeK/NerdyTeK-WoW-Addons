@@ -1,6 +1,7 @@
-# Builds the addon zips and publishes a GitHub release.
+# Builds the addon zips, publishes a GitHub release and uploads each addon to CurseForge.
 # Start it from the Actions tab: Release -> Run workflow (or by pushing a tag named release-...).
 # The zips are made from the folders in this repository, so the release always matches the code.
+# "What's new" is the newest entry of CHANGELOG.md. Each addon's README.md is its full guide.
 name: Release
 
 on:
@@ -24,22 +25,37 @@ jobs:
           for d in NerdyTeK_Alerts NerdyTeK_Emotes NerdyTeK_Journal NerdyTeK_FlightGames; do
             v=$(grep -m1 '^## Version:' "$d/$d.toc" | sed 's/## Version:[[:space:]]*//' | tr -d '\r')
             zip -qr "dist/$d-$v.zip" "$d"
-            echo "| $d | $v |" >> dist/versions.md
+            echo "| [$d]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/$d/README.md) | $v |" >> dist/versions.md
           done
           zip -qr dist/NerdyTeK-all-four.zip NerdyTeK_Alerts NerdyTeK_Emotes NerdyTeK_Journal NerdyTeK_FlightGames
 
       - name: Write the release notes
         run: |
+          # the newest CHANGELOG.md entry, without its heading
+          awk '/^## /{n++; if (n==2) exit; next} n==1' CHANGELOG.md > dist/whatsnew.md
           {
-            echo "NerdyTeK addons. **For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail, Classic or any other version."
+            echo "**For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail, Classic or any other version."
             echo
-            echo "| Addon | Version |"
+            echo "## What's new"
+            cat dist/whatsnew.md
+            echo
+            echo "## Downloads"
+            echo
+            echo "| Addon (click for the full guide) | Version |"
             echo "|---|---|"
             cat dist/versions.md
             echo
             echo "**NerdyTeK-all-four.zip** has all four."
             echo
-            echo "**Install:** close the game, unzip, and put each \`NerdyTeK_...\` folder into \`World of Warcraft\\_forever_\\Interface\\AddOns\`. Then click the TeK coin on your minimap."
+            echo "## Install"
+            echo
+            echo "1. Close the game."
+            echo "2. Unzip, and move each \`NerdyTeK_...\` folder into your WoW Forever folder's \`_forever_\\Interface\\AddOns\`."
+            echo "   Open the folder and check you see the \`.toc\` file straight away, not another folder of the same name."
+            echo "3. Start the game, check the addon is ticked under **AddOns** on the character screen, and log in."
+            echo "4. A short setup opens the first time. After that, click the TeK coin on your minimap."
+            echo
+            echo "Updating: the same steps, and choose **Replace the files**. Your settings are kept."
             echo
             echo "Free to use and share. All rights reserved by TeK (NerdyTeK)."
           } > dist/notes.md
@@ -57,33 +73,40 @@ jobs:
             --notes-file dist/notes.md
 
       # CurseForge: each addon's .toc names its project with "## X-Curse-Project-ID:". Needs the repository
-      # secret CF_API_TOKEN (made by TeK, never pasted anywhere else). The game version comes from the
-      # repository variable CF_GAME_VERSIONS (ids, comma separated); until that is set, this step only
-      # prints the game versions CurseForge offers, so the right one can be picked.
+      # secret CF_API_TOKEN (made by TeK, never pasted anywhere else). 17053 = "WoW Forever 1.60.1" on
+      # CurseForge; the repository variable CF_GAME_VERSIONS overrides it (curseforge-versions.yml lists them).
+      # Each file's notes are what's new, then the addon's full guide.
       - name: Upload to CurseForge
         env:
+          GH_TOKEN: ${{ github.token }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CF_GAME_VERSIONS: ${{ vars.CF_GAME_VERSIONS || '17053' }}   # 17053 = WoW Forever 1.60.1
+          CF_GAME_VERSIONS: ${{ vars.CF_GAME_VERSIONS || '17053' }}
         run: |
           if [ -z "$CF_API_TOKEN" ]; then echo "No CF_API_TOKEN secret yet: skipping CurseForge."; exit 0; fi
           api=https://wow.curseforge.com/api
-          if [ -z "$CF_GAME_VERSIONS" ]; then
-            echo "CF_GAME_VERSIONS is not set. Version types:"
-            curl -sS -H "X-Api-Token: $CF_API_TOKEN" "$api/game/version-types" | jq -c '.[] | {id, name, slug}'
-            echo "Versions (newest 60 per type):"
-            curl -sS -H "X-Api-Token: $CF_API_TOKEN" "$api/game/versions" | jq -c 'group_by(.gameVersionTypeID)[] | .[-60:][] | {id, type: .gameVersionTypeID, name}'
-            exit 0
-          fi
           versions=$(echo "$CF_GAME_VERSIONS" | jq -Rc 'split(",") | map(gsub(" "; "") | tonumber)')
+          # an addon whose version was already in the previous release is not uploaded again
+          prev=$(gh release list --limit 2 --json tagName -q '.[1].tagName' 2>/dev/null || true)
+          had=$( [ -n "$prev" ] && gh release view "$prev" --json assets -q '.assets[].name' 2>/dev/null || true)
           fail=0
           for d in NerdyTeK_Alerts NerdyTeK_Emotes NerdyTeK_Journal NerdyTeK_FlightGames; do
             toc="$d/$d.toc"
             id=$(grep -m1 '^## X-Curse-Project-ID:' "$toc" | sed 's/.*:[[:space:]]*//' | tr -d '\r')
             v=$(grep -m1 '^## Version:' "$toc" | sed 's/## Version:[[:space:]]*//' | tr -d '\r')
             if [ -z "$id" ]; then echo "$d: no X-Curse-Project-ID, skipped"; continue; fi
-            meta=$(jq -nc --arg n "$d $v" --argjson gv "$versions" \
-              --arg c "$d $v. For World of Warcraft: Forever only (client 1.60). Not made or tested for retail or Classic. Full notes: https://github.com/${GITHUB_REPOSITORY}/releases" \
-              '{displayName: $n, changelog: $c, changelogType: "text", gameVersions: $gv, releaseType: "release"}')
+            if echo "$had" | grep -qx "$d-$v.zip"; then echo "$d $v: already on CurseForge (same version as $prev), skipped"; continue; fi
+            {
+              echo "**For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail or Classic."
+              echo
+              echo "## What's new"
+              cat dist/whatsnew.md
+              echo
+              echo "---"
+              echo
+              cat "$d/README.md"
+            } > "dist/$d-notes.md"
+            meta=$(jq -nc --arg n "$d $v" --argjson gv "$versions" --rawfile c "dist/$d-notes.md" \
+              '{displayName: $n, changelog: $c, changelogType: "markdown", gameVersions: $gv, releaseType: "release"}')
             code=$(curl -sS -o resp.txt -w '%{http_code}' -H "X-Api-Token: $CF_API_TOKEN" \
               --form-string "metadata=$meta" -F "file=@dist/$d-$v.zip" "$api/projects/$id/upload-file")
             echo "$d $v -> project $id: HTTP $code $(cat resp.txt)"

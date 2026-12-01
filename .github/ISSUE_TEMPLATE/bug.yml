@@ -1,0 +1,66 @@
+name: Report a bug
+description: Something in a NerdyTeK addon is broken or not doing what the guide says.
+title: "[Bug] "
+labels: ["bug", "needs-look"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. A good report gets fixed fast: the **/nt report** box below is the most useful part.
+        **These addons are for World of Warcraft: Forever only.** Reports from retail, Classic or other servers can't be fixed and will be closed.
+  - type: dropdown
+    id: addon
+    attributes:
+      label: Which addon?
+      options:
+        - NerdyTeK Alerts
+        - NerdyTeK Emotes
+        - NerdyTeK Journal
+        - NerdyTeK Flight Games
+        - More than one / not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Addon version
+      description: On the character screen under AddOns, or at the top of the addon's README.txt.
+      placeholder: "e.g. 1.9.2"
+    validations:
+      required: true
+  - type: checkboxes
+    id: game
+    attributes:
+      label: Which game
+      options:
+        - label: I am playing World of Warcraft Forever (client 1.60).
+          required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What happened, and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen
+      description: The steps, if you know them. "It happens every time I fly from Orgrimmar" is fine.
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: textarea
+    id: report
+    attributes:
+      label: The /nt report box
+      description: In the game, type **/nt report**, click in the box, press **Ctrl+A** then **Ctrl+C**, and paste it here. If there were errors, **/nt errors** too.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: A screenshot, other addons you think might be involved, anything that helps.

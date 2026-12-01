@@ -1,0 +1,24 @@
+name: Suggest an idea
+description: Something you would like an addon to do.
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: dropdown
+    id: addon
+    attributes:
+      label: Which addon?
+      options:
+        - NerdyTeK Alerts
+        - NerdyTeK Emotes
+        - NerdyTeK Journal
+        - NerdyTeK Flight Games
+        - A new addon
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What it should do, and when it would help you.
+    validations:
+      required: true
