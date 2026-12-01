@@ -31,7 +31,7 @@ jobs:
       - name: Write the release notes
         run: |
           {
-            echo "NerdyTeK addons for World of Warcraft: Forever (client 1.60, interface 16001)."
+            echo "NerdyTeK addons. **For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail, Classic or any other version."
             echo
             echo "| Addon | Version |"
             echo "|---|---|"
@@ -82,7 +82,7 @@ jobs:
             v=$(grep -m1 '^## Version:' "$toc" | sed 's/## Version:[[:space:]]*//' | tr -d '\r')
             if [ -z "$id" ]; then echo "$d: no X-Curse-Project-ID, skipped"; continue; fi
             meta=$(jq -nc --arg n "$d $v" --argjson gv "$versions" \
-              --arg c "$d $v. Full notes: https://github.com/${GITHUB_REPOSITORY}/releases" \
+              --arg c "$d $v. For World of Warcraft: Forever only (client 1.60). Not made or tested for retail or Classic. Full notes: https://github.com/${GITHUB_REPOSITORY}/releases" \
               '{displayName: $n, changelog: $c, changelogType: "text", gameVersions: $gv, releaseType: "release"}')
             code=$(curl -sS -o resp.txt -w '%{http_code}' -H "X-Api-Token: $CF_API_TOKEN" \
               --form-string "metadata=$meta" -F "file=@dist/$d-$v.zip" "$api/projects/$id/upload-file")

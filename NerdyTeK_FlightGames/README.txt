@@ -1,5 +1,7 @@
 NerdyTeK Flight Games  v2.2.0          made by TeK / NerdyTeK
 ==============================================================
+FOR WORLD OF WARCRAFT: FOREVER ONLY. Not made or tested for retail, Classic or any other version.
+
 Small games for a long flight path. They offer themselves once you have been flying a while, and
 close the moment you land or a fight starts. Mouse only.
 
@@ -60,4 +62,4 @@ IF SOMETHING GOES WRONG
   /fg safe on          switch every part of this addon off, to find out if a problem is this addon or another
   Copy the box and paste it into a bug report where you downloaded the addon.
 
-  Built for World of Warcraft: Forever (client 1.60, interface 16001).
+  Only for World of Warcraft: Forever (client 1.60, interface 16001). Not made or tested for retail or Classic.

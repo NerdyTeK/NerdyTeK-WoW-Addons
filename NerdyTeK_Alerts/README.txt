@@ -1,5 +1,7 @@
 NerdyTeK Alerts  v1.9.1          made by TeK / NerdyTeK
 =======================================================
+FOR WORLD OF WARCRAFT: FOREVER ONLY. Not made or tested for retail, Classic or any other version.
+
 Big, clear alerts for the moments that matter in a fight.
 
   CRIT         a crit over the number you choose: big text in the middle of the screen, a flash, a
@@ -70,4 +72,4 @@ IF SOMETHING GOES WRONG
   /ta safe on          switch every part of this addon off, to find out if a problem is this addon or another
   Copy the box and paste it into a bug report where you downloaded the addon.
 
-  Built for World of Warcraft: Forever (client 1.60, interface 16001).
+  Only for World of Warcraft: Forever (client 1.60, interface 16001). Not made or tested for retail or Classic.

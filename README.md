@@ -5,6 +5,8 @@
 <p align="center">Four free addons that share one look and one coin on your minimap.<br>
 Big crit and kill alerts, an emote wheel, a journal that writes your character's story, and games for long flight paths.</p>
 
+<p align="center"><b>For World of Warcraft: Forever only.</b> Not made or tested for retail, Classic or any other version.</p>
+
 <p align="center"><a href="../../releases/latest"><b>Download the latest release</b></a> · made by TeK</p>
 
 ![SUPER CRIT!! from NerdyTeK Alerts](docs/img/supercrit.webp)
@@ -25,7 +27,7 @@ Every setting is in a menu, with a tooltip that says what it does. Typing is opt
 3. Put each `NerdyTeK_…` folder into `World of Warcraft\_forever_\Interface\AddOns`.
 4. Start the game and click the TeK coin on your minimap.
 
-Built for World of Warcraft: Forever (client 1.60, interface 16001).
+**Only for World of Warcraft: Forever** (client 1.60, interface 16001). Not made or tested for retail or Classic.
 
 ---
 
