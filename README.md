@@ -76,6 +76,10 @@ Something to do on a long flight path. Mouse only. It offers itself once you've 
 
 ---
 
+## Also by TeK
+
+**[NerdyTeK Music](https://github.com/NerdyTeK/NerdyTeK-Music)**: a small now-playing bar for Windows that floats on top of the game, so you can skip songs in Apple Music, Spotify or VLC without tabbing out.
+
 ## What they never do
 
 Nothing is ever cast, moved, bought or pressed for you. No game setting is changed, no other addon's code is replaced or wrapped, and nothing is sent anywhere.
