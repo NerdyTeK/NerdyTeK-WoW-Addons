@@ -1,0 +1,30 @@
+## Interface: 16001
+## Title: |cffff3030NerdyTeK|r |cffffd100Journal|r
+## Notes: Your character's story, written down while you play. Levels, places, dungeons, kills, deaths, professions and the people you met. Made by TeK / NerdyTeK.
+## Author: TeK / NerdyTeK
+## Version: 1.5.0
+## SavedVariables: NerdyTeKJournalDB
+## IconTexture: Interface\AddOns\NerdyTeK_Journal\Media\icon
+## AddonCompartmentFunc: NerdyTeKJournal_OnCompartmentClick
+## Category: NerdyTeK
+## Category-enUS: NerdyTeK
+## Group: NerdyTeK
+## X-Category: Roleplay
+
+Core.lua
+Secret.lua
+Kit.lua
+Guide.lua
+Brand.lua
+Hub.lua
+Bridge.lua
+Log.lua
+Recover.lua
+People.lua
+Stats.lua
+Book.lua
+Minimap.lua
+Compat.lua
+Setup.lua
+Inbox.lua
+Commands.lua

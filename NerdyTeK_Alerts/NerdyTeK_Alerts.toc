@@ -1,0 +1,32 @@
+## Interface: 16001
+## Title: |cffff3030NerdyTeK|r |cffffd100Alerts|r
+## Notes: A big on-screen alert and your own sound for big crits, and an alert when an enemy casts something you should interrupt. Made by TeK / NerdyTeK.
+## Author: TeK / NerdyTeK
+## Version: 1.9.1
+## SavedVariables: NerdyTeKAlertsDB
+## IconTexture: Interface\AddOns\NerdyTeK_Alerts\Media\icon
+## AddonCompartmentFunc: NerdyTeKAlerts_OnCompartmentClick
+## Category: NerdyTeK
+## Category-enUS: NerdyTeK
+## Group: NerdyTeK
+## X-Category: Combat
+
+Core.lua
+Secret.lua
+Kit.lua
+Guide.lua
+Brand.lua
+Hub.lua
+Bridge.lua
+Priority.lua
+Sound.lua
+Display.lua
+Crit.lua
+Kill.lua
+Interrupt.lua
+Options.lua
+Minimap.lua
+Compat.lua
+Setup.lua
+Inbox.lua
+Commands.lua

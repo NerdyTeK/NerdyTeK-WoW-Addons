@@ -1,0 +1,31 @@
+## Interface: 16001
+## Title: |cffff3030NerdyTeK|r |cffffd100Flight Games|r
+## Notes: Something to do on a long flight path. Eight small games, and they close the moment you land. Made by TeK / NerdyTeK.
+## Author: TeK / NerdyTeK
+## Version: 2.2.0
+## SavedVariables: NerdyTeKFlightGamesDB
+## IconTexture: Interface\AddOns\NerdyTeK_FlightGames\Media\icon
+## AddonCompartmentFunc: NerdyTeKFlightGames_OnCompartmentClick
+## Category: NerdyTeK
+## Category-enUS: NerdyTeK
+## Group: NerdyTeK
+## X-Category: Miscellaneous
+Core.lua
+Secret.lua
+Brand.lua
+Hub.lua
+Bridge.lua
+Kit.lua
+Guide.lua
+Engine.lua
+Games.lua
+Casino.lua
+Casino2.lua
+Flight.lua
+Window.lua
+Options.lua
+Minimap.lua
+Compat.lua
+Setup.lua
+Inbox.lua
+Commands.lua

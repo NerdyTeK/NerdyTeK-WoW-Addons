@@ -1,0 +1,12 @@
+NerdyTeK addons
+Copyright (c) 2026 TeK (NerdyTeK). All rights reserved.
+
+You may download, install and use this addon for free, and share the original, unchanged zip file.
+You may not sell it, or publish changed copies of it or of its code as your own, without written
+permission from the author.
+
+The Inter font in the Media folder is by Rasmus Andersson and the Inter project authors, used under
+the SIL Open Font License 1.1 (see Media/Inter-OFL.txt).
+
+World of Warcraft is a trademark of Blizzard Entertainment. This addon is made by a player and is not
+made, supported or endorsed by Blizzard.

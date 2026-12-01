@@ -1,0 +1,34 @@
+-- NerdyTeK - Inbox
+-- THE SAME FILE IS IN EVERY NERDYTEK ADDON. It is a letterbox, and it is meant to be empty.
+--
+-- This is the file Claude replaces to send you something. Empty, it does nothing at all.
+--
+-- When Claude is chasing a bug it writes a letter into ONE of your NerdyTeK addon folders, replacing
+-- this file. On your next /reload the addons read it, run whatever checks it asks for, apply any
+-- setting changes it names, and print one block to send back. Five rounds of "try this, what did it
+-- say" become one reload.
+--
+-- A letter looks like this, and every line of it is readable before you load it:
+--
+--     NerdyTeKShared = NerdyTeKShared or {}
+--     NerdyTeKShared.inbox = {
+--       id    = "2026-11-30-crits",
+--       note  = "Finding out why crits are silent.",
+--       probe = { "client", "crit", "events" },
+--       set   = { alerts = { critThreshold = 1 } },
+--     }
+--
+-- WHAT A LETTER CAN AND CANNOT DO, which is the whole reason it is safe:
+--   * probe  runs named read-only checks and prints what they found
+--   * set    changes settings, and ONLY settings that addon already has, through exactly the same
+--            validation the options window uses. A setting that does not exist, or a value out of
+--            range, is REFUSED and said so out loud, rather than silently doing nothing
+--   * anything else in the file is ignored
+--   * it cannot press a key, move your character, buy anything, or touch another addon
+--
+-- Why the "or {}" below matters: this stub is in all five addons, and the real letter replaces only
+-- one of them. Load order is not fixed, so the stub must never overwrite a letter that is already
+-- there - it only creates the empty table if nothing has put a real one in yet.
+
+NerdyTeKShared = NerdyTeKShared or { version = 1, theme = nil, listeners = {} }
+NerdyTeKShared.inbox = NerdyTeKShared.inbox or {}

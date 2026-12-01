@@ -1,0 +1,31 @@
+## Interface: 16001
+## Title: |cffff3030NerdyTeK|r |cffffd100Emotes|r
+## Notes: Every emote the game has, on a wheel, a bar, or in a searchable window. Chains, favourites and your own lines. Made by TeK / NerdyTeK.
+## Author: TeK / NerdyTeK
+## Version: 1.5.2
+## SavedVariables: NerdyTeKEmotesDB
+## IconTexture: Interface\AddOns\NerdyTeK_Emotes\Media\icon
+## AddonCompartmentFunc: NerdyTeKEmotes_OnCompartmentClick
+## Category: NerdyTeK
+## Category-enUS: NerdyTeK
+## Group: NerdyTeK
+## X-Category: Roleplay
+
+Core.lua
+Secret.lua
+Kit.lua
+Guide.lua
+Brand.lua
+Hub.lua
+Bridge.lua
+Emotes.lua
+Wheel.lua
+Bar.lua
+Launcher.lua
+Chains.lua
+Options.lua
+Minimap.lua
+Compat.lua
+Setup.lua
+Inbox.lua
+Commands.lua

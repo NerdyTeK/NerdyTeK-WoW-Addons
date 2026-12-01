@@ -1,0 +1,14 @@
+<Bindings>
+  <!-- Hold the key to open the wheel, let go to pick. The "up" half is what makes it a hold, and it is
+       why this is a real binding rather than a click: your mouse never has to leave where it is. -->
+  <Binding name="NERDYTEKEMOTES_WHEEL" header="NERDYTEKEMOTES" runOnUp="true">
+    if down then
+      NerdyTeKEmotes.Wheel:Open()
+    else
+      NerdyTeKEmotes.Wheel:Close(true)
+    end
+  </Binding>
+  <Binding name="NERDYTEKEMOTES_WINDOW">
+    NerdyTeKEmotes.Options:Toggle()
+  </Binding>
+</Bindings>
