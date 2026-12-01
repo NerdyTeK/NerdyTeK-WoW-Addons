@@ -9,16 +9,12 @@ body:
         Thanks for taking the time!
         **The easy way:** in the game, type **/nt bug** (or press **Report a bug** in the NerdyTeK menu or an addon's settings). Say what went wrong and it makes a link that opens this form already filled in.
         **These addons are for World of Warcraft: Forever only.** Reports from retail, Classic or other servers can't be fixed and will be closed.
-  - type: dropdown
+  - type: input
     id: addon
     attributes:
       label: Which addon?
-      options:
-        - NerdyTeK Alerts
-        - NerdyTeK Emotes
-        - NerdyTeK Journal
-        - NerdyTeK Flight Games
-        - More than one / not sure
+      description: Alerts, Emotes, Journal or Flight Games (filled in for you when you report from the game).
+      placeholder: "e.g. NerdyTeK Alerts"
     validations:
       required: true
   - type: input
