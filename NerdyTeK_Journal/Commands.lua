@@ -25,6 +25,7 @@ local HELP = {
   { "/jn conflicts", "how I sit next to your other addons" },
   { "/jn status", "is it working? what the game is telling me" },
   { "/jn report", "a block of text to copy into a bug report" },
+  { "/jn bug", "report a bug: say what went wrong, get a link that opens the bug form filled in" },
   { "/jn reset", "put the look back to the start (your book is never touched)" },
   { "/jn help", "this list" },
 }
@@ -178,6 +179,9 @@ function A:RunCommand(input)
     A.Say(A.Log:Status())
     return true
 
+  elseif cmd == "bug" then
+    if A.Hub then A.Hub:BugWindow() end
+    return true
   elseif cmd == "report" then
     A:Report()
     return true

@@ -32,7 +32,8 @@ jobs:
       - name: Write the release notes
         run: |
           # the newest CHANGELOG.md entry, without its heading
-          awk '/^## /{n++; if (n==2) exit; next} n==1' CHANGELOG.md > dist/whatsnew.md
+          if [ -f CHANGELOG.md ]; then awk '/^## /{n++; if (n==2) exit; next} n==1' CHANGELOG.md > dist/whatsnew.md; fi
+          [ -s dist/whatsnew.md ] || echo "- Updates and fixes." > dist/whatsnew.md
           {
             echo "**For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail, Classic or any other version."
             echo

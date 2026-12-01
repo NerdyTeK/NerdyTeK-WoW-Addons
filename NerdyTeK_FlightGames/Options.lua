@@ -197,6 +197,10 @@ function O:Build()
   ToggleRow(c3, "Share the look", "Change the theme here and my other NerdyTeK addons change with it.", "sharelook")
   ToggleRow(c3, "Minimap button", "Off by default: this addon only matters mid-flight.", "minimap")
   NumberRow(c3, "Board size", "1 is normal. Between 0.5 and 2.", "scale", 0.1, 0.5)
+  local bugY = c3:Take(44)
+  local bug = K.Button(c3, 150, 28, "Report a bug", function() if A.Hub then A.Hub:BugWindow() end end, nil,
+    "Report a bug", "Something wrong? Say what in one line and get a link that opens the bug form already filled in. No error codes to copy.")
+  bug:SetPoint("TOPLEFT", c3, "TOPLEFT", 18, bugY - 6)
   place(c3)
 
   local total = 0

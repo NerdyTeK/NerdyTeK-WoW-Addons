@@ -20,6 +20,7 @@ local HELP = {
   { "/fg conflicts", "how I sit next to your other addons" },
   { "/fg status", "am I working? are you flying?" },
   { "/fg report", "a block of text to copy into a bug report" },
+  { "/fg bug", "report a bug: say what went wrong, get a link that opens the bug form filled in" },
   { "/fg reset", "settings back to the start (your scores are kept)" },
   { "/fg setup", "run the first-time setup again" },
   { "/fg guide", "the help book: what everything means, in plain words" },
@@ -121,6 +122,9 @@ function A:RunCommand(input)
     A.Say("a game is " .. (A.Window:IsOpen() and "open" or "not open") .. ", difficulty " .. A:Get("difficulty"))
     if A.Compat:InSafeMode() then A.Say("|cffff5555SAFE MODE IS ON|r - /fg safe off") end
     A.Say("errors caught: " .. #A.errors .. (#A.errors > 0 and " (type /fg report)" or ""))
+    return true
+  elseif cmd == "bug" then
+    if A.Hub then A.Hub:BugWindow() end
     return true
   elseif cmd == "report" then
     A:Report()

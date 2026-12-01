@@ -639,6 +639,10 @@ function O:Build()
     { label = "Setup again", w = 120, fn = function() A:RunCommand("setup") end, tip = "The first-time setup, once more." },
   })
   ButtonRow(c7, {
+    { label = "Report a bug", w = 150, accent = "gold", fn = function() if A.Hub then A.Hub:BugWindow() end end,
+      tip = "Something wrong? Say what in one line and get a link that opens the bug form already filled in. No error codes to copy." },
+  })
+  ButtonRow(c7, {
     { label = "Copy a report", w = 160, accent = "gold", fn = function() A:Report() end,
       tip = "A box of text to copy into a bug report when something is wrong." },
     { label = "Is it working?", w = 140, fn = function() A:RunCommand("status") end, tip = "What the game is telling the addon right now, in chat." },

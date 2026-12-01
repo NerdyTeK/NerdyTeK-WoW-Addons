@@ -151,6 +151,7 @@ Typing is optional: everything is also in the book and its settings.
 | `/jn conflicts` | how I sit next to your other addons |
 | `/jn status` | is it working? what the game is telling me |
 | `/jn report` | a block of text to copy into a bug report |
+| `/jn bug` | report a bug: say what went wrong, get a link that opens the bug form filled in |
 | `/jn reset` | put the look back to the start (your book is never touched) |
 | `/jn help` | this list |
 
@@ -178,20 +179,24 @@ and never sends anything anywhere. It stays out of your way in combat.
 
 ## Found a bug? Have an idea?
 
-**Report it here: [github.com/NerdyTeK/NerdyTeK/issues/new/choose](https://github.com/NerdyTeK/NerdyTeK/issues/new/choose)**
-(the **Issues** link on CurseForge goes to the same place). You need a free GitHub account.
-Pick **Report a bug** or **Suggest an idea** and fill in the boxes.
+**From the game (easiest):**
 
-The most useful thing you can add is the **/nt report** box:
+1. Type **`/nt bug`**, or press **Report a bug** in the NerdyTeK menu or in NerdyTeK Journal's settings.
+2. Pick the addon and say what went wrong in a sentence or two. Press **Make my report link**.
+3. Press **Ctrl+C**, paste the link into your web browser and press **Enter**.
+4. The bug form opens **already filled in**: the addon, its version, your game client, any errors and the
+   other addons you run. Tick the box and press **Submit**.
 
-1. In the game, type **`/nt report`**.
-2. Click in the box, press **Ctrl+A**, then **Ctrl+C**.
-3. Paste it into the report.
+Nothing is sent from the game itself, and you never have to copy error codes. You need a free GitHub account
+to press Submit.
 
-If something showed an error, type **`/nt errors`** and paste that box too.
+**From the web:** [open the bug form](https://github.com/NerdyTeK/NerdyTeK/issues/new/choose) yourself
+(the **Issues** link on CurseForge goes there too). Ideas go through the same page: pick **Suggest an idea**.
+
+**No GitHub account?** Leave a comment on the addon's CurseForge page with what went wrong.
 
 **Wondering if this addon is causing a problem?** Type `/jn safe on` to switch every part of it off, and
-`/jn safe off` to switch it back on. `/jn report` gives the report for this addon only.
+`/jn safe off` to switch it back on.
 
 ## Which game
 

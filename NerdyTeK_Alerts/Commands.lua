@@ -32,6 +32,7 @@ local HELP = {
   { "/ta conflicts", "how I sit next to your other addons" },
   { "/ta safe on|off", "switch every part of me off (to find out whether a problem is me or another addon)" },
   { "/ta report", "a block of text to copy into a bug report" },
+  { "/ta bug", "report a bug: say what went wrong, get a link that opens the bug form filled in" },
   { "/ta reset", "put every setting back to the start" },
   { "/ta setup", "run the first-time setup again" },
   { "/ta guide", "the help book: what everything means, in plain words" },
@@ -192,6 +193,9 @@ function A:RunCommand(input)
     return true
   elseif cmd == "conflicts" then
     A.Compat:Report()
+    return true
+  elseif cmd == "bug" then
+    if A.Hub then A.Hub:BugWindow() end
     return true
   elseif cmd == "report" then
     A:Report()

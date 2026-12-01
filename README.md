@@ -39,11 +39,13 @@ It is in the addon's folder as `README.txt`, and linked in the table above.
 
 ## Found a bug? Have an idea?
 
-[**Open a report**](../../issues/new/choose) and pick **Report a bug** or **Suggest an idea**. The form asks for
-everything needed to fix it. The most useful part is the **/nt report** box: in the game type `/nt report`,
-click in the box, press **Ctrl+A** then **Ctrl+C**, and paste it into the form.
+**From the game (easiest):** type `/nt bug`, or press **Report a bug** in the NerdyTeK menu or an addon's settings.
+Say what went wrong in a sentence, press **Make my report link**, then **Ctrl+C** and paste the link into your browser.
+The [bug form](../../issues/new/choose) opens already filled in, errors and all. Tick the box and press **Submit**.
+No error codes to copy.
 
----
+**From the web:** [open a report](../../issues/new/choose) and pick **Report a bug** or **Suggest an idea**.
+The **Issues** link on each CurseForge page comes here too, so every report ends up in one place.
 
 ## NerdyTeK Alerts
 

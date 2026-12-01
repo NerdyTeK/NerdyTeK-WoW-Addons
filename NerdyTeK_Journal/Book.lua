@@ -419,8 +419,11 @@ function O:BuildSettings()
   setup:SetPoint("TOPLEFT", p, "TOPLEFT", 16, y)
   local mm = K.Switch(p, function(on) A:Set("minimap", on) end, "Minimap button", "")
   mm:SetPoint("TOPRIGHT", p, "TOPRIGHT", -16, y - 4)
-  local mmLbl = K.Text(p, K.Font("bold"), COL.text, "Minimap button", 300)
-  mmLbl:SetPoint("LEFT", setup, "RIGHT", 16, 0)
+  local bug = K.Button(p, 140, 28, "Report a bug", function() if A.Hub then A.Hub:BugWindow() end end, nil,
+    "Report a bug", "Something wrong? Say what in one line and get a link that opens the bug form already filled in. No error codes to copy.")
+  bug:SetPoint("LEFT", setup, "RIGHT", 8, 0)
+  local mmLbl = K.Text(p, K.Font("bold"), COL.text, "Minimap button", 200)
+  mmLbl:SetPoint("LEFT", bug, "RIGHT", 16, 0)
   refreshers[#refreshers + 1] = function() mm:SetOn(A:Get("minimap")) end
 end
 

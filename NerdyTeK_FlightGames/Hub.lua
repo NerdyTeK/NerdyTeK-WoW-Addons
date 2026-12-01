@@ -338,8 +338,12 @@ function H:Build()
   self.sendBtn = K.Button(f, 210, 26, "Copy the problems", function() H:ReportAll() end,
     "gold", "Copy the problems",
     "Builds one report from every addon, ready to copy and paste.")
-  self.sendBtn:SetPoint("BOTTOM", self.footer, "TOP", 0, 8)
+  self.sendBtn:SetPoint("BOTTOMRIGHT", self.footer, "TOPRIGHT", 0, 8)
   self.sendBtn:Hide()
+  self.bugBtn = K.Button(f, 150, 26, "Report a bug", function() H:BugWindow() end, nil, "Report a bug",
+    "Something wrong? Say what in one line and get a link that opens the bug form already filled in. " ..
+    "No error codes to copy.")
+  self.bugBtn:SetPoint("BOTTOMLEFT", self.footer, "TOPLEFT", 0, 8)
 
   K.Solo(f)
   f:SetScript("OnShow", function() H:Paint() end)
@@ -408,7 +412,7 @@ function H:Paint()
   -- Only as tall as it needs to be - but the "Send the problems to Claude" button sits ABOVE the footer,
   -- and the old sum never left room for it, so it landed on top of the last addon's quick buttons.
   -- Anything that appears conditionally has to be in the height, not just in the layout.
-  local extra = (total > 0) and 36 or 0
+  local extra = 36   -- the row above the footer: Report a bug, and Send the problems when there are some
   self.frame:SetHeight(60 + n * (ROW_H + 6) + 150 + extra)
   local t = (NS.ThemeName and NS:ThemeName()) or "horde"
   if self.segA then self.segA:Select(t) self.segB:Select(t) end
@@ -1052,18 +1056,201 @@ function H:ShowText(text, opts)
 end
 
 ----------------------------------------------------------------------
+-- REPORT A BUG: one line from the player, one link to copy, one press of Submit
+--
+-- TeK asked for a clean way for players to tell us about bugs, in game, on GitHub and on CurseForge,
+-- without pasting walls of error text. An addon cannot reach the internet, so the closest thing to
+-- "send" is a link: everything a report needs (which addon, its version, the client, the class, the
+-- errors, the other addons) is packed into the address of the GitHub bug form, which opens already
+-- filled in. The player copies one line, pastes it into a browser and presses Submit.
+-- Every report lands in one place, GitHub issues: CurseForge's Issues link points there too, and a
+-- GitHub Action labels each one by addon so they can be read and fixed in batches.
+----------------------------------------------------------------------
+
+H.BUG_FORM = "https://github.com/NerdyTeK/NerdyTeK/issues/new"
+local LINK_MAX = 7000   -- GitHub refuses very long addresses; the details are trimmed to fit
+
+local function enc(v)
+  return (tostring(v or ""):gsub("\r\n", "\n"):gsub("[^%w%-%._~]", function(c)
+    return string.format("%%%02X", c:byte())
+  end))
+end
+
+-- the facts a fix needs, short: no stack dumps, nothing personal
+function H:BugDetails(spec, maxLen)
+  local out = {}
+  local function add(s2) out[#out + 1] = s2 end
+  local v, build, _, iface = GetBuildInfo()
+  local locale = (GetLocale and GetLocale()) or "?"
+  add("client " .. tostring(v) .. " build " .. tostring(build) .. " interface " .. tostring(iface) .. " " .. locale)
+  local function ask(fn, ...) if type(fn) ~= "function" then return "?" end local ok, a, b = pcall(fn, ...) return ok and (b or a) or "?" end
+  add("character: " .. tostring(ask(UnitClass, "player")) .. " level " .. tostring(ask(UnitLevel, "player")) ..
+    " " .. tostring(ask(UnitFactionGroup, "player")))
+  local mine = {}
+  for _, a in ipairs(self:All()) do
+    mine[#mine + 1] = (tostring(a.name):gsub("NerdyTeK ", "")) .. " " .. tostring(a.A and a.A.version or "?")
+  end
+  add("NerdyTeK: " .. table.concat(mine, ", "))
+  if spec then
+    local ok, st = true, nil
+    if spec.status then ok, st = pcall(spec.status) end
+    if ok and st then add("status: " .. tostring(st):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+    for _, prob in ipairs(self:ProblemsFor(spec)) do add("problem: " .. tostring(prob)) end
+  end
+  local errs = self:CollectErrors()
+  local shown = 0
+  for _, g in ipairs(errs) do
+    if not skip and shown < 6 then
+      shown = shown + 1
+      add("error x" .. g.n .. " [" .. g.who .. "] " .. tostring(g.text):sub(1, 220))
+    end
+  end
+  if #errs == 0 then add("errors: none") end
+  -- the other addons, by name only: most "it broke" reports are two addons disagreeing
+  pcall(function()
+    local num = (C_AddOns and C_AddOns.GetNumAddOns) or GetNumAddOns
+    local info = (C_AddOns and C_AddOns.GetAddOnInfo) or GetAddOnInfo
+    local loaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+    local names = {}
+    for i = 1, (num and num() or 0) do
+      local name = info(i)
+      if name and loaded(i) and not tostring(name):find("^NerdyTeK") then names[#names + 1] = name end
+    end
+    add("other addons (" .. #names .. "): " .. table.concat(names, ", "))
+  end)
+  local text = table.concat(out, "\n")
+  maxLen = maxLen or 3000
+  if #text > maxLen then text = text:sub(1, maxLen - 20) .. "\n... (cut to fit)" end
+  return text
+end
+
+function H:BugLink(spec, what)
+  what = tostring(what or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  local name = spec and spec.name or "More than one / not sure"
+  local ver = spec and spec.A and spec.A.version or ""
+  local title = "[Bug] " .. (tostring(name):gsub("NerdyTeK ", "")) .. ": " .. what:sub(1, 70)
+  local function build(maxLen)
+    return self.BUG_FORM .. "?template=bug.yml" ..
+      "&title=" .. enc(title) ..
+      "&addon=" .. enc(name) ..
+      "&version=" .. enc(ver) ..
+      "&what=" .. enc(what) ..
+      "&report=" .. enc(self:BugDetails(spec, maxLen))
+  end
+  local maxLen, link = 3000, nil
+  repeat
+    link = build(maxLen)
+    maxLen = maxLen - 400
+  until #link <= LINK_MAX or maxLen < 400
+  return link
+end
+
+function H:BugWindow(key)
+  local f = _G["NerdyTeKHubBug"]
+  if not f then
+    K:Fonts()
+    f = CreateFrame("Frame", "NerdyTeKHubBug", UIParent)
+    f:SetSize(560, 400)
+    f:SetPoint("CENTER", UIParent, "CENTER", 0, 60)
+    f:SetFrameStrata("DIALOG")
+    f:SetToplevel(true)
+    f:EnableMouse(true)
+    f:SetMovable(true)
+    f:SetClampedToScreen(true)
+    f:RegisterForDrag("LeftButton")
+    f:SetScript("OnDragStart", function(s2) s2:StartMoving() end)
+    f:SetScript("OnDragStop", function(s2) s2:StopMovingOrSizing() end)
+    K.Round(f, 20, COL.bg, 0)
+    local title = K.Text(f, K.Font("title"), COL.text, "Report a bug", 400)
+    title:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -18)
+    local close = K.CloseButton(f, 34, 26, function() f:Hide() end, "Closes this. Nothing is sent.")
+    close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -14, -14)
+
+    local l1 = K.Text(f, K.Font("bold"), COL.gold, "1.  Which addon?", 500)
+    l1:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -62)
+    f.pickHost = CreateFrame("Frame", nil, f)
+    f.pickHost:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -84)
+    f.pickHost:SetSize(516, 32)
+
+    local l2 = K.Text(f, K.Font("bold"), COL.gold, "2.  What went wrong? One or two sentences is plenty.", 500)
+    l2:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -132)
+    f.what = K.Edit(f, 516, 34, 300, function() end)
+    f.what:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -154)
+    f.what:SetScript("OnEnterPressed", function(s2) s2:ClearFocus() f.make:Click() end)
+
+    f.make = K.Button(f, 220, 30, "Make my report link", function()
+      local what = f.what:GetText() or ""
+      if not what:find("%S") then
+        f.hint:SetText("|cffd93b3bSay what went wrong first, even a few words.|r")
+        f.what:SetFocus()
+        return
+      end
+      local spec = f.key and S.hub.addons[f.key]
+      local link = H:BugLink(spec, what)
+      f.lastLink = link
+      f.link:SetText(link)
+      f.link:Show()
+      f.link:SetFocus()
+      f.link:HighlightText()
+      f.hint:SetText("|cff6fcf6f3.  Press Ctrl+C now|r, then paste it into your web browser's address bar and press Enter.\n" ..
+        "The bug form opens already filled in, with the details it needs. Tick the box and press Submit.")
+    end, "gold", "Make my report link",
+      "Builds a link to the bug form with everything filled in: the addon, its version, your game client, " ..
+      "any errors, and the other addons you run. Nothing is sent until you press Submit on the page.")
+    f.make:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -200)
+
+    f.link = K.Edit(f, 516, 30, 9000, function() end)
+    f.link:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -244)
+    f.link:SetScript("OnTextChanged", function(s2, user) if user and f.lastLink then s2:SetText(f.lastLink) s2:HighlightText() end end)
+    f.link:SetScript("OnEditFocusGained", function(s2) s2:HighlightText() end)
+    f.link:Hide()
+
+    f.hint = K.Text(f, K.Font("text"), COL.text, "", 516)
+    f.hint:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -284)
+    local foot = K.Text(f, K.Font("small"), COL.dim,
+      "You need a free GitHub account to send it. No account? Write the same words as a comment on the " ..
+      "addon's CurseForge page instead. Every report is read.", 516)
+    foot:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 22, 18)
+    K.Solo(f)
+  end
+  -- the addon buttons are rebuilt each time: what is loaded can change between sessions
+  local items = {}
+  for _, a in ipairs(self:All()) do items[#items + 1] = { id = a.key, label = (tostring(a.name):gsub("NerdyTeK ", "")) } end
+  if f.pick then f.pick.frame:Hide() end
+  f.pick = K.Segmented(f.pickHost, 516, items, function(id) f.key = id end, "Which addon")
+  f.pick.frame:SetPoint("TOPLEFT", f.pickHost, "TOPLEFT", 0, 0)
+  f.key = key or (self.spec and self.spec.key) or (items[1] and items[1].id)
+  if f.key then f.pick:Select(f.key) end
+  f.what:SetText("")
+  f.lastLink = nil
+  f.link:SetText("")
+  f.link:Hide()
+  f.hint:SetText("Then copy the link it makes. Nothing is sent from the game: you send it from your browser.")
+  f:Show()
+  f.what:SetFocus()
+  return f
+end
+
+----------------------------------------------------------------------
 -- /nt, registered once however many addons are loaded
 ----------------------------------------------------------------------
 
+-- Several addons each carry a copy of this file and the first one loaded installs /nt. A player can have
+-- one addon updated and another not, so the NEWEST copy wins: an old copy must not hide a newer command
+-- such as /nt bug.
+H.CMD_VERSION = 2
 function H:InstallCommand()
-  if SlashCmdList and SlashCmdList["NERDYTEKHUB"] then return end
+  if SlashCmdList and SlashCmdList["NERDYTEKHUB"] and (S.cmdVersion or 1) >= H.CMD_VERSION then return end
+  S.cmdVersion = H.CMD_VERSION
   SLASH_NERDYTEKHUB1 = "/nt"
   -- not "/nerdytek": another NerdyTeK addon may own that one, and two of our own addons claiming the
   -- same command means whichever loads last silently wins.
   SLASH_NERDYTEKHUB2 = "/nthub"
   SlashCmdList["NERDYTEKHUB"] = function(msg)
     local cmd = tostring(msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
-    if cmd == "report" then
+    if cmd == "bug" or cmd == "report a bug" or cmd == "reportbug" then
+      H:BugWindow()
+    elseif cmd == "report" then
       H:ReportAll()
     elseif cmd == "perf" or cmd == "lag" or cmd == "fps" then
       H:PerfShow()
@@ -1107,6 +1294,7 @@ function H:InstallCommand()
         if a.status then ok, st = pcall(a.status) end
         print("  |cffffd133" .. a.name .. "|r  " .. ((ok and st) or a.blurb or ""))
       end
+      print("  |cffffd133/nt bug|r report a bug: one line from you, a link that opens the bug form filled in")
       print("  |cffffd133/nt perf|r what is slow, if the game stutters")
       print("  |cffffd133/nt|r the menu   |cffffd133/nt errors|r every error, one copy   |cffffd133/nt problems|r what is wrong   |cffffd133/nt report|r everything, for a bug report")
       print("  |cffffd133/nt log|r what went wrong, in order   |cffffd133/nt client|r what this game client has   |cffffd133/nt mail|r the answer to a check-up letter")

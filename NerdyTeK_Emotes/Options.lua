@@ -474,6 +474,9 @@ function O:BuildSettings()
   local setup = K.Button(p, 150, 28, "Run the setup", function() A.Guide:Show() end, nil,
     "Setup", "The first-time setup again.")
   setup:SetPoint("LEFT", move, "RIGHT", 8, 0)
+  local bug = K.Button(p, 150, 28, "Report a bug", function() if A.Hub then A.Hub:BugWindow() end end, nil,
+    "Report a bug", "Something wrong? Say what in one line and get a link that opens the bug form already filled in. No error codes to copy.")
+  bug:SetPoint("LEFT", setup, "RIGHT", 8, 0)
   y = y - 44
 
   local themeLabel = K.Text(p, K.Font("bold"), COL.text, "Theme", 200)

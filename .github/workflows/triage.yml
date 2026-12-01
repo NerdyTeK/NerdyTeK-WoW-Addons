@@ -1,5 +1,6 @@
-# Sorts new bug reports and ideas: labels each one with its addon, and asks for the /nt report box when it
-# is missing. Anything that did not come through the forms is asked to use them and closed.
+# Sorts new bug reports and ideas: labels each one with its addon (and "from-game" when it was sent with
+# Report a bug in the game), points at an open report with the same error, and asks for the details when
+# they are missing. Anything that did not come through the forms is asked to use them and closed.
 name: Sort new issues
 
 on:
@@ -34,6 +35,8 @@ jobs:
           mk emotes 0e8a16 "NerdyTeK Emotes"
           mk journal 5319e7 "NerdyTeK Journal"
           mk flight-games c5def5 "NerdyTeK Flight Games"
+          mk from-game 0b6e99 "Sent with Report a bug in the game: the details are filled in"
+          mk same-as-another cccccc "Looks like the same problem as another open report"
 
           # the text under a form heading ("### Which addon?")
           section() { printf '%s\n' "$body" | awk -v h="### $1" '$0==h{f=1;next} /^### /{f=0} f' | sed '/^[[:space:]]*$/d'; }
@@ -56,12 +59,26 @@ jobs:
           esac
 
           if printf '%s\n' "$body" | grep -q '^### What went wrong?'; then
-            report=$(section "The /nt report box" | grep -v -E '^```|_No response_' | tr -d '[:space:]')
+            details=$(section "Details from the game" | grep -v -E '^```|_No response_')
+            report=$(printf '%s' "$details" | tr -d '[:space:]')
+            # made by Report a bug in the game: the details came filled in
+            if printf '%s\n' "$details" | grep -q '^NerdyTeK: '; then gh issue edit "$n" -R "$REPO" --add-label from-game; fi
+            # the same error already reported? point at it, so one fix closes them together
+            if [ "$action" = "opened" ]; then
+              err=$(printf '%s\n' "$details" | grep -m1 '^error x' | sed -E 's/^error x[0-9]+ \[[^]]*\] //' | cut -c1-80 | tr -d '"')
+              if [ -n "$err" ]; then
+                other=$(gh issue list -R "$REPO" --state open --search "\"$err\" in:body" --json number -q '.[].number' | grep -vx "$n" | head -1 || true)
+                if [ -n "$other" ]; then
+                  gh issue edit "$n" -R "$REPO" --add-label same-as-another
+                  gh issue comment "$n" -R "$REPO" --body "This looks like the same error as #$other, so they will be fixed together. Thanks for reporting it!"
+                fi
+              fi
+            fi
             labels=$(jq -r '[.issue.labels[].name] | join(",")' "$ev")
             if [ ${#report} -lt 40 ]; then
               if ! echo ",$labels," | grep -q ',needs-info,'; then
                 gh issue edit "$n" -R "$REPO" --add-label needs-info
-                gh issue comment "$n" -R "$REPO" --body "Thanks for the report! To fix it I need the **/nt report** box: in the game type \`/nt report\`, click in the box, press **Ctrl+A** then **Ctrl+C**, and paste it here (edit your report or add a comment)."
+                gh issue comment "$n" -R "$REPO" --body "Thanks for the report! To fix it I need the details from the game. The easy way: in the game type \`/nt bug\`, say what went wrong, and open the link it makes. Or type \`/nt report\`, press **Ctrl+A** then **Ctrl+C**, and paste it here as a comment."
               fi
             elif echo ",$labels," | grep -q ',needs-info,'; then
               gh issue edit "$n" -R "$REPO" --remove-label needs-info

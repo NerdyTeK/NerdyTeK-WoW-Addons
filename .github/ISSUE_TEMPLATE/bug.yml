@@ -6,7 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time. A good report gets fixed fast: the **/nt report** box below is the most useful part.
+        Thanks for taking the time!
+        **The easy way:** in the game, type **/nt bug** (or press **Report a bug** in the NerdyTeK menu or an addon's settings). Say what went wrong and it makes a link that opens this form already filled in.
         **These addons are for World of Warcraft: Forever only.** Reports from retail, Classic or other servers can't be fixed and will be closed.
   - type: dropdown
     id: addon
@@ -54,8 +55,10 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: The /nt report box
-      description: In the game, type **/nt report**, click in the box, press **Ctrl+A** then **Ctrl+C**, and paste it here. If there were errors, **/nt errors** too.
+      label: Details from the game
+      description: |
+        **Easiest:** in the game, type **/nt bug** (or press **Report a bug** in the NerdyTeK menu). It fills this whole form in for you, including this box.
+        Writing this by hand? In the game type **/nt report**, click in the box, press **Ctrl+A** then **Ctrl+C**, and paste it here.
       render: text
     validations:
       required: true

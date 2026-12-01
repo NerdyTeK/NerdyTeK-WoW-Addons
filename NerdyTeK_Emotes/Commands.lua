@@ -27,6 +27,7 @@ local HELP = {
   { "/tem conflicts", "how I sit next to your other addons" },
   { "/tem status", "is it working? what the game is telling me" },
   { "/tem report", "a block of text to copy into a bug report" },
+  { "/tem bug", "report a bug: say what went wrong, get a link that opens the bug form filled in" },
   { "/tem reset", "put the look back to the start (your favourites and chains are kept)" },
   { "/tem help", "this list" },
 }
@@ -183,6 +184,9 @@ function A:RunCommand(input)
       (A:Get("bar") and "on" or "off") .. ", " .. #A.Chains:All() .. " chains saved.")
     return true
 
+  elseif cmd == "bug" then
+    if A.Hub then A.Hub:BugWindow() end
+    return true
   elseif cmd == "report" then
     A:Report()
     return true
