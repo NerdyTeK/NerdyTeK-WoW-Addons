@@ -1,5 +1,11 @@
 # What's new
 
+## 2026-12-02: Alerts 1.9.3, Emotes 1.5.4, Journal 1.5.2, Flight Games 2.2.2
+
+- The addons have their own page now: github.com/NerdyTeK/NerdyTeK-WoW-Addons (the old address is TeK's profile page).
+- Report a bug in the game (/nt bug) now opens the form on the new page.
+- The page has a Questions section: is it safe, does it work on retail, it does not show up, updating, and what to do when something is wrong.
+
 ## 2026-12-01: Alerts 1.9.2, Emotes 1.5.3, Journal 1.5.1, Flight Games 2.2.1
 
 - Every addon now has a full guide (README.md on GitHub and CurseForge, README.txt in the zip): install step by step, the first time you log in, every setting, every command, and how to report a bug.

@@ -1,13 +1,20 @@
 <p align="center"><img src="docs/img/coin.png" width="96" alt="The TeK coin"></p>
 
-<h1 align="center">NerdyTeK addons for World of Warcraft: Forever</h1>
+<h1 align="center">NerdyTeK WoW Addons</h1>
+
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/NerdyTeK/NerdyTeK-WoW-Addons?style=for-the-badge&label=latest&color=b37dff" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/WoW-Forever%201.60-ffd12e?style=for-the-badge" alt="For World of Warcraft: Forever 1.60">
+  <a href="../../releases"><img src="https://img.shields.io/github/downloads/NerdyTeK/NerdyTeK-WoW-Addons/total?style=for-the-badge&color=5b9bff" alt="Downloads"></a>
+  <a href="../../issues/new/choose"><img src="https://img.shields.io/badge/report-a%20bug-ff4d4d?style=for-the-badge" alt="Report a bug"></a>
+</p>
 
 <p align="center">Four free addons that share one look and one coin on your minimap.<br>
 Big crit and kill alerts, an emote wheel, a journal that writes your character's story, and games for long flight paths.</p>
 
 <p align="center"><b>For World of Warcraft: Forever only.</b> Not made or tested for retail, Classic or any other version.</p>
 
-<p align="center"><a href="../../releases/latest"><b>Download the latest release</b></a> · <a href="../../issues/new/choose"><b>Report a bug</b></a> · made by TeK</p>
+<p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="#install"><b>Install</b></a> · <a href="#questions">Questions</a> · <a href="CHANGELOG.md">What's new</a> · <a href="../../issues/new/choose">Report a bug</a> · made by TeK</p>
 
 ![SUPER CRIT!! from NerdyTeK Alerts](docs/img/supercrit.webp)
 
@@ -108,6 +115,26 @@ Something to do on a long flight path. Mouse only. It offers itself once you've 
 ## Also by TeK
 
 **[NerdyTeK Music](https://github.com/NerdyTeK/NerdyTeK-Music)**: a small now-playing bar for Windows that floats on top of the game, so you can skip songs in Apple Music, Spotify or VLC without tabbing out.
+
+## Questions
+
+**Is it safe? Can it get me banned?**
+These are ordinary interface addons, the kind the game is built to load. They never play the game for you: nothing is cast, moved, bought, sold or pressed on your behalf, no game setting is changed, and nothing is sent anywhere.
+
+**Does it work on retail or Classic?**
+No. They are made and tested only for World of Warcraft: Forever (client 1.60, interface 16001).
+
+**It does not show up in the game.**
+Check the folder: `Interface\AddOns\NerdyTeK_Alerts\NerdyTeK_Alerts.toc` (not a second `NerdyTeK_Alerts` folder inside the first). Then on the character screen, under **AddOns**, make sure it is ticked, and tick **Load out of date AddOns** if it says out of date.
+
+**Can I use only one of them?**
+Yes. Each works on its own. With two or more you get one shared coin on the minimap instead of one each.
+
+**How do I update?**
+Download the new zip and replace the folders. Your settings are kept: they live in your `WTF` folder.
+
+**Something is wrong.**
+Type `/nt bug` in the game, say what happened in a sentence, and open the link it makes: the report fills itself in. Or [open a report](../../issues/new/choose) here.
 
 ## What they never do
 

@@ -2,7 +2,7 @@
 ## Title: |cffff3030NerdyTeK|r |cffffd100Alerts|r
 ## Notes: A big on-screen alert and your own sound for big crits, and an alert when an enemy casts something you should interrupt. Made by TeK / NerdyTeK.
 ## Author: TeK / NerdyTeK
-## Version: 1.9.2
+## Version: 1.9.3
 ## X-Curse-Project-ID: 1845598
 ## SavedVariables: NerdyTeKAlertsDB
 ## IconTexture: Interface\AddOns\NerdyTeK_Alerts\Media\icon

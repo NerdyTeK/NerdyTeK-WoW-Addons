@@ -17,7 +17,7 @@
 
 local ADDON, A = ...
 A.name = ADDON
-A.version = "1.9.2"
+A.version = "1.9.3"
 NerdyTeKAlerts = A   -- the one public table: other addons of yours can read A.version or call A.Display / A.Sound
 
 local PREFIX = "|cffffd133NerdyTeK Alerts|r: "

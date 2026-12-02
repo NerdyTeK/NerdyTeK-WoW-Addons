@@ -1,6 +1,6 @@
 # NerdyTeK Journal
 
-**Version 1.5.1** · made by TeK (NerdyTeK)
+**Version 1.5.2** · made by TeK (NerdyTeK)
 
 > **For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail, Classic or any other version.
 
@@ -16,7 +16,7 @@ level it happened. You can add your own notes and goals too.
 You only do this once. Updating is the same steps (see below).
 
 1. **Close the game completely.** Addons are only read when the game starts.
-2. **Download the zip** from [GitHub](https://github.com/NerdyTeK/NerdyTeK/releases/latest) or the addon's CurseForge page.
+2. **Download the zip** from [GitHub](https://github.com/NerdyTeK/NerdyTeK-WoW-Addons/releases/latest) or the addon's CurseForge page.
 3. **Unzip it.** On Windows: right-click the zip, choose **Extract All**, then **Extract**.
 4. **Find your AddOns folder.** Open the folder you installed WoW Forever in, then go into
    `_forever_` → `Interface` → `AddOns`.
@@ -181,7 +181,7 @@ and never sends anything anywhere. It stays out of your way in combat.
 
 **From the game (easiest):**
 
-1. Type **`/nt bug`**, or press **Report a bug** in the NerdyTeK menu or in NerdyTeK Journal's settings.
+1. Type **`/nt bug`**, or press **Report a bug** in the NerdyTeK menu or in this addon's settings.
 2. Pick the addon and say what went wrong in a sentence or two. Press **Make my report link**.
 3. Press **Ctrl+C**, paste the link into your web browser and press **Enter**.
 4. The bug form opens **already filled in**: the addon, its version, your game client, any errors and the
@@ -190,7 +190,7 @@ and never sends anything anywhere. It stays out of your way in combat.
 Nothing is sent from the game itself, and you never have to copy error codes. You need a free GitHub account
 to press Submit.
 
-**From the web:** [open the bug form](https://github.com/NerdyTeK/NerdyTeK/issues/new/choose) yourself
+**From the web:** [open the bug form](https://github.com/NerdyTeK/NerdyTeK-WoW-Addons/issues/new/choose) yourself
 (the **Issues** link on CurseForge goes there too). Ideas go through the same page: pick **Suggest an idea**.
 
 **No GitHub account?** Leave a comment on the addon's CurseForge page with what went wrong.

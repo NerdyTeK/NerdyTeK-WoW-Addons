@@ -1067,7 +1067,7 @@ end
 -- GitHub Action labels each one by addon so they can be read and fixed in batches.
 ----------------------------------------------------------------------
 
-H.BUG_FORM = "https://github.com/NerdyTeK/NerdyTeK/issues/new"
+H.BUG_FORM = "https://github.com/NerdyTeK/NerdyTeK-WoW-Addons/issues/new"
 local LINK_MAX = 7000   -- GitHub refuses very long addresses; the details are trimmed to fit
 
 local function enc(v)

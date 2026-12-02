@@ -2,7 +2,7 @@
 ## Title: |cffff3030NerdyTeK|r |cffffd100Journal|r
 ## Notes: Your character's story, written down while you play. Levels, places, dungeons, kills, deaths, professions and the people you met. Made by TeK / NerdyTeK.
 ## Author: TeK / NerdyTeK
-## Version: 1.5.1
+## Version: 1.5.2
 ## X-Curse-Project-ID: 1845602
 ## SavedVariables: NerdyTeKJournalDB
 ## IconTexture: Interface\AddOns\NerdyTeK_Journal\Media\icon
