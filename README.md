@@ -21,11 +21,12 @@ Big crit and kill alerts, an emote wheel, a journal that writes your character's
 | Addon (click for the full guide) | What it does | Type |
 |---|---|---|
 | [**NerdyTeK Alerts**](NerdyTeK_Alerts/README.md) | Three tiers of crit alert, interrupt warnings, PvP kill streaks | `/ta` |
-| [**NerdyTeK Emotes**](NerdyTeK_Emotes/README.md) | Every emote on a wheel, a bar or a searchable window | `/tem` |
+| [**NerdyTeK Emotes**](NerdyTeK_Emotes/README.md) | Every emote on a wheel, a bar or a searchable window, and chains you build by clicking | `/tem` |
 | [**NerdyTeK Journal**](NerdyTeK_Journal/README.md) | Your character's story, written down while you play | `/jn` |
-| [**NerdyTeK Flight Games**](NerdyTeK_FlightGames/README.md) | Eight arcade games and a pretend-chips casino for flight paths | `/fg` |
+| [**NerdyTeK Flight Games**](NerdyTeK_FlightGames/README.md) | Eight arcade games, a pretend-chips casino and trivia for flight paths | `/fg` |
 
 Every setting is in a menu, with a tooltip that says what it does. Typing is optional.
+All four share eight looks, and a **Glass windows** switch in the NerdyTeK menu makes every window see-through.
 
 ## Install
 
@@ -62,6 +63,7 @@ Big, clear alerts for the moments that matter in a fight.
 - **Only your crits.** The game doesn't say whose hit a crit was, so a crit only counts when your spell, channel tick, swing, auto shot or pet explains it. Other players' crits on your mob are left out, for every class. Prefer to see everything? Turn on *Count every crit I see*.
 - **Interrupt warnings.** When an enemy starts a cast you can and should interrupt: the spell, the caster, a shrinking timer bar and a red pulse.
 - **PvP kills.** KILL! stamped on the screen, then DOUBLE and TRIPLE KILL if you keep going.
+- **Make it yours.** Fifteen pictures behind the alert, seventeen ways for it to arrive, and eleven sounds made for it.
 - **Your own sounds.** Pick a bundled sound, one of the game's, or drop your own `.ogg` / `.mp3` into the `Sounds` folder.
 
 <img src="docs/img/bigcrit.webp" width="49%" alt="BIG CRIT"> <img src="docs/img/killstreak.webp" width="49%" alt="TRIPLE KILL">
@@ -76,10 +78,11 @@ Every emote the game has, without memorising a single one.
 
 - **The wheel.** Hold your key, flick the mouse, let go. Letting go in the middle picks nothing. Three pages of twelve.
 - **Favourites and a bar.** Your favourites fill the wheel and an optional row of buttons. With none set, it learns from what you use.
-- **Chains.** Wave, bow, smile, one after another. A chain stops the moment a fight starts.
+- **Chains.** Wave, bow, smile, one after another. Press **Make a chain** and click the emotes in order: nothing to type. Six come ready-made. A chain stops the moment a fight starts.
 - **Your own words.** Type any line and it goes out as an emote.
 
 <img src="docs/img/em_wheel.webp" width="49%" alt="The emote wheel"> <img src="docs/img/em_window.webp" width="49%" alt="The emote window">
+<img src="docs/img/em_chainmaker.webp" width="60%" alt="Making a chain by clicking">
 
 **[Read the full guide →](NerdyTeK_Emotes/README.md)**
 
@@ -102,11 +105,14 @@ Your character's story, written down while you play.
 
 Something to do on a long flight path. Mouse only. It offers itself once you've been flying a while and closes the moment you land or a fight starts.
 
+- **Three tabs:** Arcade, Casino and Trivia.
+- **Trivia:** ten questions a round about games, movies or music, or a mix of all three. Faster answers and runs of right answers score more.
 - **The arcade:** Pong, Bricks, Dodge, Pegs, Snake, Gryphon, Pairs and Murloc Smash, each with easy, normal and hard.
 - **The casino, pretend chips only:** Blackjack, Video Poker, Plinko, Roulette, Slots and a Prize Wheel. Your gold is never touched. You start with 1,000 chips, and the odds are fair (about 97 to 99% back on average).
 
 <img src="docs/img/casino.webp" width="49%" alt="The casino room"> <img src="docs/img/roulette.webp" width="49%" alt="Roulette">
 <img src="docs/img/blackjack.webp" width="49%" alt="Blackjack"> <img src="docs/img/arcade.webp" width="49%" alt="The arcade">
+<img src="docs/img/trivia.webp" width="49%" alt="The Trivia tab"> <img src="docs/img/trivia_round.webp" width="49%" alt="A trivia question">
 
 **[Read the full guide →](NerdyTeK_FlightGames/README.md)**
 
