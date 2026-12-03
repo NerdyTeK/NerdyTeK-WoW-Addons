@@ -35,7 +35,7 @@ function Sec.Is(v)
     local ok, yes = pcall(isSecret, v)
     if ok and yes then return true end
   end
-  -- and the behavioural test, because the flag and the behaviour have disagreed before
+  -- and the behavioral test, because the flag and the behavior have disagreed before
   return not pcall(function() return v == nil end)
 end
 

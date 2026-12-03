@@ -12,7 +12,7 @@
 --
 -- But the game does keep STATE, and state is the shadow history leaves behind. Exalted with the Argent
 -- Dawn means you ground Stratholme. Four hundred quests completed is four hundred quests completed,
--- whoever was watching. 312 honourable kills happened. A level 39 paladin with 5 days played did all of
+-- whoever was watching. 312 honorable kills happened. A level 39 paladin with 5 days played did all of
 -- that, and the game still knows.
 --
 -- So this reads every one of those traces and writes them as a chapter called BEFORE THE BOOK: real,
@@ -115,7 +115,7 @@ SOURCES[#SOURCES + 1] = { name = "reputation", run = function(out, lost)
   local best = {}
   for i = 1, n do
     local name, _, standing, _, _, earned, _, _, isHeader = try(GetFactionInfo, i)
-    if name and not isHeader and standing and standing >= 5 then      -- Honoured or better
+    if name and not isHeader and standing and standing >= 5 then      -- Honored or better
       best[#best + 1] = { name = name, standing = standing, earned = earned or 0 }
     end
   end
@@ -123,7 +123,7 @@ SOURCES[#SOURCES + 1] = { name = "reputation", run = function(out, lost)
     if a.standing ~= b.standing then return a.standing > b.standing end
     return (a.earned or 0) > (b.earned or 0)
   end)
-  local LABEL = { [5] = "Honoured", [6] = "Revered", [7] = "Exalted" }
+  local LABEL = { [5] = "Honored", [6] = "Revered", [7] = "Exalted" }
   for i = 1, math.min(#best, 8) do
     local f = best[i]
     out[#out + 1] = { text = (LABEL[f.standing] or "Well regarded") .. " with " .. f.name .. ".",
@@ -177,7 +177,7 @@ SOURCES[#SOURCES + 1] = { name = "pvp", run = function(out)
   if GetPVPLifetimeStats then
     local kills, honor = try(GetPVPLifetimeStats)
     if (tonumber(kills) or 0) > 0 then
-      out[#out + 1] = { text = commas(kills) .. " honourable kills, lifetime.", big = (kills >= 100),
+      out[#out + 1] = { text = commas(kills) .. " honorable kills, lifetime.", big = (kills >= 100),
         kind = "kill", tag = "pvp" }
     end
   end

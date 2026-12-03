@@ -302,7 +302,7 @@ function L:Start()
       -- discovered a moment later
       L:FirstTime("zone:" .. Zone())
     end
-    -- A character who is already well on their way gets their history summarised, rather than a book
+    -- A character who is already well on their way gets their history summarized, rather than a book
     -- that begins "reached level 40" and pretends the first thirty-nine never happened. This is
     -- outside the "new book" check on purpose: someone who installs the addon, plays for ten minutes
     -- and then updates should still get their catch-up.

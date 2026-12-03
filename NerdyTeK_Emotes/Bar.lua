@@ -1,5 +1,5 @@
 -- NerdyTeK Emotes - the MingleBar
--- A small row of buttons for your top favourites, always on screen. For the handful you use constantly
+-- A small row of buttons for your top favorites, always on screen. For the handful you use constantly
 -- and do not want to open anything for. Off by default: nothing goes on your screen unasked.
 
 local ADDON, A = ...

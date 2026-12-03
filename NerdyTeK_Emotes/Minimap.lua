@@ -120,7 +120,7 @@ function MM:Build()
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     GameTooltip:AddLine("|cffff3030NerdyTeK|r |cffffd100Emotes|r")
     local n = #A.Emotes:Favourites()
-    GameTooltip:AddLine(n == 0 and "no favourites yet" or (n .. " favourite" .. (n == 1 and "" or "s")), 0.7, 0.7, 0.7)
+    GameTooltip:AddLine(n == 0 and "no favorites yet" or (n .. " favorite" .. (n == 1 and "" or "s")), 0.7, 0.7, 0.7)
     GameTooltip:AddLine("Left-click: open the emote list", 1, 1, 1)
     GameTooltip:AddLine("Right-click: the wheel", 1, 1, 1)
     GameTooltip:AddLine("Drag: move this button", 0.7, 0.7, 0.7)
@@ -141,7 +141,7 @@ function MM:Build()
   end
 end
 
--- the coin comes in every theme colour; "horde" is the plain icon.tga, the rest are icon_<theme>.tga
+-- the coin comes in every theme color; "horde" is the plain icon.tga, the rest are icon_<theme>.tga
 function MM:Retexture()
   if not self.icon then return end
   local t = A:ThemeName()

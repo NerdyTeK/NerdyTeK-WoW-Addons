@@ -1,5 +1,5 @@
 -- NerdyTeK Flight Games - Engine
--- The small amount of machinery all the games share: a play area, coloured blocks you can move around,
+-- The small amount of machinery all the games share: a play area, colored blocks you can move around,
 -- a mouse position, a clock, and a score. Nothing clever, and nothing running when no game is on.
 --
 -- A "block" is just a texture with a position and a size in play-area coordinates, where (0,0) is the
@@ -19,7 +19,7 @@ function E:Attach(parent)
   self.blocks = self.blocks or {}
 end
 
--- a rectangle in the play area. kind is only used for the colour.
+-- a rectangle in the play area. kind is only used for the color.
 function E:Block(x, y, w, h, color, round)
   local t = table.remove(pool)
   if not t then
@@ -61,8 +61,8 @@ function E:Shape(x, y, w, h, file, color, sub)
   return b
 end
 
--- a picture (a game icon) in the play area. The icon sits on a coloured disc or tile of its own: if this
--- client does not have that icon, the colour is still there, so nothing a game depends on can go blank.
+-- a picture (a game icon) in the play area. The icon sits on a colored disc or tile of its own: if this
+-- client does not have that icon, the color is still there, so nothing a game depends on can go blank.
 function E:Icon(x, y, w, h, path, color, round)
   local back = self:Block(x, y, w, h, color or { 1, 1, 1, 0.15 }, round)
   back.tex:SetDrawLayer("ARTWORK", 1)        -- over whatever card or hole it sits on, under the picture

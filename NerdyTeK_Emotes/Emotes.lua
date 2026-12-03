@@ -26,7 +26,7 @@ local function lower(s) return (type(s) == "string") and s:lower() or "" end
 local CATS = { "favourites", "recent", "greet", "mood", "fun", "dance", "rude", "combat", "other" }
 E.CATS = CATS
 E.CAT_LABEL = {
-  favourites = "Favourites", recent = "Recent", greet = "Greet", mood = "Mood",
+  favourites = "Favorites", recent = "Recent", greet = "Greet", mood = "Mood",
   fun = "Fun", dance = "Dance", rude = "Rude", combat = "Combat", other = "Other",
 }
 
@@ -119,7 +119,7 @@ end
 function E:Get(token) return self.byToken[token] end
 
 ----------------------------------------------------------------------
--- your own lists: favourites, recent, how often you use each one
+-- your own lists: favorites, recent, how often you use each one
 ----------------------------------------------------------------------
 
 function E:Favourites() return A:Mine("favourites") end
@@ -150,7 +150,7 @@ function E:MoveFavourite(token, by)
   end
 end
 
--- right-click in the Favourites drawer: to the front of the list (first wheel slot, first bar button)
+-- right-click in the Favorites drawer: to the front of the list (first wheel slot, first bar button)
 function E:FavouriteToFront(token)
   local fav = self:Favourites()
   for i, t in ipairs(fav) do
@@ -269,7 +269,7 @@ function E:InCategory(cat, filter)
   return out
 end
 
--- a sensible starting set of favourites for someone who has never used it
+-- a sensible starting set of favorites for someone who has never used it
 function E:SuggestFavourites()
   local want = { "WAVE", "DANCE", "LAUGH", "THANK", "CHEER", "BOW", "SALUTE", "POINT", "HELLO", "FLEX" }
   local fav = self:Favourites()
@@ -290,7 +290,7 @@ function E:Status()
   local used = 0
   for _ in pairs(self:Used()) do used = used + 1 end
   return "read " .. #self.list .. " emotes from the game's own list (" .. self.found ..
-    " entries seen), " .. fav .. " favourites, " .. used .. " used so far on this character"
+    " entries seen), " .. fav .. " favorites, " .. used .. " used so far on this character"
 end
 
 A:RegisterModule("emotes", { Apply = function() end })

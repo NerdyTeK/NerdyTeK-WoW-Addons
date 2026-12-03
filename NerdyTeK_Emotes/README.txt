@@ -1,7 +1,7 @@
 ﻿NerdyTeK Emotes
 ============================================================
 
-Version 1.6.0 · made by TeK (NerdyTeK)
+Version 1.6.1 · made by TeK (NerdyTeK)
 
 For World of Warcraft: Forever only (client 1.60, interface 16001). Not made or tested for retail,
 Classic or any other version.
@@ -83,8 +83,8 @@ A row of buttons for your top favorites, always on screen. Off until you turn it
 Type /tem, click the little button, or click the TeK coin (with other NerdyTeK addons: Emotes → Open
 in the menu). The window has:
 
-  - Drawers down the left side: Favorites, Recent, Greet, Mood, Fun, Dance, Rude, Combat, Other,
-    and Everything.
+  - Drawers down the left side: Favorites, Recent, Greet, Mood, Fun, Dance, Rude, Combat, Other, and
+    Everything.
   - A search box: type part of a name.
   - A row per emote. Click it to do it. The dot on the right of a row makes it a favorite.
   - A Chains drawer under the others, and a box for your own emote line at the bottom of the window.
@@ -95,7 +95,7 @@ in the menu). The window has:
 /tem dance. Part of the name is enough.
 
 FAVORITES
-----------
+---------
 
 Favorites fill the wheel and the bar in the order you added them: slot one is straight up, then
 clockwise. To change the order, click the dots to take favorites off, then add them back in the

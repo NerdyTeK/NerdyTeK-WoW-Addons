@@ -20,7 +20,7 @@ local HELP = {
   { "/ta ignore <spell or ID>", "never alert for this spell" },
   { "/ta list", "show your priority and ignore lists" },
   { "/ta sound on|off", "alert sounds" },
-  { "/ta flash on|off", "the coloured screen flash" },
+  { "/ta flash on|off", "the colored screen flash" },
   { "/ta scale <0.5-2>", "how big the alerts are" },
   { "/ta test crit|big|super|kill|streak|interrupt", "show an alert and play its sound now" },
   { "/ta tiers <normal> <big> <super>", "the three crit tiers, e.g. /ta tiers 100 200 400 (0 turns a tier off)" },

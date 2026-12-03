@@ -254,7 +254,7 @@ local function SoundCycle(card, title, desc, key)
   end
 end
 
--- eight colours in two rows of four (no "my own" here: the tiers each take a named colour)
+-- eight colors in two rows of four (no "my own" here: the tiers each take a named color)
 local function ColourRows(card, label, desc, key)
   local D = A.Display
   local items = {}
@@ -289,7 +289,7 @@ function O:EnsureFonts() EnsureFonts() end
 
 -- THE LOOK OF ONE ALERT
 --
--- Picture, size, strength, colour, and how it arrives - for the crit and for the interrupt separately,
+-- Picture, size, strength, color, and how it arrives - for the crit and for the interrupt separately,
 -- because they are supposed to look different enough that you know which one fired without reading it.
 -- Laid out by one function called twice, so the two can never drift apart.
 local function LookSection(card, kind, title)
@@ -304,7 +304,7 @@ local function LookSection(card, kind, title)
   -- a3 catches this by drawing the window and checking nothing overlaps, which is how it was found
   local y = card:Take(190)
   Label(card, y, "Picture behind it",
-    "Tinted to match the colour below. \"Spell icon\" uses the spell's own icon; \"My own file\" uses a " ..
+    "Tinted to match the color below. \"Spell icon\" uses the spell's own icon; \"My own file\" uses a " ..
     ".tga you drop in the Media folder.")
   local segA = Segmented(card, CARD_W - 36, { artItems[1], artItems[2], artItems[3], artItems[4], artItems[5] },
     function(id) A:Set(kind .. "Art", id) O:Preview(kind) end, "Picture")
@@ -335,12 +335,12 @@ local function LookSection(card, kind, title)
   local cItems = {}
   for _, id in ipairs(D.COLOUR_ORDER) do cItems[#cItems + 1] = { id = id, label = D.COLOURS[id].label } end
   local cy = card:Take(130)
-  Label(card, cy, "Colour", "Colours the words, the picture, the timer bar and the screen flash together.")
+  Label(card, cy, "Color", "Colors the words, the picture, the timer bar and the screen flash together.")
   local colA = Segmented(card, CARD_W - 36, { cItems[1], cItems[2], cItems[3], cItems[4], cItems[5] },
-    function(id) A:Set(kind .. "Colour", id) O:Preview(kind) end, "Colour")
+    function(id) A:Set(kind .. "Colour", id) O:Preview(kind) end, "Color")
   colA.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 18, cy - 52)
   local colB = Segmented(card, CARD_W - 36, { cItems[6], cItems[7], cItems[8], cItems[9] },
-    function(id) A:Set(kind .. "Colour", id) O:Preview(kind) end, "Colour")
+    function(id) A:Set(kind .. "Colour", id) O:Preview(kind) end, "Color")
   colB.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 18, cy - 90)
   refreshers[#refreshers + 1] = function()
     local v = A:Get(kind .. "Colour"); colA:Select(v); colB:Select(v)
@@ -348,7 +348,7 @@ local function LookSection(card, kind, title)
 
   -- the custom boxes only matter when "my own" is picked, so they say so rather than sitting there
   local hy = card:Take(46)
-  Label(card, hy, "My own colour", "Six hex digits, the same as a web colour. Only used when you pick \"My own colour\".",
+  Label(card, hy, "My own color", "Six hex digits, the same as a web color. Only used when you pick \"My own color\".",
     CARD_W - 36 - 150)
   local hex = Edit(card, 130, 26, 7, function(txt)
     A:Set(kind .. "Hex", txt) O:Preview(kind) Refresh()
@@ -520,12 +520,12 @@ function O:Build()
   -- 1b. the crit tiers
   local ct = NewCard(content, "BIGGER CRITS: THREE TIERS", COL.gold)
   ToggleRow(ct, "Three tiers of crit",
-    "CRIT! from the number above, BIG CRIT! and SUPER CRIT!! from the numbers below. Each has its own colour, sound and effect.",
+    "CRIT! from the number above, BIG CRIT! and SUPER CRIT!! from the numbers below. Each has its own color, sound and effect.",
     "critTiers")
   NumberRow(ct, "BIG CRIT! from", "A crit this big gets the shatter effect: a shockwave and flying shards. 0 = off.", "critBigAt", 100, 1000, 0, 1000000000)
   NumberRow(ct, "SUPER CRIT!! from", "This big gets the supernova: turning rays, two shockwaves, a beat and a shake. 0 = off.", "critSuperAt", 100, 1000, 0, 1000000000)
-  ColourRows(ct, "BIG CRIT colour", "The words, the shockwave and the flash.", "critBigColour")
-  ColourRows(ct, "SUPER CRIT colour", "The words, the rays, the shockwaves and the flash.", "critSuperColour")
+  ColourRows(ct, "BIG CRIT color", "The words, the shockwave and the flash.", "critBigColour")
+  ColourRows(ct, "SUPER CRIT color", "The words, the rays, the shockwaves and the flash.", "critSuperColour")
   SoundCycle(ct, "BIG CRIT sound", "< and > step through the sounds and play each one. Or type your own file.", "critBigFile")
   SoundCycle(ct, "SUPER CRIT sound", "< and > step through the sounds and play each one. Or type your own file.", "critSuperFile")
   ButtonRow(ct, {
@@ -540,7 +540,7 @@ function O:Build()
   ToggleRow(ck, "Alert when I kill a player",
     "KILL! stamped on the screen with crossed blades, a shockwave and a sound.", "kill")
   ToggleRow(ck, "Kill streaks", "Kills close together: DOUBLE KILL!, TRIPLE KILL!, KILLING SPREE!", "killStreak")
-  ColourRows(ck, "Colour", "The words, the blades, the shockwave and the flash.", "killColour")
+  ColourRows(ck, "Color", "The words, the blades, the shockwave and the flash.", "killColour")
   SoundCycle(ck, "Kill sound", "For a single kill.", "killFile")
   SoundCycle(ck, "Streak sound", "For DOUBLE KILL and up.", "killStreakFile")
   InfoRow(ck, function()
@@ -636,7 +636,7 @@ function O:Build()
   ToggleRow(c4, "Minimap button",
     "The coin on the edge of the minimap. Left-click opens this window, right-click tries the crit alert, drag moves it.",
     "minimap")
-  ToggleRow(c4, "Screen flash", "A short coloured glow at the screen edge: gold for a crit, red for an interrupt.", "flash")
+  ToggleRow(c4, "Screen flash", "A short colored glow at the screen edge: gold for a crit, red for an interrupt.", "flash")
   NumberRow(c4, "Alert size", "1 = normal, 2 = double. Between 0.5 and 2.", "scale", 0.1, 0.5, 0.5, 2)
   ButtonRow(c4, {
     { label = "Move the alerts", w = 150, fn = function()

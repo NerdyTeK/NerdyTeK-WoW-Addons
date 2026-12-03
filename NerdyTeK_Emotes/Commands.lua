@@ -6,12 +6,12 @@ local HELP = {
   { "/tem", "open or close the emote window" },
   { "/tem <name>", "do that emote (e.g. /tem dance). Part of the name is enough." },
   { "/tem wheel", "open the wheel without a keybind (click one, or press Escape)" },
-  { "/tem bar on|off", "the row of favourite buttons" },
+  { "/tem bar on|off", "the row of favorite buttons" },
   { "/tem move", "unlock the bar so you can drag it (type it again to lock)" },
   { "/tem lock", "lock the bar where it is" },
-  { "/tem fav <name>", "add or remove a favourite" },
-  { "/tem favs", "list your favourites in order" },
-  { "/tem suggest", "fill your favourites with a sensible starting set" },
+  { "/tem fav <name>", "add or remove a favorite" },
+  { "/tem favs", "list your favorites in order" },
+  { "/tem suggest", "fill your favorites with a sensible starting set" },
   { "/tem chain add <name> <a> <b> ...", "build a chain, e.g. /tem chain add hello wave bow smile" },
   { "/tem chain remove <name>", "delete one" },
   { "/tem chain presets", "bring the six ready-made chains back" },
@@ -29,7 +29,7 @@ local HELP = {
   { "/tem status", "is it working? what the game is telling me" },
   { "/tem report", "a block of text to copy into a bug report" },
   { "/tem bug", "report a bug: say what went wrong, get a link that opens the bug form filled in" },
-  { "/tem reset", "put the look back to the start (your favourites and chains are kept)" },
+  { "/tem reset", "put the look back to the start (your favorites and chains are kept)" },
   { "/tem help", "this list" },
 }
 A.COMMANDS = HELP
@@ -81,21 +81,21 @@ function A:RunCommand(input)
     if not e then A.Say("I do not know an emote like '" .. rest .. "'.") return true end
     local on = not A.Emotes:IsFavourite(e.token)
     A.Emotes:SetFavourite(e.token, on)
-    A.Say(e.label .. (on and " added to your favourites." or " removed from your favourites."))
+    A.Say(e.label .. (on and " added to your favorites." or " removed from your favorites."))
     return true
 
   elseif cmd == "favs" then
     local fav = A.Emotes:InCategory("favourites")
-    if #fav == 0 then A.Say("no favourites yet. Try |cffffd133/tem suggest|r.") return true end
+    if #fav == 0 then A.Say("no favorites yet. Try |cffffd133/tem suggest|r.") return true end
     local names = {}
     for i, e in ipairs(fav) do names[i] = e.label end
-    A.Say("your favourites, in wheel order: " .. table.concat(names, ", "))
+    A.Say("your favorites, in wheel order: " .. table.concat(names, ", "))
     return true
 
   elseif cmd == "suggest" then
     local n = A.Emotes:SuggestFavourites()
-    A.Say(n > 0 and ("added " .. n .. " favourites. Change them any time with /tem fav <name>.")
-      or "you already have favourites. Use /tem fav <name> to change them.")
+    A.Say(n > 0 and ("added " .. n .. " favorites. Change them any time with /tem fav <name>.")
+      or "you already have favorites. Use /tem fav <name> to change them.")
     return true
 
   elseif cmd == "stop" then
@@ -200,7 +200,7 @@ function A:RunCommand(input)
 
   elseif cmd == "reset" then
     A:ResetSettings()
-    A.Say("the look is back to the start. Your favourites and chains are untouched.")
+    A.Say("the look is back to the start. Your favorites and chains are untouched.")
     return true
   end
 
@@ -242,7 +242,7 @@ function A:Report(silent)
   add(A.Emotes:Status())
   local fav = {}
   for _, e in ipairs(A.Emotes:InCategory("favourites")) do fav[#fav + 1] = e.token end
-  add("favourites: " .. (table.concat(fav, ", "):sub(1, 300)))
+  add("favorites: " .. (table.concat(fav, ", "):sub(1, 300)))
   local chains = {}
   for _, c in ipairs(A.Chains:All()) do chains[#chains + 1] = c.name .. "(" .. #c.steps .. ")" end
   add("chains: " .. (#chains > 0 and table.concat(chains, ", ") or "none"))

@@ -23,7 +23,7 @@ local function Define()
         "killing you in Settings > Interrupt alert > " .. BLUE .. "Priority list|r.",
       GOLD .. "3  Put the alerts where you look|r  Settings > Look > " .. BLUE .. "Move the alerts|r, drag them, press it again.",
       GOLD .. "4  Crit tiers and PvP kills|r  Settings > " .. BLUE .. "Bigger crits|r and " .. BLUE .. "PvP kill alert|r: " ..
-        "the numbers, colours and sounds, each with a Try button.",
+        "the numbers, colors and sounds, each with a Try button.",
       "Sounds are a list in Settings: " .. GOLD .. ">|r to hear one, " .. GOLD .. "Use|r to keep it. Your own files " ..
         "go in NerdyTeK_MySounds (safe from updates) or the Sounds folder. Mono always works."),
 
@@ -81,7 +81,7 @@ local function Define()
       {
         id = "tiers",
         title = "Bigger crits",
-        intro = "Three sizes of crit, each with its own colour, sound and effect: CRIT!, then BIG CRIT! with a " ..
+        intro = "Three sizes of crit, each with its own color, sound and effect: CRIT!, then BIG CRIT! with a " ..
           "shockwave and flying shards, then SUPER CRIT!! with turning rays, two shockwaves and a shake.",
         rows = {
           { kind = "toggle", key = "critTiers", label = "Three tiers of crit",
@@ -223,12 +223,12 @@ local function Define()
       end },
       { title = "Crit tiers", subtitle = "CRIT!, BIG CRIT!, SUPER CRIT!!", text = function()
         return Join(
-          "Three sizes of crit, each with its own colour, sound and effect:",
+          "Three sizes of crit, each with its own color, sound and effect:",
           GOLD .. "CRIT!|r  from the number in Big crit alert. The look you set up in How the crit alert looks.",
           GOLD .. "BIG CRIT!|r  a shockwave and shards flying out.",
           GOLD .. "SUPER CRIT!!|r  rays turning behind the number, two shockwaves, the number beats once and shakes.",
           " ",
-          "Settings > " .. BLUE .. "Bigger crits: three tiers|r has the two numbers (0 turns a tier off), the colours, " ..
+          "Settings > " .. BLUE .. "Bigger crits: three tiers|r has the two numbers (0 turns a tier off), the colors, " ..
             "the sounds (< and > step through them and play each one, or type your own file) and a Try button for each.",
           "They start at twice and four times your normal number. A SUPER crit right after a normal one still gets " ..
             "its own entrance and sound.")
@@ -240,7 +240,7 @@ local function Define()
           GOLD .. "2|r  the game adds an honorable kill to your count (someone you were not targeting).",
           "The same kill seen both ways is ONE alert. Kills within a few seconds make a streak.",
           " ",
-          "Settings > " .. BLUE .. "PvP kill alert|r: on/off, streaks, colour, the two sounds, Try buttons and your " ..
+          "Settings > " .. BLUE .. "PvP kill alert|r: on/off, streaks, color, the two sounds, Try buttons and your " ..
             "kill count. It is placed with the others by " .. BLUE .. "Move the alerts|r.")
       end },
       { title = "Every command", subtitle = "Only if you like typing: everything is also in Settings", text = function()
@@ -259,7 +259,7 @@ local function Define()
       { frame = function() return A.Display and A.Display.crit end, title = "Big crits land here",
         text = "The number and the spell. Settings > Move the alerts unlocks them so you can drag them where you look." },
       { frame = function() return A.Display and A.Display.interrupt end, title = "Interrupts land here",
-        text = "A different colour on purpose, so you know which one fired without reading it." },
+        text = "A different color on purpose, so you know which one fired without reading it." },
       { frame = function() return A.Display and A.Display.kill end, title = "PvP kills land here",
         text = "KILL!, DOUBLE KILL! and up. Drag it anywhere while the alerts are unlocked." },
       { frame = function() return A.MinimapButton and A.MinimapButton.btn end, title = "The coin",

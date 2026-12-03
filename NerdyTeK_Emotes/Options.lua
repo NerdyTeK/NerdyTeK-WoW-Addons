@@ -24,12 +24,12 @@ O.offset = 0
 ----------------------------------------------------------------------
 -- THE LAYOUT, and why it looks the way it does
 --
--- The first version gave every row a bright "Do it" button, a "favourite / add" button and an "up"
+-- The first version gave every row a bright "Do it" button, a "favorite / add" button and an "up"
 -- button (gone: TeK asked), and every drawer a filled pill. Ten rows of that is thirty buttons shouting at once, which is
 -- what TeK called cluttered. Now:
 --   * the drawers are plain words down the side; the open one gets a gold edge and its count
 --   * the whole row IS the button: click the name and you do it
---   * a favourite is a small dot at the end of the row: filled gold when it is one, an empty ring when
+--   * a favorite is a small dot at the end of the row: filled gold when it is one, an empty ring when
 --     it is not. Click the dot to change it.
 --   * chains are a drawer of their own instead of a crowded strip along the bottom
 --   * settings are a page that covers the list, not a panel the list shows through
@@ -63,7 +63,7 @@ local function RailItem(parent, label, onClick, tip)
   return b
 end
 
--- the favourite dot: a ring when it is not one, filled gold when it is
+-- the favorite dot: a ring when it is not one, filled gold when it is
 local function Dot(parent, onClick)
   local d = CreateFrame("Button", nil, parent)
   d:SetSize(30, 30)
@@ -88,8 +88,8 @@ local function Dot(parent, onClick)
     end
   end
   function d:Hover(on) self.hover = on self:Set(self.on, self.rowColour) end
-  K.Tip(d, "Favourite", "Favourites fill the wheel and the bar, in the order you add them. Click to add or remove.")
-  d:SetScript("OnClick", A.Safe("favourite dot", function() onClick() end))
+  K.Tip(d, "Favorite", "Favorites fill the wheel and the bar, in the order you add them. Click to add or remove.")
+  d:SetScript("OnClick", A.Safe("favorite dot", function() onClick() end))
   return d
 end
 
@@ -199,7 +199,7 @@ function O:Build()
     function r:Hover(on) self:Paint(on) end
     r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     r:SetScript("OnClick", A.Safe("emote row", function(_, button)
-      -- right-click a favourite: move it to the front (first slot on the wheel and the bar)
+      -- right-click a favorite: move it to the front (first slot on the wheel and the bar)
       if button == "RightButton" then
         if r.emote and O.cat == "favourites" then
           A.Emotes:FavouriteToFront(r.emote.token)
@@ -381,7 +381,7 @@ function O:Paint()
   -- The order is read once and then held while the window stays open. With "most used first" on, doing
   -- an emote used to move it to the top at once, so the row TeK had just clicked jumped away and looked
   -- as if it had vanished. It re-sorts next time you open the window, switch drawer or search.
-  -- Favourites are the exception: removing one must take it off that list straight away.
+  -- Favorites are the exception: removing one must take it off that list straight away.
   local key = cat .. "\0" .. (self.filter or "")
   local all
   if isChains then
@@ -431,7 +431,7 @@ function O:Paint()
     elseif (self.filter or "") ~= "" then
       emptyText = "Nothing in this drawer matches \"" .. self.filter .. "\".\nTry Everything, or clear the search."
     elseif cat == "favourites" then
-      emptyText = "No favourites yet.\n\nClick the ring at the end of any emote's row to keep it here.\nFavourites fill the wheel and the bar."
+      emptyText = "No favorites yet.\n\nClick the ring at the end of any emote's row to keep it here.\nFavorites fill the wheel and the bar."
     elseif cat == "recent" then
       emptyText = "Emotes you do show up here."
     else
@@ -557,9 +557,9 @@ function O:BuildSettings()
   number(1, "Little button size", "In pixels", "How big the little button is, in pixels.", "launcherSize", 2)
   number(1, "Pause in a chain", "Seconds between steps", "How long a chain waits between one emote and the next (0.2 to 5 seconds).", "chainGap", 0.2)
 
-  toggle(2, "The bar", "Your top favourites",
-    "A row of buttons for your first favourites, always on screen. Use Move the bar below to place it.", "bar")
-  number(2, "Buttons on the bar", "How many it shows", "How many favourites the bar shows.", "barCount", 1)
+  toggle(2, "The bar", "Your top favorites",
+    "A row of buttons for your first favorites, always on screen. Use Move the bar below to place it.", "bar")
+  number(2, "Buttons on the bar", "How many it shows", "How many favorites the bar shows.", "barCount", 1)
   toggle(2, "Most used first", "Top of each drawer", "The emotes you use most float to the top of each drawer.", "sortUsed")
   toggle(2, "Ask before a rude one", "A check before you send it",
     "Anything on the rude list asks first, so a slip of the mouse does not spit on someone. Type /tem yes to go ahead.", "confirmRude")

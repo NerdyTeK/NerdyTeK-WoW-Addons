@@ -1,7 +1,7 @@
 ﻿NerdyTeK Flight Games
 ============================================================
 
-Version 2.4.1 · made by TeK (NerdyTeK)
+Version 2.4.2 · made by TeK (NerdyTeK)
 
 For World of Warcraft: Forever only (client 1.60, interface 16001). Not made or tested for retail,
 Classic or any other version.

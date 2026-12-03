@@ -36,7 +36,7 @@ T.BY = {
     { "In Minecraft, what hisses and blows up next to you?", "A Creeper", "A Zombie", "A Skeleton", "An Enderman" },
     { "What is the hero of The Legend of Zelda called?", "Link", "Zelda", "Ganon", "Epona" },
     { "Which of these is a battle royale game?", "Fortnite", "Tetris", "The Sims", "Pong" },
-    { "What colour is Sonic the Hedgehog?", "Blue", "Red", "Green", "Yellow" },
+    { "What color is Sonic the Hedgehog?", "Blue", "Red", "Green", "Yellow" },
     { "Which studio makes World of Warcraft?", "Blizzard", "Valve", "Bungie", "Rockstar" },
     { "In Tetris, what do you clear?", "Lines", "Rings", "Coins", "Cards" },
     { "What does RPG stand for?", "Role-playing game", "Rapid power game", "Real player game", "Random party game" },

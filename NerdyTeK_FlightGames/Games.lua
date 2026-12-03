@@ -334,7 +334,7 @@ function Pegs:Step(dt, mx, my)
   if self.bucket.x <= 0 then self.bucket.x = 0 self.bucketV = math.abs(self.bucketV) end
   if self.bucket.x + self.bucket.w >= W then self.bucket.x = W - self.bucket.w self.bucketV = -math.abs(self.bucketV) end
 
-  -- aiming: a dotted arc from the launcher towards the mouse
+  -- aiming: a dotted arc from the launcher toward the mouse
   if not self.ball then
     local tx = (mx or W / 2) - W / 2
     local ty = (my or 0) - (H - 16)
@@ -435,9 +435,9 @@ end
 ----------------------------------------------------------------------
 -- Snake  -  rebuilt on a grid
 --
--- The first version steered a free-floating head by turning it towards the cursor a few radians a
+-- The first version steered a free-floating head by turning it toward the cursor a few radians a
 -- second. On paper that is nicer than four arrow keys. In practice TeK could not see what he was meant
--- to be eating, and a head that curves towards wherever your mouse happens to be ends up orbiting it
+-- to be eating, and a head that curves toward wherever your mouse happens to be ends up orbiting it
 -- in a little circle, which is not a game.
 --
 -- So: a grid. The snake moves one cell at a time, the food is a fat pulsing dot with a ring round it
@@ -454,7 +454,7 @@ G.snake = Snake
 
 local CELL = 15
 local COLS, ROWS_S = math.floor(W / CELL), math.floor(H / CELL)
-local function cx(c) return (c - 0.5) * CELL end        -- cell -> board centre
+local function cx(c) return (c - 0.5) * CELL end        -- cell -> board center
 local function cy(r) return (r - 0.5) * CELL end
 
 function Snake:Start()
@@ -686,8 +686,8 @@ end
 -- nothing moves by itself, so it is the one to play when you are half watching chat. The fewer turns it
 -- takes you, the higher the score.
 --
--- The faces are game icons, each on a colour of its own. If this client does not have one of the icons the
--- colour still makes the pair, so the game can never become unwinnable.
+-- The faces are game icons, each on a color of its own. If this client does not have one of the icons the
+-- color still makes the pair, so the game can never become unwinnable.
 ----------------------------------------------------------------------
 
 local Pairs = { id = "pairs", card = "Find the matching pairs", name = "Pairs", blurb = "Find the matching pairs. No clock, no rush.",

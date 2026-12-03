@@ -2,7 +2,7 @@
 ## Title: |cffff3030NerdyTeK|r |cffffd100Flight Games|r
 ## Notes: Something to do on a long flight path. An arcade, a casino and trivia, and they close the moment you land. Made by TeK / NerdyTeK.
 ## Author: TeK / NerdyTeK
-## Version: 2.4.1
+## Version: 2.4.2
 ## X-Curse-Project-ID: 1845604
 ## SavedVariables: NerdyTeKFlightGamesDB
 ## IconTexture: Interface\AddOns\NerdyTeK_FlightGames\Media\icon

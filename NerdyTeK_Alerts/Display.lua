@@ -2,7 +2,7 @@
 -- The two on-screen alerts. Both are click-through (they never block your mouse) and hide when you hide the UI.
 --   BIG CRIT   gold text with the damage number, pops in, holds a moment, fades. A short gold screen flash.
 --   INTERRUPT  red text, the spell icon and a shrinking bar for how long you have left. Stays while the cast
---              lasts and a red edge pulse. Different colour, different shape: you know which one it is at a glance.
+--              lasts and a red edge pulse. Different color, different shape: you know which one it is at a glance.
 --
 -- The animation runs from ONE update script that exists only while an alert is on screen, so there is no cost
 -- when nothing is showing.
@@ -36,10 +36,10 @@ local driver
 local moveMode = false
 
 ----------------------------------------------------------------------
--- LOOK: a picture behind the words, a colour, and a way for it to arrive
+-- LOOK: a picture behind the words, a color, and a way for it to arrive
 --
 -- The alert used to be one gold line of text that always came in the same way. These are the knobs TeK
--- asked for. Every piece of art is white with an alpha channel, so ONE file serves every colour: the
+-- asked for. Every piece of art is white with an alpha channel, so ONE file serves every color: the
 -- game tints it. All of it is abstract and drawn in code - bursts, rings, streaks - so there is nothing
 -- in here that belongs to anybody else.
 ----------------------------------------------------------------------
@@ -72,7 +72,7 @@ D.COLOURS = {
   purple = { 0.72, 0.48, 1.00, label = "Purple" },
   pink   = { 1.00, 0.45, 0.78, label = "Pink" },
   white  = { 1.00, 1.00, 1.00, label = "White" },
-  custom = { 1.00, 0.82, 0.15, label = "My own colour" },
+  custom = { 1.00, 0.82, 0.15, label = "My own color" },
 }
 D.COLOUR_ORDER = { "gold", "red", "orange", "green", "blue", "purple", "pink", "white", "custom" }
 
@@ -87,7 +87,7 @@ function D.Hex(str)
   return r / 255, g / 255, b / 255
 end
 
--- the colour this alert should be painted in, whatever the player picked
+-- the color this alert should be painted in, whatever the player picked
 function D:Colour(kind)
   if kind == "critBig" or kind == "critSuper" then
     local c = D.COLOURS[A:Get(kind .. "Colour")] or D.COLOURS.orange
@@ -261,7 +261,7 @@ local function MakeAlert(kind, frameName, flashName, r, g, b)
   a.gate:SetAllPoints(f)
   f = a.gate
 
-  -- the picture sits BEHIND everything, centred on the frame, and never eats a click
+  -- the picture sits BEHIND everything, centerd on the frame, and never eats a click
   a.art = f:CreateTexture(nil, "BACKGROUND")
   a.art:SetPoint("CENTER", f, "CENTER", 0, 0)
   a.art:SetBlendMode("ADD")
@@ -542,7 +542,7 @@ local function Tick(_, dt)
   if not any then driver:SetScript("OnUpdate", nil) end
 end
 
--- Put the chosen picture and colour on, just before it appears. Done per show rather than once at
+-- Put the chosen picture and color on, just before it appears. Done per show rather than once at
 -- build time, so changing a setting takes effect on the very next alert with no reload.
 -- The settings are named crit* and int*, but the interrupt alert's kind is "interrupt". Dress used to
 -- read a.kind straight in, so the interrupt alert looked up "interruptArt", "interruptColour" and the
@@ -697,8 +697,8 @@ function D:ShowInterrupt(info)
     if caster then line = (line ~= "" and (line .. "  -  ") or "") .. caster end
     a.sub:SetText(line)
   end
-  -- the icon sits to the left of the word INTERRUPT!, and the pair is centred together: the main line moves
-  -- right by half the icon's width and the lines under it move back by the same amount, so they stay centred.
+  -- the icon sits to the left of the word INTERRUPT!, and the pair is centerd together: the main line moves
+  -- right by half the icon's width and the lines under it move back by the same amount, so they stay centerd.
   local shift = 0
   if info.icon then
     shift = (56 + 12) / 2
@@ -734,7 +734,7 @@ function D:InterruptShowing()
   return nil
 end
 
--- the cast ended (finished, interrupted, cancelled): fade the alert out
+-- the cast ended (finished, interrupted, canceled): fade the alert out
 function D:HideInterrupt(key)
   local a = alerts.interrupt
   if a and a.active and (key == nil or a.key == key) and not a.dying then a.dying, a.dt = true, 0 end

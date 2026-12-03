@@ -19,7 +19,7 @@
 
 local ADDON, A = ...
 A.name = ADDON
-A.version = "1.5.4"
+A.version = "1.5.5"
 NerdyTeKJournal = A
 
 local PREFIX = "|cffffd133NerdyTeK Journal|r: "

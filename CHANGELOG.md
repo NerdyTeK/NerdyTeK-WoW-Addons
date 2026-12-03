@@ -1,5 +1,10 @@
 # What's new
 
+## 2026-12-03: Alerts 1.9.8, Emotes 1.6.1, Journal 1.5.5, Flight Games 2.4.2
+
+- Every label, tooltip, message and help line now uses American spelling: Favorites, Color, Honored and so on.
+- Nothing else changed. Your settings, favorites, colors and custom sounds are kept.
+
 ## 2026-12-03: Alerts 1.9.7, Emotes 1.6.0, Journal 1.5.4, Flight Games 2.4.1
 
 ### New in every addon

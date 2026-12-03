@@ -1,6 +1,6 @@
 # NerdyTeK Emotes
 
-**Version 1.6.0** · made by TeK (NerdyTeK)
+**Version 1.6.1** · made by TeK (NerdyTeK)
 
 > **For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail, Classic or any other version.
 

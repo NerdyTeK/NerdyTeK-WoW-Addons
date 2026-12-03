@@ -7,7 +7,7 @@
 --      and Midnight keeps the combat log away from addons entirely - asking for it is what raised the
 --      "addon blocked" popup for five versions. UNIT_COMBAT still arrives: a hit on your target, whether it
 --      was a crit, and how much. It does NOT say who landed it (measured on this client by the authors of
---      ForeverPlus; see tools/CLIENT_FACTS.md), so "was it mine?" is a judgement, explained at MineLikely.
+--      ForeverPlus; see tools/CLIENT_FACTS.md), so "was it mine?" is a judgment, explained at MineLikely.
 --   2. The real combat log, on a client that allows it (anything modern that is not Midnight-restricted).
 --   3. Combat chat messages, on a genuinely old client that has neither.
 --

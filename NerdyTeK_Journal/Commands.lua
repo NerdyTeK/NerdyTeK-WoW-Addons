@@ -14,7 +14,7 @@ local HELP = {
   { "/jn chapters", "your story, one chapter per level" },
   { "/jn story", "the big moments only, from the beginning" },
   { "/jn stats", "the numbers: levels, quests, deaths and the rest" },
-  { "/jn catchup", "summarise what this character already is, for a book started late" },
+  { "/jn catchup", "summarize what this character already is, for a book started late" },
   { "/jn export", "the whole book as text you can copy out" },
   { "/jn setup", "run the first-time setup again" },
   { "/jn guide", "the help book: what everything does, in plain words" },

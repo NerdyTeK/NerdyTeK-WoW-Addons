@@ -1,14 +1,14 @@
 -- NerdyTeK Emotes - Core
 -- Made by TeK / NerdyTeK.
 --
--- The idea in one line: every emote the game has, two clicks away, without memorising a single command.
+-- The idea in one line: every emote the game has, two clicks away, without memorizing a single command.
 -- The list is read from the GAME'S OWN emote table, not from a list I typed out, so it is right for this
 -- client, in this language, and cannot go stale.
 --
 -- Three ways to use it, because they suit different moments:
 --   the wheel    hold a key, flick the mouse, let go. Fastest, no window.
---   the bar      a few favourites as buttons, always there.
---   the window   search everything, build chains, set favourites.
+--   the bar      a few favorites as buttons, always there.
+--   the window   search everything, build chains, set favorites.
 --
 -- Living next to your other addons: it never replaces or wraps a Blizzard or addon function, never changes
 -- a game setting, writes no global that does not start with NerdyTeK, and listens only to the events the
@@ -18,7 +18,7 @@
 
 local ADDON, A = ...
 A.name = ADDON
-A.version = "1.6.0"
+A.version = "1.6.1"
 NerdyTeKEmotes = A
 
 local PREFIX = "|cffffd133NerdyTeK Emotes|r: "
@@ -31,7 +31,7 @@ end
 ----------------------------------------------------------------------
 
 local DEFAULTS = {
-  -- THE WHEEL: hold the key, flick the mouse towards the one you want, let go
+  -- THE WHEEL: hold the key, flick the mouse toward the one you want, let go
   wheel = true,
   wheelSlots = 12,        -- how many go round the ring (8 or 12)
   wheelPages = 3,         -- how many ringfuls you can flick through
@@ -42,13 +42,13 @@ local DEFAULTS = {
   launcherSize = 34,
   launcherAlpha = 1.0,
   launcherPos = { point = "CENTER", relPoint = "CENTER", x = 240, y = -200 },
-  -- THE BAR: a few favourites as buttons
+  -- THE BAR: a few favorites as buttons
   bar = false,
   barCount = 8,
   barSize = 32,
   barGrow = "right",
   barVertical = false,
-  -- BEHAVIOUR
+  -- BEHAVIOR
   recentCount = 12,       -- how many to remember in Recent
   sortUsed = true,        -- the ones you use most float to the top of All
   chainGap = 1.2,         -- seconds between the steps of a chain
@@ -155,7 +155,7 @@ end
 
 -- which spells this character watches
 -- The key everything per-character is saved under. It must NEVER change for a character that already
--- has data: this string is what their favourites and chains are filed behind.
+-- has data: this string is what their favorites and chains are filed behind.
 function A:CharKey()
   local name = UnitName("player") or "?"
   local realm = GetRealmName and GetRealmName() or "?"
@@ -170,7 +170,7 @@ function A:CharName()
   return name .. " of " .. realm
 end
 
--- everything personal (favourites, chains, what you use) is per character
+-- everything personal (favorites, chains, what you use) is per character
 function A:Mine(bucket)
   self.db[bucket] = self.db[bucket] or {}
   local key = self:CharKey()
@@ -412,11 +412,11 @@ A:On("PLAYER_LOGIN", A, function()
       end,
       refresh = function() if A.MinimapButton then A.MinimapButton:Apply() end end,
       status = function()
-        return #A.Emotes.list .. " emotes, " .. #A.Emotes:Favourites() .. " favourites"
+        return #A.Emotes.list .. " emotes, " .. #A.Emotes:Favourites() .. " favorites"
       end,
       actions = {
         { label = "The wheel", tip = "Open the emote wheel.", fn = function() A.Wheel:Toggle() end },
-        { label = "Quick bar", tip = "Show or hide the row of favourite buttons.", fn = function()
+        { label = "Quick bar", tip = "Show or hide the row of favorite buttons.", fn = function()
             A:Set("bar", not A:Get("bar")) end },
         { label = "Help", tip = "The help book.", fn = function() A.Guide:Help() end },
       },

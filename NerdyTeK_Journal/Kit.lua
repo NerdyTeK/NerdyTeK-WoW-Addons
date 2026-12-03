@@ -2,8 +2,8 @@
 -- THE SAME FILE IS IN EVERY NERDYTEK ADDON. Do not edit one copy: edit the master in shared/ and rebuild.
 --
 -- The rounded widgets and the eight themes that every NerdyTeK window is built from: a rounded rectangle,
--- a pill button, a switch, a text box, a segmented picker, and the colour table they all paint from.
--- Changing a theme swaps the numbers inside one shared colour table and repaints everything registered,
+-- a pill button, a switch, a text box, a segmented picker, and the color table they all paint from.
+-- Changing a theme swaps the numbers inside one shared color table and repaints everything registered,
 -- so a window does not have to be rebuilt to change its look.
 
 local ADDON, A = ...
@@ -13,7 +13,7 @@ A.Kit = K
 local MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\"
 local DISC = MEDIA .. "round"
 
--- The eight themes, the same names and colours in every NerdyTeK addon, so their windows match.
+-- The eight themes, the same names and colors in every NerdyTeK addon, so their windows match.
 -- Only the handful of roles this window actually paints are kept: no theme engine, just a table swap.
 local THEMES = {
   horde    = { name = "Horde",    bg = {0.060,0.050,0.052,0.98}, card = {0.135,0.115,0.118,1}, fill = {0.26,0.14,0.14,1}, hover = {0.40,0.18,0.17,1}, gold = {1.00,0.82,0.18,1}, red = {1.00,0.30,0.30,1}, dim = {0.72,0.68,0.64,1}, text = {0.96,0.94,0.90,1} },
@@ -29,8 +29,8 @@ A.THEMES = THEMES
 K.THEMES = THEMES
 A.THEME_ORDER = { "horde", "alliance", "forsaken", "goblin", "void", "forest", "frost", "graphite" }
 
--- the colours this window paints with; ApplyTheme() swaps the numbers inside this one table, so everything
--- already drawn picks the new colour up on its next repaint
+-- the colors this window paints with; ApplyTheme() swaps the numbers inside this one table, so everything
+-- already drawn picks the new color up on its next repaint
 local COL = {
   bg = { 0.075, 0.075, 0.09, 0.98 }, ring = { 1, 1, 1, 0.08 }, card = { 0.135, 0.135, 0.165, 1 },
   fill = { 0.21, 0.21, 0.25, 1 }, hover = { 0.28, 0.28, 0.33, 1 }, text = { 1, 1, 1, 1 }, dim = { 0.64, 0.66, 0.72, 1 },
@@ -53,7 +53,7 @@ function K:ApplyTheme()
     if c then for i = 1, 4 do COL[key][i] = c[i] or COL[key][i] end end
   end
   -- "Glass windows" (3 Dec 2026, TeK: "a smooth clean maybe clear rounded iphone ios style"): the same
-  -- colours, see-through, so the game shows softly behind every NerdyTeK window. One switch for all of
+  -- colors, see-through, so the game shows softly behind every NerdyTeK window. One switch for all of
   -- them in the NerdyTeK menu; off unless you turn it on.
   local shared = rawget(_G, "NerdyTeKShared")
   local glass = shared and shared.hub and shared.hub.glass
@@ -391,10 +391,10 @@ end
 ----------------------------------------------------------------------
 -- A THEME CHANGE ALWAYS REPAINTS
 --
--- Picking a theme used to SAVE the name and do nothing else. The colours only moved when this addon's
+-- Picking a theme used to SAVE the name and do nothing else. The colors only moved when this addon's
 -- own options window happened to be built, so the hub's "all of them at once" row, the theme arriving
 -- from another NerdyTeK addon, and even each addon's own bar at login all stayed in the default
--- colours. TeK's report said theme=forest in all five addons; none of them looked it.
+-- colors. TeK's report said theme=forest in all five addons; none of them looked it.
 --
 -- So the repaint hangs off the setting itself: every way the theme can change goes through A:Set, and
 -- A:Set now repaints and tells the others. And at login every addon paints its theme once.
@@ -415,7 +415,7 @@ do
   end
   if A.On then
     A:On("PLAYER_LOGIN", K, function()
-      -- A brand-new install starts in your faction's colours (Alliance blue, Horde red), not always Horde.
+      -- A brand-new install starts in your faction's colors (Alliance blue, Horde red), not always Horde.
       -- If another NerdyTeK addon already has a look, a new one joins that instead, so adding an addon
       -- never repaints the ones you already set up. Only ever decided once; after that it is your choice.
       pcall(K.FirstTheme, A)

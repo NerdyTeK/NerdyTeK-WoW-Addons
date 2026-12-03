@@ -35,8 +35,8 @@ W.hover = nil
 -- what sits in each slot
 ----------------------------------------------------------------------
 
--- The slots are filled from your favourites, then from what you use most, so a brand new player gets
--- something sensible without setting anything up, and a player who has set favourites gets exactly
+-- The slots are filled from your favorites, then from what you use most, so a brand new player gets
+-- something sensible without setting anything up, and a player who has set favorites gets exactly
 -- what they chose.
 function W:Slots(page)
   page = page or 1
@@ -53,9 +53,9 @@ function W:Slots(page)
     for i = 1, n do if out[i] then any = true break end end
     if any then return out end
   end
-  -- nothing set for this page: fall back to favourites, then most used
-  -- 1.5.6: EVERY page gets filled. This used to top the list up only when there were fewer favourites
-  -- than one ring holds, so with a ringful of favourites pages two and three came up empty (TeK: "there
+  -- nothing set for this page: fall back to favorites, then most used
+  -- 1.5.6: EVERY page gets filled. This used to top the list up only when there were fewer favorites
+  -- than one ring holds, so with a ringful of favorites pages two and three came up empty (TeK: "there
   -- is only something on the first tab of wheel"). The list is also a copy now, never the category itself.
   local pool = {}
   for _, e in ipairs(A.Emotes:InCategory("favourites")) do pool[#pool + 1] = e end
@@ -122,7 +122,7 @@ local function MakeSlice(i)
   return f
 end
 
--- the ring grows with the number of slots, so neighbours never touch
+-- the ring grows with the number of slots, so neighbors never touch
 local function Radius(n)
   local need = (SLICE_W + 8) * n / TWO_PI
   return math.max(A:Get("wheelSize") / 2, need)

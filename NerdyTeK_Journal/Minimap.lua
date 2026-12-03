@@ -141,7 +141,7 @@ function MM:Build()
   end
 end
 
--- the coin comes in every theme colour; "horde" is the plain icon.tga, the rest are icon_<theme>.tga
+-- the coin comes in every theme color; "horde" is the plain icon.tga, the rest are icon_<theme>.tga
 function MM:Retexture()
   if not self.icon then return end
   local t = A:ThemeName()

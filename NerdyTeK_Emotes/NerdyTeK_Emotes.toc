@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: |cffff3030NerdyTeK|r |cffffd100Emotes|r
-## Notes: Every emote the game has, on a wheel, a bar, or in a searchable window. Chains, favourites and your own lines. Made by TeK / NerdyTeK.
+## Notes: Every emote the game has, on a wheel, a bar, or in a searchable window. Chains, favorites and your own lines. Made by TeK / NerdyTeK.
 ## Author: TeK / NerdyTeK
-## Version: 1.6.0
+## Version: 1.6.1
 ## X-Curse-Project-ID: 1845600
 ## SavedVariables: NerdyTeKEmotesDB
 ## IconTexture: Interface\AddOns\NerdyTeK_Emotes\Media\icon

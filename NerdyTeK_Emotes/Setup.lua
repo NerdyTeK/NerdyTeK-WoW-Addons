@@ -14,8 +14,8 @@ local function Define()
     title = "NerdyTeK Emotes",
 
     quickstart = Join(
-      GOLD .. "1  Pick favourites|r  " .. GOLD .. "/tem|r opens the window. Star the ones you like, or press " ..
-        BLUE .. "Pick some for me|r. Favourites fill the wheel and the bar, in the order you add them.",
+      GOLD .. "1  Pick favorites|r  " .. GOLD .. "/tem|r opens the window. Star the ones you like, or press " ..
+        BLUE .. "Pick some for me|r. Favorites fill the wheel and the bar, in the order you add them.",
       GOLD .. "2  Bind the wheel|r  Game Menu > Key Bindings > NerdyTeK Emotes. " .. BLUE .. "Hold|r the key, " ..
         "flick the mouse at the one you want, " .. BLUE .. "let go|r. Let go in the middle to pick nothing.",
       GOLD .. "3  Try a chain|r  " .. GOLD .. "/tem chain add hello wave bow smile|r, then " ..
@@ -25,14 +25,14 @@ local function Define()
     pages = {
       {
         id = "favs",
-        title = "Your favourites",
-        intro = "Favourites are the point of the whole thing: they fill the wheel and the bar, in the order " ..
+        title = "Your favorites",
+        intro = "Favorites are the point of the whole thing: they fill the wheel and the bar, in the order " ..
           "you put them. Start with a set and change it whenever.",
         rows = {
           { kind = "action", label = "Start me off", desc = "A sensible handful: wave, dance, laugh, thanks, cheer and so on.",
             button = "Pick some for me", width = 180, accent = "gold", fn = function()
               local n = A.Emotes:SuggestFavourites()
-              A.Say(n > 0 and ("added " .. n .. " favourites.") or "you already have some.")
+              A.Say(n > 0 and ("added " .. n .. " favorites.") or "you already have some.")
             end },
           { kind = "action", label = "Or choose them yourself", desc = "Opens the window with every emote your client has.",
             button = "Open the list", width = 180, fn = function() A.Options:Build() A.Options.window:Show() end },
@@ -61,11 +61,11 @@ local function Define()
       {
         id = "rest",
         title = "The bar, and the rest",
-        intro = "The bar is a row of buttons for your top favourites. Off by default: nothing goes on your " ..
+        intro = "The bar is a row of buttons for your top favorites. Off by default: nothing goes on your " ..
           "screen unless you ask for it.",
         rows = {
-          { kind = "toggle", key = "bar", label = "The bar of buttons", desc = "Your top favourites, always on screen." },
-          { kind = "number", key = "barCount", label = "How many buttons", step = 1, desc = "Taken from the top of your favourites." },
+          { kind = "toggle", key = "bar", label = "The bar of buttons", desc = "Your top favorites, always on screen." },
+          { kind = "number", key = "barCount", label = "How many buttons", step = 1, desc = "Taken from the top of your favorites." },
           { kind = "action", label = "Put it where you want it", desc = "Unlocks it so you can drag it. Press again when happy.",
             button = "Move the bar", width = 170, accent = "gold", fn = function()
               local on = A.Bar:SetMoveMode(not A.Bar.moving)
@@ -91,18 +91,18 @@ local function Define()
           "  Letting go near the MIDDLE picks nothing, so pointing at nothing is always an answer.",
           GOLD .. "The little button|r  a small round NerdyTeK icon you can drag anywhere on screen. " ..
             "Left-click for the whole list, right-click for the wheel. On by default.",
-          GOLD .. "The bar|r  a row of buttons for your top favourites, always there. Off until you turn it on.",
+          GOLD .. "The bar|r  a row of buttons for your top favorites, always there. Off until you turn it on.",
           GOLD .. "The window|r  " .. GOLD .. "/tem|r. Every emote your client has, in drawers, with a search box. " ..
-            "This is where you set favourites and build chains.",
+            "This is where you set favorites and build chains.",
           GOLD .. "Straight from chat|r  " .. GOLD .. "/tem dance|r. Part of the name is enough.")
       end },
-      { title = "Favourites, and the order they go in", subtitle = "What fills the wheel", text = function()
+      { title = "Favorites, and the order they go in", subtitle = "What fills the wheel", text = function()
         return Join(
-          "Favourites fill the wheel and the bar, " .. BLUE .. "in the order you added them|r. Slot one is " ..
+          "Favorites fill the wheel and the bar, " .. BLUE .. "in the order you added them|r. Slot one is " ..
             "straight up, then clockwise.",
           "To change the order, click the dots to take them off, then add them back in the order you want.",
           GOLD .. "/tem fav <name>|r adds or removes one from chat. " .. GOLD .. "/tem favs|r lists them in order.",
-          "With no favourites set, the wheel fills itself from what you use most, so it is useful on day one.")
+          "With no favorites set, the wheel fills itself from what you use most, so it is useful on day one.")
       end },
       { title = "Chains", subtitle = "Several emotes in a row", text = function()
         return Join(
@@ -190,11 +190,11 @@ local function Define()
 
     tour = {
       { frame = function() return A.Options and A.Options.window end, title = "Everything is in here",
-        text = "Drawers down the left, search at the top, and a row per emote. Click a row to do it; the dot at the end makes it a favourite." },
+        text = "Drawers down the left, search at the top, and a row per emote. Click a row to do it; the dot at the end makes it a favorite." },
       { frame = function() return A.Options and A.Options.search end, title = "Search",
         text = "Type any part of a name or a slash command. It searches whatever drawer you are in." },
       { frame = function() return A.Bar and A.Bar.frame end, title = "The bar",
-        text = "Your top favourites as buttons. Turn it on in Settings, then /tem move to place it." },
+        text = "Your top favorites as buttons. Turn it on in Settings, then /tem move to place it." },
       { frame = function() return A.MinimapButton and A.MinimapButton.btn end, title = "The coin",
         text = "Left-click opens this window. The wheel is a keybind: Game Menu > Key Bindings > NerdyTeK Emotes." },
     },
@@ -202,7 +202,7 @@ local function Define()
     finish = function()
       A:Apply()
       local n = #A.Emotes:InCategory("favourites")
-      A.Say(n > 0 and (n .. " favourites ready. Bind the wheel in Game Menu > Key Bindings.")
+      A.Say(n > 0 and (n .. " favorites ready. Bind the wheel in Game Menu > Key Bindings.")
         or "nothing starred yet. |cffffd133/tem|r to pick some, or |cffffd133/tem suggest|r.")
     end,
   })

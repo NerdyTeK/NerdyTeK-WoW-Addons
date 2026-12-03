@@ -1,6 +1,6 @@
 # NerdyTeK Alerts
 
-**Version 1.9.7** · made by TeK (NerdyTeK)
+**Version 1.9.8** · made by TeK (NerdyTeK)
 
 > **For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail, Classic or any other version.
 

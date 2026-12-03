@@ -17,7 +17,7 @@
 
 local ADDON, A = ...
 A.name = ADDON
-A.version = "1.9.7"
+A.version = "1.9.8"
 NerdyTeKAlerts = A   -- the one public table: other addons of yours can read A.version or call A.Display / A.Sound
 
 local PREFIX = "|cffffd133NerdyTeK Alerts|r: "
@@ -40,7 +40,7 @@ local DEFAULTS = {
   critCooldown = 1.2,     -- seconds between two crit alerts (so a fast crit chain does not spam)
   critBest = 0,           -- the biggest crit seen so far (kept between sessions; used by "Set from my best crit")
   -- three tiers: CRIT! from critThreshold, BIG CRIT! from critBigAt, SUPER CRIT!! from critSuperAt.
-  -- Each tier has its own colour, sound and effect. 0 turns a tier off. A new install (or an update) starts
+  -- Each tier has its own color, sound and effect. 0 turns a tier off. A new install (or an update) starts
   -- the two upper tiers at twice and four times the normal one.
   critTiers = true,
   critBigAt = 0,
@@ -72,13 +72,13 @@ local DEFAULTS = {
   critFile = "crit.ogg",
   intFile = "interrupt_beep.ogg",
   channel = "Master",     -- which game volume slider the sound follows
-  -- look: the picture, the colour and the way each alert arrives
+  -- look: the picture, the color and the way each alert arrives
   critArt = "burst",      -- the picture behind the crit: none/burst/shockwave/slash/claw/ring/banner/icon/custom
   critArtSize = 190,      -- how big that picture is, in pixels
   critArtAlpha = 0.55,    -- how strong it is. Low is a hint behind the number; high is in your face.
   critAnim = "slam",      -- how it arrives: one of Display.lua D.ANIM_ORDER
-  critColour = "gold",    -- the colour of the text, the flash and the picture
-  critHex = "ffd133",     -- used only when critColour is "custom". Six hex digits, as in a web colour.
+  critColour = "gold",    -- the color of the text, the flash and the picture
+  critHex = "ffd133",     -- used only when critColour is "custom". Six hex digits, as in a web color.
   critHold = 1.4,         -- seconds it stays at full strength before fading
   critArtFile = "",       -- used only when critArt is "custom": a file you dropped in the Media folder
   intArt = "slash",
@@ -160,7 +160,7 @@ function A.Validate(key, v)
     if A.Sound and A.Sound.GameSound and A.Sound.GameSound(v) then return v end
     return A.Sound and A.Sound.CleanName(v) or nil
   elseif rule == "hex" then
-    -- six hex digits, as in a web colour. A "#" in front is fine; anything else is not a colour.
+    -- six hex digits, as in a web color. A "#" in front is fine; anything else is not a color.
     local t = tostring(v or ""):gsub("^#", ""):gsub("%s", "")
     if #t == 6 and not t:find("[^0-9a-fA-F]") then return t:lower() end
     return nil
