@@ -76,9 +76,9 @@ The settings window is a column of cards:
   Big crit alert                On/off, the damage number (with − and + buttons, Shift-click for big
                                 steps), Set from my best crit, your pet's crits, and Count every
                                 crit I see.
-  Bigger crits: three tiers     The BIG and SUPER numbers (0 turns a tier off), their colours and
+  Bigger crits: three tiers     The BIG and SUPER numbers (0 turns a tier off), their colors and
                                 sounds, a Try button for each.
-  PvP kill alert                On/off, streaks, colour, sounds, Try buttons, your kill count.
+  PvP kill alert                On/off, streaks, color, sounds, Try buttons, your kill count.
   Interrupt alert               Which casts, which enemies, anything attacking you, only when your
                                 interrupt is ready, and the spell list.
   Sound                         A sound for each alert: > plays it, Use keeps it.
@@ -87,7 +87,7 @@ The settings window is a column of cards:
   How the crit alert looks / How the interrupt alert looks
       The picture behind the text (fifteen to choose from: Burst, Shockwave, Slash, Claw, Ring,
       Banner, Star, Lightning, Comet, Hex, Shield, Target, the spell's own icon, your own file, or
-      nothing), its size and strength, the colour, and how it arrives (seventeen ways, from Slam and
+      nothing), its size and strength, the color, and how it arrives (seventeen ways, from Slam and
       Double punch to Earthquake and Breathe; the arrows step through them and show each one).
   Help and fixes                The help book, a tour, the setup again, a report to copy, status,
                                 other addons, safe mode, and reset.
@@ -209,7 +209,7 @@ Typing is optional: everything is also in the settings.
   /ta ignore <spell or ID>      never alert for this spell
   /ta list                      show your priority and ignore lists
   /ta sound on|off              alert sounds
-  /ta flash on|off              the coloured screen flash
+  /ta flash on|off              the colored screen flash
   /ta scale <0.5-2>             how big the alerts are
   /ta test crit|big|super|kill|streak|interrupt
       show an alert and play its sound now
@@ -290,7 +290,7 @@ WHICH GAME
 Only for World of Warcraft: Forever (client 1.60, interface 16001). Not made or tested for retail,
 Classic or any other version.
 
-LICENCE
+LICENSE
 -------
 
 Free to use and share. All rights reserved by TeK (NerdyTeK).

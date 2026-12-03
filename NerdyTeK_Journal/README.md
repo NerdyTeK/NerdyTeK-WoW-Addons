@@ -86,7 +86,7 @@ did before you installed the Journal. The book reads them:
 
 ## The seals
 
-A seal (a small coloured star) marks a moment worth keeping: a round-number level, a new place, a first
+A seal (a small colored star) marks a moment worth keeping: a round-number level, a new place, a first
 dungeon, a boss or rare, a profession rank, a finished goal, or something you wrote yourself.
 
 The book keeps about 1,500 entries per character. When it fills up, the oldest **ordinary** entries roll
@@ -140,7 +140,7 @@ Typing is optional: everything is also in the book and its settings.
 | `/jn chapters` | your story, one chapter per level |
 | `/jn story` | the big moments only, from the beginning |
 | `/jn stats` | the numbers: levels, quests, deaths and the rest |
-| `/jn catchup` | summarise what this character already is, for a book started late |
+| `/jn catchup` | summarize what this character already is, for a book started late |
 | `/jn export` | the whole book as text you can copy out |
 | `/jn setup` | run the first-time setup again |
 | `/jn guide` | the help book: what everything does, in plain words |
@@ -205,6 +205,6 @@ to press Submit.
 **Only for World of Warcraft: Forever** (client 1.60, interface 16001).
 Not made or tested for retail, Classic or any other version.
 
-## Licence
+## License
 
 Free to use and share. All rights reserved by TeK (NerdyTeK).

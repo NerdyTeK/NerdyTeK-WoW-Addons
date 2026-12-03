@@ -74,10 +74,10 @@ Big, clear alerts for the moments that matter in a fight.
 
 ## NerdyTeK Emotes
 
-Every emote the game has, without memorising a single one.
+Every emote the game has, without memorizing a single one.
 
 - **The wheel.** Hold your key, flick the mouse, let go. Letting go in the middle picks nothing. Three pages of twelve.
-- **Favourites and a bar.** Your favourites fill the wheel and an optional row of buttons. With none set, it learns from what you use.
+- **Favorites and a bar.** Your favorites fill the wheel and an optional row of buttons. With none set, it learns from what you use.
 - **Chains.** Wave, bow, smile, one after another. Press **Make a chain** and click the emotes in order: nothing to type. Six come ready-made. A chain stops the moment a fight starts.
 - **Your own words.** Type any line and it goes out as an emote.
 
@@ -146,7 +146,7 @@ Type `/nt bug` in the game, say what happened in a sentence, and open the link i
 
 Nothing is ever cast, moved, bought or pressed for you. No game setting is changed, no other addon's code is replaced or wrapped, and nothing is sent anywhere.
 
-## Licence
+## License
 
 © 2026 TeK (NerdyTeK). All rights reserved. Free to download, use and share as the original zip; not to be sold, or republished as someone else's, without permission. See [LICENSE.txt](LICENSE.txt).
 The bundled Inter font is used under the SIL Open Font License.

@@ -6,8 +6,8 @@ Version 1.6.0 · made by TeK (NerdyTeK)
 For World of Warcraft: Forever only (client 1.60, interface 16001). Not made or tested for retail,
 Classic or any other version.
 
-Every emote the game has, on a wheel, a little button, a bar or in a searchable window. Favourites,
-chains of emotes and your own emote lines. Nothing to memorise.
+Every emote the game has, on a wheel, a little button, a bar or in a searchable window. Favorites,
+chains of emotes and your own emote lines. Nothing to memorize.
 
 The list comes straight from your game, so it is right for your client and your language, with
 nothing missing and nothing your server does not have.
@@ -48,7 +48,7 @@ touched.
 THE FIRST TIME YOU LOG IN
 -------------------------
 
-A short setup opens by itself. It asks a few questions, can fill your favourites with a sensible
+A short setup opens by itself. It asks a few questions, can fill your favorites with a sensible
 starting set, and shows you the wheel. You can run it again from the settings (Run the setup) or
 with /tem setup.
 
@@ -75,7 +75,7 @@ the full list, right-click it for the wheel.
 
 3. The bar:
 
-A row of buttons for your top favourites, always on screen. Off until you turn it on in the settings
+A row of buttons for your top favorites, always on screen. Off until you turn it on in the settings
 (The bar). Press Move the bar to drag it, then press it again to lock it.
 
 4. The window:
@@ -83,10 +83,10 @@ A row of buttons for your top favourites, always on screen. Off until you turn i
 Type /tem, click the little button, or click the TeK coin (with other NerdyTeK addons: Emotes → Open
 in the menu). The window has:
 
-  - Drawers down the left side: Favourites, Recent, Greet, Mood, Fun, Dance, Rude, Combat, Other,
+  - Drawers down the left side: Favorites, Recent, Greet, Mood, Fun, Dance, Rude, Combat, Other,
     and Everything.
   - A search box: type part of a name.
-  - A row per emote. Click it to do it. The dot on the right of a row makes it a favourite.
+  - A row per emote. Click it to do it. The dot on the right of a row makes it a favorite.
   - A Chains drawer under the others, and a box for your own emote line at the bottom of the window.
   - The gear button switches to the settings and back.
 
@@ -94,15 +94,15 @@ in the menu). The window has:
 
 /tem dance. Part of the name is enough.
 
-FAVOURITES
+FAVORITES
 ----------
 
-Favourites fill the wheel and the bar in the order you added them: slot one is straight up, then
-clockwise. To change the order, click the dots to take favourites off, then add them back in the
+Favorites fill the wheel and the bar in the order you added them: slot one is straight up, then
+clockwise. To change the order, click the dots to take favorites off, then add them back in the
 order you want.
 
-With no favourites set, the wheel fills itself from what you use most, so it is useful from day one.
-/tem suggest fills your favourites with a starting set.
+With no favorites set, the wheel fills itself from what you use most, so it is useful from day one.
+/tem suggest fills your favorites with a starting set.
 
 CHAINS
 ------
@@ -149,7 +149,7 @@ Press the gear in the window.
   The little button / Little button size
       Show the round button, and how big it is.
   Pause in a chain              Seconds between the steps of a chain.
-  The bar / Buttons on the bar  Show the favourites bar, and how many buttons it has.
+  The bar / Buttons on the bar  Show the favorites bar, and how many buttons it has.
   Most used first               The emotes you use most go to the top of each drawer.
   Ask before a rude one         A check before a rude emote is sent. /tem yes sends it.
   Minimap button                The TeK coin.
@@ -172,12 +172,12 @@ Typing is optional: everything is also in the window and the settings.
   /tem                          open or close the emote window
   /tem <name>                   do that emote (e.g. /tem dance). Part of the name is enough.
   /tem wheel                    open the wheel without a keybind (click one, or press Escape)
-  /tem bar on|off               the row of favourite buttons
+  /tem bar on|off               the row of favorite buttons
   /tem move                     unlock the bar so you can drag it (type it again to lock)
   /tem lock                     lock the bar where it is
-  /tem fav <name>               add or remove a favourite
-  /tem favs                     list your favourites in order
-  /tem suggest                  fill your favourites with a sensible starting set
+  /tem fav <name>               add or remove a favorite
+  /tem favs                     list your favorites in order
+  /tem suggest                  fill your favorites with a sensible starting set
   /tem chain add <name> <a> <b> ...
       build a chain, e.g. /tem chain add hello wave bow smile
   /tem chain remove <name>      delete one
@@ -198,7 +198,7 @@ Typing is optional: everything is also in the window and the settings.
   /tem report                   a block of text to copy into a bug report
   /tem bug                      report a bug: say what went wrong, get a link that opens the bug
                                 form filled in
-  /tem reset                    put the look back to the start (your favourites and chains are kept)
+  /tem reset                    put the look back to the start (your favorites and chains are kept)
   /tem help                     this list
 
 THE TEK COIN AND THE NERDYTEK MENU
@@ -257,7 +257,7 @@ WHICH GAME
 Only for World of Warcraft: Forever (client 1.60, interface 16001). Not made or tested for retail,
 Classic or any other version.
 
-LICENCE
+LICENSE
 -------
 
 Free to use and share. All rights reserved by TeK (NerdyTeK).

@@ -256,7 +256,7 @@ WHICH GAME
 Only for World of Warcraft: Forever (client 1.60, interface 16001). Not made or tested for retail,
 Classic or any other version.
 
-LICENCE
+LICENSE
 -------
 
 Free to use and share. All rights reserved by TeK (NerdyTeK).
