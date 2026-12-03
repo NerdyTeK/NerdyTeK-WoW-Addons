@@ -1,5 +1,10 @@
 # What's new
 
+## 2026-12-03: Journal 1.5.3
+
+- **Journal 1.5.3:** fixed an error that could pop up when one of your skills went up (fishing, cooking, a weapon skill and so on) or when someone near you changed state. The game sometimes hides that text from addons; the Journal now skips those lines quietly.
+- Nothing else changed. Your journal and your settings are kept.
+
 ## 2026-12-02: Alerts 1.9.3, Emotes 1.5.4, Journal 1.5.2, Flight Games 2.2.2
 
 - The addons have their own page now: github.com/NerdyTeK/NerdyTeK-WoW-Addons (the old address is TeK's profile page).

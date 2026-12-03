@@ -28,7 +28,10 @@ L.started = false
 -- big:  worth a gold seal in the book
 function L:Add(kind, text, opts)
   opts = opts or {}
-  if (Sec and Sec.Str(text) or (type(text) == "string" and text ~= "" and text)) == nil then return nil end
+  -- with Secret.lua loaded, ITS answer is final: a hidden value must never fall through to a raw check
+  local readable
+  if Sec then readable = Sec.Str(text) else readable = (type(text) == "string" and text ~= "") and text or nil end
+  if readable == nil then return nil end
   local book = A:Mine("entries")
   local e = {
     t = now(),
@@ -177,7 +180,12 @@ function L:Start()
   --   * elites and rares in the world: remember the one you target, and watch that target - when the game
   --     says it is dead while it is still your target, you killed it (or your group did, with you there)
   local Sec = A.Secret
-  local function str(v) return Sec and Sec.Str(v) or (type(v) == "string" and v or nil) end
+  -- NOT "Sec and Sec.Str(v) or ...": when Sec.Str says nil (hidden) that form fell through and handed the
+  -- hidden value back, which is what broke UNIT_FLAGS (guid) and CHAT_MSG_SKILL (msg) on 2 Dec.
+  local function str(v)
+    if Sec then return Sec.Str(v) end
+    return type(v) == "string" and v or nil
+  end
   local recentBoss = {}             -- the same kill can arrive on both boss events
 
   local function logBoss(name)
