@@ -152,12 +152,13 @@ local function SoundPicker(card, title, desc, key, kind)
   for _, b in ipairs(A.Sound.BUNDLED) do
     add(b.file, b.label, (b.suits == kind) and "" or "for the other one")
   end
+  for _, f in ipairs(A.Sound.Mine()) do add(f, f, "your own") end
   for _, g in ipairs(A.Sound.GAME_SOUNDS) do add("game:" .. g.key, g.label, "the game's own") end
 
   -- your own file
   local hy = card:Take(36)
   local lbl = Text(card, K.Font("small"), COL.dim,
-    "Your own: drop a MONO .ogg or .mp3 in the Sounds folder, type its name, press Test.", CARD_W - 36)
+    "Your own: an .ogg in AddOns\\NerdyTeK_MySounds (safe from updates) or the Sounds folder. Type its name, press Test.", CARD_W - 36)
   lbl:SetPoint("TOPLEFT", card, "TOPLEFT", 18, hy)
   lbl:SetHeight(30)
   lbl:SetJustifyV("TOP")
@@ -205,14 +206,12 @@ local function SoundPicker(card, title, desc, key, kind)
 end
 
 -- A SHORT sound choice for the extra alerts (the tiers and the kill): < name > to step through every sound
--- that ships and the game's own, > plays it, and a box for your own MONO file. One row instead of fifteen.
+-- that ships, your own and the game's own, > plays it, and a box for your own file. One row instead of fifteen.
 local function SoundCycle(card, title, desc, key)
   local y = card:Take(96)
   Label(card, y, title, desc, CARD_W - 36)
-  local choices = {}
-  for _, b in ipairs(A.Sound.BUNDLED) do choices[#choices + 1] = b.file end
-  for _, g in ipairs(A.Sound.GAME_SOUNDS) do choices[#choices + 1] = "game:" .. g.key end
   local function step(d)
+    local choices = A.Sound.Choices()     -- read each time: your own files join the list once they have played
     local cur, at = A:Get(key), 0
     for i, v in ipairs(choices) do if v == cur then at = i end end
     local nx = choices[((at - 1 + d) % #choices) + 1]
@@ -239,7 +238,7 @@ local function SoundCycle(card, title, desc, key)
     Refresh()
   end)
   box:SetPoint("LEFT", play, "RIGHT", 10, 0)
-  Tip(box, "Your own sound", "Type the name of a MONO .ogg or .mp3 you put in the Sounds folder and press Enter. It is played to check it works.")
+  Tip(box, "Your own sound", "Type the name of an .ogg you put in the Sounds folder or in NerdyTeK_MySounds, and press Enter. It is played to check it works. Mono always works; stereo works on some clients only.")
   local mine = Button(card, 70, 28, "Use file", function()
     local text = box:GetText()
     local ok, why = A.Sound:Probe(text)
@@ -303,18 +302,28 @@ local function LookSection(card, kind, title)
   for _, id in ipairs(D.ART_ORDER) do artItems[#artItems + 1] = { id = id, label = D.ART[id].label } end
   -- the description here runs to two lines, so the first row of buttons sits lower than elsewhere:
   -- a3 catches this by drawing the window and checking nothing overlaps, which is how it was found
-  local y = card:Take(152)
+  local y = card:Take(190)
   Label(card, y, "Picture behind it",
     "Tinted to match the colour below. \"Spell icon\" uses the spell's own icon; \"My own file\" uses a " ..
     ".tga you drop in the Media folder.")
   local segA = Segmented(card, CARD_W - 36, { artItems[1], artItems[2], artItems[3], artItems[4], artItems[5] },
     function(id) A:Set(kind .. "Art", id) O:Preview(kind) end, "Picture")
   segA.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 18, y - 72)
-  local segB = Segmented(card, CARD_W - 36, { artItems[6], artItems[7], artItems[8], artItems[9] },
+  -- three rows of five. The rows are cut from the list, not written out by number: when six pictures
+  -- were added in 1.9.6 the two hand-numbered rows still showed only the first nine.
+  local function row(from)
+    local r = {}
+    for i = from, math.min(from + 4, #artItems) do r[#r + 1] = artItems[i] end
+    return r
+  end
+  local segB = Segmented(card, CARD_W - 36, row(6),
     function(id) A:Set(kind .. "Art", id) O:Preview(kind) end, "Picture")
   segB.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 18, y - 110)
+  local segC = Segmented(card, CARD_W - 36, row(11),
+    function(id) A:Set(kind .. "Art", id) O:Preview(kind) end, "Picture")
+  segC.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 18, y - 148)
   refreshers[#refreshers + 1] = function()
-    local v = A:Get(kind .. "Art"); segA:Select(v); segB:Select(v)
+    local v = A:Get(kind .. "Art"); segA:Select(v); segB:Select(v); segC:Select(v)
   end
 
   NumberRow(card, "How big the picture is", "In pixels, across. 190 is about the width of the number.",
@@ -357,18 +366,32 @@ local function LookSection(card, kind, title)
   fileBox:SetPoint("TOPRIGHT", card, "TOPRIGHT", -18, fy - 2)
   refreshers[#refreshers + 1] = function() fileBox:SetText(tostring(A:Get(kind .. "ArtFile") or "")) end
 
-  local aItems = {}
-  for _, id in ipairs(D.ANIM_ORDER) do aItems[#aItems + 1] = { id = id, label = D.ANIMS[id].label } end
-  local ay = card:Take(130)
-  Label(card, ay, "How it arrives", "The way it comes onto the screen. Press Try it to see each one.")
-  local anA = Segmented(card, CARD_W - 36, { aItems[1], aItems[2], aItems[3], aItems[4] },
-    function(id) A:Set(kind .. "Anim", id) O:Preview(kind) end, "Arrival")
-  anA.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 18, ay - 52)
-  local anB = Segmented(card, CARD_W - 36, { aItems[5], aItems[6], aItems[7] },
-    function(id) A:Set(kind .. "Anim", id) O:Preview(kind) end, "Arrival")
-  anB.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 18, ay - 90)
+  -- one row that steps through every way in, and SHOWS each one as you step (3 Dec 2026: there are 13 now,
+  -- too many for buttons, and seeing it beats reading its name)
+  local ay = card:Take(100)
+  Label(card, ay, "How it arrives", "Step with < and >: each one plays as you pick it.")
+  local function stepAnim(d)
+    local order, cur, at = D.ANIM_ORDER, A:Get(kind .. "Anim"), 1
+    for i, id in ipairs(order) do if id == cur then at = i end end
+    A:Set(kind .. "Anim", order[((at - 1 + d) % #order) + 1])
+    O:Preview(kind) Refresh()
+  end
+  local aPrev = Button(card, 34, 30, "<", function() stepAnim(-1) end, nil, "How it arrives", "The one before (and shows it).")
+  aPrev:SetPoint("TOPLEFT", card, "TOPLEFT", 18, ay - 52)
+  local aName = Text(card, K.Font("bold"), COL.text, "", 150, "CENTER")
+  aName:SetPoint("LEFT", aPrev, "RIGHT", 6, 0)
+  aName:SetWordWrap(false)
+  local aNext = Button(card, 34, 30, ">", function() stepAnim(1) end, nil, "How it arrives", "The next one (and shows it).")
+  aNext:SetPoint("LEFT", aName, "RIGHT", 6, 0)
+  local aDesc = Text(card, K.Font("small"), COL.dim, "", CARD_W - 36 - 34 - 150 - 34 - 30)
+  aDesc:SetPoint("LEFT", aNext, "RIGHT", 12, 0)
+  aDesc:SetWordWrap(false)
   refreshers[#refreshers + 1] = function()
-    local v = A:Get(kind .. "Anim"); anA:Select(v); anB:Select(v)
+    local order, cur, at = D.ANIM_ORDER, A:Get(kind .. "Anim"), 1
+    for i, id in ipairs(order) do if id == cur then at = i end end
+    local an = D.ANIMS[cur] or D.ANIMS.slam
+    aName:SetText(an.label .. "  |cff8a8f98" .. at .. "/" .. #order .. "|r")
+    aDesc:SetText(an.desc or "")
   end
 
   if kind == "crit" then
@@ -475,7 +498,19 @@ function O:Build()
       tip = "Shows the crit alert and plays its sound right now." },
     { label = "Set from my best crit", w = 170, fn = function()
         local best = A:Get("critBest")
-        if best <= 0 then A.Say("No crit seen yet. Fight something first.") return end
+        if best <= 0 then
+          -- say WHY: "fight something first" was wrong for someone who has been critting all night
+          local hidden = (A.Crit and A.Crit.unweighed) or 0
+          if hidden > 0 then
+            A.Say("Your crits are being seen (" .. hidden .. " so far), but this game hides the damage number from addons, " ..
+              "so there is no size to set this from. Every crit shows an alert instead. Nothing is broken.")
+          elseif A.Crit and (A.Crit.seen or 0) > 0 then
+            A.Say("Crits were seen, but none with a readable number yet. Keep fighting and try again.")
+          else
+            A.Say("No crit of yours has been seen yet this session. Fight something, then press this again.")
+          end
+          return
+        end
         A:Set("critThreshold", math.max(1, math.floor(best * 0.75)))
         A.Say("Threshold set to " .. A.Display.Commas(A:Get("critThreshold")) .. " (75% of your biggest crit).")
       end, tip = "Sets the threshold to 75% of the biggest crit you have landed, so it fits YOUR damage." },

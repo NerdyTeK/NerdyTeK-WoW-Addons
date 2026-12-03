@@ -154,7 +154,7 @@ function O:Build()
   rule:SetSize(SIDE - 46, 1)
   K.painters[#K.painters + 1] = function() rule:SetColorTexture(COL.dim[1], COL.dim[2], COL.dim[3], 0.18) end
   local chains = RailItem(body, "Chains", function() O.cat = "chains" O.offset = 0 O:ShowSettings(false) end,
-    "Several emotes in a row from one click. Make one with /tem chain add <name> <emote> <emote> ...")
+    "Several emotes in a row from one click. Press Make a chain to build one by clicking.")
   chains:SetPoint("TOPLEFT", body, "TOPLEFT", 14, y)
   self.catBtns.chains = chains
 
@@ -207,6 +207,15 @@ function O:Build()
         end
         return
       end
+      if O.build then
+        -- making a chain: a click ADDS the emote to it instead of doing it
+        if r.emote then
+          if #O.build.steps >= 8 then O.buildMsg = "Eight steps is the most a chain can have."
+          else O.build.steps[#O.build.steps + 1] = r.emote.token O.buildMsg = nil end
+        end
+        Refresh()
+        return
+      end
       if r.chain then A.Chains:Run(r.chain.name)
       elseif r.emote then A.Emotes:Do(r.emote.token) end
       Refresh()
@@ -215,6 +224,15 @@ function O:Build()
       if r.emote then A.Emotes:SetFavourite(r.emote.token, not A.Emotes:IsFavourite(r.emote.token)) Refresh() end
     end)
     r.star:SetPoint("RIGHT", r, "RIGHT", -4, 0)
+    r.del = K.Button(r, 24, 22, "x", function()
+      if r.chain then
+        local name = r.chain.name
+        if A.Chains:Remove(name) then A.Say("removed the chain '" .. name .. "'.") end
+        Refresh()
+      end
+    end, nil, "Remove this chain", "Takes this chain away. /tem chain presets brings the ready-made ones back.")
+    r.del:SetPoint("RIGHT", r, "RIGHT", -8, 0)
+    r.del:Hide()
     r.doIt = r      -- the row itself is the "do it" button
     K.Tip(r, nil)
     r:SetScript("OnEnter", function(self) self:Paint(true)
@@ -222,7 +240,7 @@ function O:Build()
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:AddLine(self.chain and ("Run " .. self.chain.name) or self.emote.label, 1, 0.82, 0.2)
         GameTooltip:AddLine(self.chain and "Plays each step in turn. A fight starting stops it."
-          or "Click to do it now, at whatever you have targeted.", 1, 1, 1, true)
+          or (O.build and "Click to add it to the chain you are making." or "Click to do it now, at whatever you have targeted."), 1, 1, 1, true)
         if self.emote and O.cat == "favourites" then
           GameTooltip:AddLine("Right-click to move it to the front: first on the wheel and the bar.", 0.7, 0.7, 0.7, true)
         end
@@ -274,6 +292,30 @@ function O:Build()
     if A.Emotes:Say(O.custom:GetText()) then O.custom:SetText("") O.customHint:Show() end
   end, "gold", "Send it", "Sends what you typed as an emote line, the same as /e.")
   send:SetPoint("LEFT", self.custom, "RIGHT", 8, 0)
+  self.sendBtn = send
+
+  -- 1.6.0 MAKE A CHAIN BY CLICKING (TeK: "do the click to build emote maker chain"). Press Make a chain,
+  -- click the emotes you want in order, give it a name if you like, press Save. Nothing to type.
+  self.make = K.Button(body, 112, 24, "Make a chain", function() O:StartChain() end, "gold", "Make a chain",
+    "Build a chain by clicking: press this, click the emotes you want in order, then Save. Up to eight steps.")
+  self.make:SetPoint("TOPRIGHT", body, "TOPLEFT", LIST_X + LIST_W - 70, navY)
+  self.bSave = K.Button(body, 52, 24, "Save", function() O:SaveChain() end, "gold", "Save the chain",
+    "Saves it. It appears in the Chains drawer, ready to click.")
+  self.bSave:SetPoint("TOPRIGHT", body, "TOPLEFT", LIST_X + LIST_W, navY)
+  self.bUndo = K.Button(body, 52, 24, "Undo", function() O:UndoChain() end, nil, "Undo",
+    "Takes the last emote off the chain you are making.")
+  self.bUndo:SetPoint("RIGHT", self.bSave, "LEFT", -6, 0)
+  self.bCancel = K.Button(body, 60, 24, "Cancel", function() O:EndChain() end, nil, "Cancel",
+    "Stops making the chain. Nothing is saved.")
+  self.bCancel:SetPoint("RIGHT", self.bUndo, "LEFT", -6, 0)
+  self.bName = K.Edit(body, 150, 30, 20, function() end)
+  self.bName:SetPoint("BOTTOMLEFT", body, "BOTTOMLEFT", LIST_X, 16)
+  self.bNameHint = K.Text(self.bName, K.Font("text"), COL.dim, "Name (if you like)", 126)
+  self.bNameHint:SetPoint("LEFT", self.bName, "LEFT", 14, 0)
+  self.bName:SetScript("OnTextChanged", function(self2) O.bNameHint:SetShown((self2:GetText() or "") == "") end)
+  self.bSteps = K.Text(body, K.Font("small"), COL.text, "", LIST_W - 166)
+  self.bSteps:SetPoint("LEFT", self.bName, "RIGHT", 12, 0)
+  for _, x in ipairs({ self.bSave, self.bUndo, self.bCancel, self.bName, self.bSteps }) do x:Hide() end
 
   self:BuildSettings()
 
@@ -286,6 +328,43 @@ function O:Build()
 end
 
 ----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+-- making a chain by clicking
+----------------------------------------------------------------------
+function O:StartChain()
+  self.build, self.buildMsg = { steps = {} }, nil
+  if self.cat == "chains" then self.cat, self.offset, self.held = "all", 0, nil end   -- somewhere with emotes to click
+  if self.bName then self.bName:SetText("") end
+  Refresh()
+end
+function O:EndChain() self.build, self.buildMsg = nil, nil Refresh() end
+function O:UndoChain()
+  local b = self.build
+  if b and #b.steps > 0 then table.remove(b.steps) end
+  self.buildMsg = nil
+  Refresh()
+end
+function O:SaveChain()
+  local b = self.build
+  if not b then return end
+  if #b.steps == 0 then self.buildMsg = "Click an emote in the list first." Refresh() return end
+  local name = tostring(self.bName:GetText() or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  if name == "" then
+    -- no name given: "Chain 1", "Chain 2"... the first one not taken
+    local n = 1
+    while A.Chains:Find("Chain " .. n) do n = n + 1 end
+    name = "Chain " .. n
+  end
+  local copy = {}
+  for i, t in ipairs(b.steps) do copy[i] = t end
+  local ok, why = A.Chains:Add(name, copy)
+  if not ok then self.buildMsg = "Not saved: " .. tostring(why) .. "." Refresh() return end
+  self.build, self.buildMsg = nil, nil
+  self.cat, self.offset = "chains", 0
+  A.Say("chain '" .. name .. "' saved. It is in the Chains drawer.")
+  Refresh()
+end
 
 function O:Paint()
   local cat = self.cat
@@ -348,7 +427,7 @@ function O:Paint()
   local emptyText = ""
   if #all == 0 then
     if isChains then
-      emptyText = "No chains yet.\n\nMake one with\n|cffffd133/tem chain add hello wave bow smile|r\nand it appears here, ready to click."
+      emptyText = "No chains yet.\n\nPress |cffffd133Make a chain|r below and click the emotes you want, in order.\n\n|cffffd133/tem chain presets|r brings six ready-made ones back."
     elseif (self.filter or "") ~= "" then
       emptyText = "Nothing in this drawer matches \"" .. self.filter .. "\".\nTry Everything, or clear the search."
     elseif cat == "favourites" then
@@ -369,6 +448,29 @@ function O:Paint()
   self.pageText:SetText(#all == 0 and "" or (pages and ((off + 1) .. "-" .. math.min(off + ROWS, #all) .. " of " .. #all)
     or (#all == 1 and "1 here" or (#all .. " here"))))
   self.stop:SetShown(isChains and #all > 0)
+  -- the chain maker: its controls take the place of the "your own line" box while you are building
+  local building = (self.build ~= nil)
+  if self.make then
+    self.make:SetShown(not building)
+    self.bSave:SetShown(building) self.bUndo:SetShown(building) self.bCancel:SetShown(building)
+    self.bName:SetShown(building) self.bSteps:SetShown(building)
+    self.custom:SetShown(not building) self.sendBtn:SetShown(not building)
+    if building then
+      self.stop:Hide()
+      local names = {}
+      for _, t in ipairs(self.build.steps) do
+        local e = A.Emotes:Get(t)
+        names[#names + 1] = e and e.label or tostring(t)
+      end
+      local txt = (#names == 0) and "Click the emotes you want, in order."
+        or (table.concat(names, " > ") .. "   (" .. #names .. " of 8)")
+      if self.buildMsg then txt = "|cffff6060" .. self.buildMsg .. "|r" end
+      self.bSteps:SetText(txt)
+    end
+    for _, r in ipairs(self.rows) do
+      if r.del then r.del:SetShown(r:IsShown() and r.chain ~= nil and not building) end
+    end
+  end
   self:Recoin()
 end
 

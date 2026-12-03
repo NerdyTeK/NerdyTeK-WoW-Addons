@@ -52,6 +52,13 @@ function K:ApplyTheme()
     local c = th[key]
     if c then for i = 1, 4 do COL[key][i] = c[i] or COL[key][i] end end
   end
+  -- "Glass windows" (3 Dec 2026, TeK: "a smooth clean maybe clear rounded iphone ios style"): the same
+  -- colours, see-through, so the game shows softly behind every NerdyTeK window. One switch for all of
+  -- them in the NerdyTeK menu; off unless you turn it on.
+  local shared = rawget(_G, "NerdyTeKShared")
+  local glass = shared and shared.hub and shared.hub.glass
+  if glass == nil then glass = A.db and A.db.glass end
+  if glass then COL.bg[4], COL.card[4] = 0.72, 0.62 end
   -- readable ink on a light gold button
   local g = th.gold
   local light = (g[1] * 0.299 + g[2] * 0.587 + g[3] * 0.114) > 0.6
@@ -327,6 +334,9 @@ function K.Solo(what, opts)
   if frame.HookScript then
     frame:HookScript("OnShow", function(self)
       local was
+      -- every proper window comes to the FRONT when it opens (TeK, 3 Dec 2026: help, settings and report
+      -- were opening behind whatever was already up)
+      if self.Raise then pcall(self.Raise, self) end
       S.swapping = true
       for other in pairs(S.windows) do
         local w = _G[other]

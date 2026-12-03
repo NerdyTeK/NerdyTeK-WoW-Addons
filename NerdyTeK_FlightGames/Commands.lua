@@ -7,6 +7,7 @@ local HELP = {
   { "/fg", "open the games (or close them if they are open)" },
   { "/fg pong | bricks | dodge | pegs | snake | gryphon | pairs | whack", "go straight to that game" },
   { "/fg casino", "the casino: pretend chips only, your gold is never touched" },
+  { "/fg quiz", "trivia: ten questions about games, movies and music" },
   { "/fg blackjack | poker | plinko | roulette | slots | wheel", "go straight to that casino game" },
   { "/fg settings", "the settings window" },
   { "/fg on | off", "switch the whole addon on or off" },
@@ -37,8 +38,8 @@ function A:RunCommand(input)
   if cmd == "" then
     if A.Window:IsOpen() then A.Window:Close() else A.Window:Open() end
     return true
-  elseif ({ murloc = 1, smash = 1, flappy = 1, memory = 1 })[cmd] then
-    A.Window:Open(({ murloc = "whack", smash = "whack", flappy = "gryphon", memory = "pairs" })[cmd])
+  elseif ({ murloc = 1, smash = 1, flappy = 1, memory = 1, quiz = 1 })[cmd] then
+    A.Window:Open(({ murloc = "whack", smash = "whack", flappy = "gryphon", memory = "pairs", quiz = "trivia" })[cmd])
     return true
   elseif cmd == "casino" then
     A.Window:Open("casino")

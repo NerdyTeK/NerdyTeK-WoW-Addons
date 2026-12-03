@@ -601,5 +601,6 @@ function G:All()
   local out = {}
   for _, id in ipairs(self.order) do if self[id] and self[id].Start then out[#out + 1] = id end end
   for _, id in ipairs(self.casinoOrder) do out[#out + 1] = id end
+  for _, id in ipairs(self.triviaOrder or {}) do out[#out + 1] = id end
   return out
 end

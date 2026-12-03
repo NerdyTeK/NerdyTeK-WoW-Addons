@@ -14,6 +14,7 @@ local HELP = {
   { "/tem suggest", "fill your favourites with a sensible starting set" },
   { "/tem chain add <name> <a> <b> ...", "build a chain, e.g. /tem chain add hello wave bow smile" },
   { "/tem chain remove <name>", "delete one" },
+  { "/tem chain presets", "bring the six ready-made chains back" },
   { "/tem chain <name>", "run one" },
   { "/tem stop", "stop a running chain" },
   { "/tem e <words>", "send your own emote line, the same as /e" },
@@ -104,7 +105,13 @@ function A:RunCommand(input)
   elseif cmd == "chain" then
     local words = Words(rest)
     local sub = (words[1] or ""):lower()
-    if sub == "add" then
+    if sub == "presets" then
+      local n = A.Chains:Seed(true)
+      A.Say((n > 0) and ("added " .. n .. " ready-made chain" .. (n == 1 and "" or "s") .. ". They are in the Chains drawer.")
+        or "you already have all the ready-made chains.")
+      if A.Options and A.Options.Refresh then pcall(A.Options.Refresh, A.Options) end
+      return true
+    elseif sub == "add" then
       local name = words[2]
       local steps = {}
       for i = 3, #words do

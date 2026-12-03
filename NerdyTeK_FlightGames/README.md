@@ -1,11 +1,11 @@
 # NerdyTeK Flight Games
 
-**Version 2.2.2** · made by TeK (NerdyTeK)
+**Version 2.4.1** · made by TeK (NerdyTeK)
 
 > **For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail, Classic or any other version.
 
-Small games for a long flight path: an arcade of eight games and a casino of six, played with pretend
-chips. They offer themselves once you have been flying a while, and close the moment you land or a
+Small games for a long flight path: an arcade of eight games, a casino of six played with pretend
+chips, and trivia about games, movies and music. They offer themselves once you have been flying a while, and close the moment you land or a
 fight starts. Mouse only.
 
 ## Install
@@ -62,7 +62,7 @@ in the menu). That is the easy way to try the games out.
 
 ## Playing
 
-1. Pick a game card in the arcade.
+1. The window has **three tabs** at the top: **Arcade**, **Casino** and **Trivia**. Pick a tab, then a card.
 2. Every game starts on a card that says how to play. **Nothing moves until you click.**
 3. **Move the mouse off the board and the game pauses.** Move it back and it carries on, so you can answer chat.
 4. When it ends you see your score and your best. Best scores are kept for each game.
@@ -81,6 +81,23 @@ All the games are **mouse only**, on purpose: a key press while you are flying b
 | **Gryphon** | Click to flap, let go to sink. Fly through the gaps between the towers. |
 | **Pairs** | Turn two cards over at a time. Matches stay up. The fewer turns, the higher the score. |
 | **Murloc Smash** | Click the murlocs as they pop up. Leave the red bombs alone. Forty seconds. |
+
+## Trivia
+
+Ten questions a round, four answers each. Click the right one.
+
+| Round | What it asks about |
+|---|---|
+| **Mixed** | A bit of everything below. |
+| **Games** | Consoles, heroes, studios. |
+| **Movies** | Heroes, famous scenes, who played who. |
+| **Music** | Bands, singers, instruments. |
+
+- A right answer is 100 points, plus up to 50 for answering quickly, plus 10 for each right answer in a
+  row before it.
+- **Running out of time counts as wrong** and shows you the right answer. How long you get follows the
+  **How hard** setting: 20 seconds on Easy, 15 on Normal, 10 on Hard.
+- Your best score is kept for each round. `/fg quiz` opens the mixed round.
 
 ## The casino: pretend chips only
 
@@ -132,6 +149,7 @@ Typing is optional: everything is also in the window and the settings.
 | `/fg` | open the games (or close them if they are open) |
 | `/fg pong \| bricks \| dodge \| pegs \| snake \| gryphon \| pairs \| whack` | go straight to that game |
 | `/fg casino` | the casino: pretend chips only, your gold is never touched |
+| `/fg quiz` | trivia: ten questions about games, movies and music |
 | `/fg blackjack \| poker \| plinko \| roulette \| slots \| wheel` | go straight to that casino game |
 | `/fg settings` | the settings window |
 | `/fg on \| off` | switch the whole addon on or off |
@@ -163,6 +181,8 @@ Every NerdyTeK addon uses a TeK coin on the edge of the minimap.
 - **Moving the coin:** drag it round the edge of the minimap.
 - **Looks:** eight themes shared by every NerdyTeK addon (Horde, Alliance, Forsaken, Goblin, Void,
   Forest, Frost, Graphite). Change it at the bottom of the NerdyTeK menu and every addon follows.
+- **Glass windows:** a switch under the looks makes every NerdyTeK window see-through, so the game shows
+  softly behind it. Off unless you turn it on.
 - **A red number on the coin** means something is actually wrong. Click the coin to see what, with a
   button to copy it. No number means nothing is wrong.
 

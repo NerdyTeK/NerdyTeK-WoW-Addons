@@ -54,13 +54,18 @@ function W:Slots(page)
     if any then return out end
   end
   -- nothing set for this page: fall back to favourites, then most used
-  local pool = A.Emotes:InCategory("favourites")
-  if #pool < n then
+  -- 1.5.6: EVERY page gets filled. This used to top the list up only when there were fewer favourites
+  -- than one ring holds, so with a ringful of favourites pages two and three came up empty (TeK: "there
+  -- is only something on the first tab of wheel"). The list is also a copy now, never the category itself.
+  local pool = {}
+  for _, e in ipairs(A.Emotes:InCategory("favourites")) do pool[#pool + 1] = e end
+  local want = n * (A:Get("wheelPages"))
+  if #pool < want then
     for _, e in ipairs(A.Emotes:InCategory("all")) do
       local dup = false
       for _, p in ipairs(pool) do if p.token == e.token then dup = true break end end
       if not dup then pool[#pool + 1] = e end
-      if #pool >= n * (A:Get("wheelPages")) then break end
+      if #pool >= want then break end
     end
   end
   local from = (page - 1) * n
@@ -268,14 +273,23 @@ function W:Open()
     if W.open and GetTime and (GetTime() - (W.openedAt or 0)) > 10 then W:Close(false) end
   end)
   -- the mouse wheel turns the pages while it is open
-  self.frame:EnableMouseWheel(true)
-  self.frame:SetScript("OnMouseWheel", function(_, delta)
+  -- 1.5.6: it works wherever the mouse is, not only right on top of the ring (off the ring the scroll
+  -- used to go to the game and zoom your camera instead), and one notch is always one page.
+  local function turn(_, delta)
     local pages = A:Get("wheelPages")
-    self.page = ((self.page - 1 - (delta or 0)) % pages) + 1
+    local step = ((delta or 0) > 0) and -1 or 1
+    self.page = ((self.page - 1 + step) % pages) + 1
     self:Layout()
     self.hover = nil
     self:Highlight()
-  end)
+    self.openedAt = GetTime and GetTime() or 0      -- turning pages is using it: do not time out mid-browse
+  end
+  self.frame:EnableMouseWheel(true)
+  self.frame:SetScript("OnMouseWheel", turn)
+  if self.frame.catcher and self.frame.catcher.EnableMouseWheel then
+    self.frame.catcher:EnableMouseWheel(true)
+    self.frame.catcher:SetScript("OnMouseWheel", turn)
+  end
 end
 
 function W:Close(pick)

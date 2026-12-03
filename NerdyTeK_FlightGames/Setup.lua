@@ -45,7 +45,7 @@ local function Define()
       {
         id = "game",
         title = "Which game",
-        intro = "Eight games and a Casino room with six more. \"All games\" at the top of the board takes you back to the list any time; " ..
+        intro = "Eight arcade games, six casino games and four trivia rounds, on three tabs. The button at the top of the board takes you back to the list any time; " ..
           "this is just the one the prompt's Play button starts.",
         rows = {
           { kind = "choice", key = "game", label = "Start with", items = { items[1], items[2], items[3] } },

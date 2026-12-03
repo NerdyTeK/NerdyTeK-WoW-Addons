@@ -25,7 +25,7 @@ local function Define()
       GOLD .. "4  Crit tiers and PvP kills|r  Settings > " .. BLUE .. "Bigger crits|r and " .. BLUE .. "PvP kill alert|r: " ..
         "the numbers, colours and sounds, each with a Try button.",
       "Sounds are a list in Settings: " .. GOLD .. ">|r to hear one, " .. GOLD .. "Use|r to keep it. Your own files " ..
-        "go in the Sounds folder and must be MONO."),
+        "go in NerdyTeK_MySounds (safe from updates) or the Sounds folder. Mono always works."),
 
     pages = {
       {
@@ -163,14 +163,14 @@ local function Define()
           "Settings has a row for every sound: press " .. GOLD .. ">|r to hear it, " .. GOLD .. "Use|r to keep it. " ..
             "The game's own alert sounds are in the same list, so you can have a sound without any files at all.",
           " ",
-          GOLD .. "Your own file|r  drop it in " .. BLUE .. "Interface/AddOns/NerdyTeK_Alerts/Sounds/|r, type the " ..
+          GOLD .. "Your own file|r  drop it in " .. BLUE .. "Interface/AddOns/NerdyTeK_MySounds/|r (make that folder: " ..
+            "updates never touch it) or in this addon's Sounds folder, type the " ..
             "name in the box at the bottom of the list, and press " .. GOLD .. "Test|r. It plays it and tells you " ..
             "whether it actually worked.",
           " ",
-          AMBER .. "It must be MONO.|r WoW will not play a stereo file, and it fails silently with no error - no " ..
-            "sound, no message, nothing. That is the reason nine times out of ten. Any audio editor can make a file " ..
-            "mono in one click, or ask and I will convert it for you.",
-          BLUE .. "Format|r  .ogg or .mp3.  " .. BLUE .. "Length|r  under about two seconds, or the next alert " ..
+          AMBER .. "Mono always works.|r Some game clients play a STEREO file as silence, with no error. If yours " ..
+            "is silent, any audio editor can make it mono in one click. Once a file has played it stays in the list.",
+          BLUE .. "Format|r  .ogg is best. .mp3 and .wav only if your game client plays them (Test tells you).  " .. BLUE .. "Length|r  under about two seconds, or the next alert " ..
             "arrives while you are still listening to this one.",
           "Restart the game once after adding a NEW file: the client reads the Sounds folder when it starts.",
           "Every alert's " .. GOLD .. "Try|r button in Settings plays its sound and says whether it really played.")
@@ -229,7 +229,7 @@ local function Define()
           GOLD .. "SUPER CRIT!!|r  rays turning behind the number, two shockwaves, the number beats once and shakes.",
           " ",
           "Settings > " .. BLUE .. "Bigger crits: three tiers|r has the two numbers (0 turns a tier off), the colours, " ..
-            "the sounds (< and > step through them and play each one, or type your own MONO file) and a Try button for each.",
+            "the sounds (< and > step through them and play each one, or type your own file) and a Try button for each.",
           "They start at twice and four times your normal number. A SUPER crit right after a normal one still gets " ..
             "its own entrance and sound.")
       end },

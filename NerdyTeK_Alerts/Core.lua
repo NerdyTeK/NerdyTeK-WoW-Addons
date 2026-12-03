@@ -17,7 +17,7 @@
 
 local ADDON, A = ...
 A.name = ADDON
-A.version = "1.9.3"
+A.version = "1.9.7"
 NerdyTeKAlerts = A   -- the one public table: other addons of yours can read A.version or call A.Display / A.Sound
 
 local PREFIX = "|cffffd133NerdyTeK Alerts|r: "
@@ -76,7 +76,7 @@ local DEFAULTS = {
   critArt = "burst",      -- the picture behind the crit: none/burst/shockwave/slash/claw/ring/banner/icon/custom
   critArtSize = 190,      -- how big that picture is, in pixels
   critArtAlpha = 0.55,    -- how strong it is. Low is a hint behind the number; high is in your face.
-  critAnim = "slam",      -- how it arrives: slam/punch/shake/rise/drop/slide/none
+  critAnim = "slam",      -- how it arrives: one of Display.lua D.ANIM_ORDER
   critColour = "gold",    -- the colour of the text, the flash and the picture
   critHex = "ffd133",     -- used only when critColour is "custom". Six hex digits, as in a web colour.
   critHold = 1.4,         -- seconds it stays at full strength before fading
@@ -120,10 +120,10 @@ local RULES = {
   critBigFile = "file", critSuperFile = "file", killFile = "file", killStreakFile = "file",
   -- the look. Every choice is a closed list, so a bad value in a saved file is repaired at login
   -- instead of quietly drawing nothing.
-  critArt = { "none", "burst", "shockwave", "slash", "claw", "ring", "banner", "icon", "custom" },
-  intArt  = { "none", "burst", "shockwave", "slash", "claw", "ring", "banner", "icon", "custom" },
-  critAnim = { "slam", "punch", "shake", "rise", "drop", "slide", "none" },
-  intAnim  = { "slam", "punch", "shake", "rise", "drop", "slide", "none" },
+  critArt = { "none", "burst", "shockwave", "slash", "claw", "ring", "banner", "star", "bolt", "comet", "hex", "shield", "target", "icon", "custom" },
+  intArt  = { "none", "burst", "shockwave", "slash", "claw", "ring", "banner", "star", "bolt", "comet", "hex", "shield", "target", "icon", "custom" },
+  critAnim = { "slam", "punch", "twice", "shake", "quake", "zoom", "bounce", "pulse", "breathe", "wobble", "rise", "float", "drop", "slide", "slideR", "flicker", "none" },
+  intAnim  = { "slam", "punch", "twice", "shake", "quake", "zoom", "bounce", "pulse", "breathe", "wobble", "rise", "float", "drop", "slide", "slideR", "flicker", "none" },
   critColour = { "gold", "red", "orange", "green", "blue", "purple", "pink", "white", "custom" },
   intColour  = { "gold", "red", "orange", "green", "blue", "purple", "pink", "white", "custom" },
   critArtSize = { 60, 420 }, intArtSize = { 60, 420 },

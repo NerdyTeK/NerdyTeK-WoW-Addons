@@ -13,6 +13,23 @@ A.Sound = S
 
 local DIR = "Interface\\AddOns\\" .. ADDON .. "\\Sounds\\"
 S.DIR = DIR
+-- YOUR OWN SOUNDS, SAFE FROM UPDATES: an update can replace this addon's folder, Sounds included. A folder of
+-- your own next to it, Interface\AddOns\NerdyTeK_MySounds\, is never touched by an update. Both are looked in:
+-- this addon's Sounds folder first, then yours.
+local MYDIR = "Interface\\AddOns\\NerdyTeK_MySounds\\"
+S.MYDIR = MYDIR
+S.DIRS = { DIR, MYDIR }
+
+-- play a file from whichever folder has it. Returns true when the game said it would play.
+local function PlayFrom(file, channel)
+  for _, d in ipairs(S.DIRS) do
+    local ok, willPlay = pcall(PlaySoundFile, d .. file, channel)
+    -- some clients return nothing on success, so only an explicit "false" means it could not be played
+    if ok and willPlay ~= false then return true, d end
+  end
+  return false
+end
+S.PlayFrom = PlayFrom
 local CHANNELS = { Master = true, SFX = true, Music = true, Ambience = true, Dialog = true }
 
 -- the game's own alert sounds, used when custom files are off or cannot be played
@@ -47,6 +64,11 @@ S.BUNDLED = {
   { file = "kill_streak.ogg",        label = "Kill streak",       suits = "kill" },
   { file = "crit.ogg",               label = "Snap",              suits = "crit" },
   { file = "interrupt_beep.ogg",     label = "Two beeps",         suits = "interrupt" },
+  { file = "crit_thunder.ogg",       label = "Thunder",           suits = "crit" },
+  { file = "crit_chime.ogg",         label = "Chime",             suits = "crit" },
+  { file = "crit_zap.ogg",           label = "Zap",               suits = "crit" },
+  { file = "interrupt_alarm.ogg",    label = "Alarm",             suits = "interrupt" },
+  { file = "interrupt_bell.ogg",     label = "Bell",              suits = "interrupt" },
 }
 
 S.GAME_SOUNDS = {
@@ -91,13 +113,40 @@ function S:Probe(value, channel)
   end
   local file = S.CleanName(value)
   if not file then
-    return false, "that is not a usable name. It needs to end in .ogg or .mp3 and have no slashes in it."
+    return false, "that is not a usable name. It needs to end in .ogg, .mp3 or .wav and have no slashes in it."
   end
-  local ok, willPlay = pcall(PlaySoundFile, DIR .. file, channel)
-  if ok and willPlay ~= false then return true, "played " .. file end
+  if PlayFrom(file, channel) then
+    S:Remember(file)
+    -- the game can say "playing" and still be silent: some clients play a STEREO file as nothing at all
+    return true, "played " .. file .. " (heard nothing? save it as a MONO .ogg: mono always works)"
+  end
   return false, "the game would not play " .. file ..
-    ". The usual reasons: it is not in the Sounds folder, the name is spelled differently, or it is a " ..
-    "STEREO file. WoW only plays MONO sound files, and a stereo one fails silently."
+    ". Check it is in the Sounds folder (or NerdyTeK_MySounds) and the name is spelled the same. If an .mp3 or " ..
+    ".wav does nothing, this game client cannot play that kind: save it as .ogg."
+end
+
+-- your own files that have played once are remembered (saved, so updates never lose them) and are offered
+-- in the sound lists next to the ones that ship, so you never have to type the name again
+function S:Remember(file)
+  if not A.db or not file then return end
+  for _, b in ipairs(S.BUNDLED) do if b.file == file then return end end
+  A.db.mySounds = A.db.mySounds or {}
+  for _, f in ipairs(A.db.mySounds) do if f == file then return end end
+  table.insert(A.db.mySounds, file)
+  while #A.db.mySounds > 30 do table.remove(A.db.mySounds, 1) end
+end
+function S.Mine()
+  local out = {}
+  for _, f in ipairs((A.db and A.db.mySounds) or {}) do if S.CleanName(f) then out[#out + 1] = f end end
+  return out
+end
+-- everything you can pick, in order: what ships, your own, the game's own
+function S.Choices()
+  local c = {}
+  for _, b in ipairs(S.BUNDLED) do c[#c + 1] = b.file end
+  for _, f in ipairs(S.Mine()) do c[#c + 1] = f end
+  for _, g in ipairs(S.GAME_SOUNDS) do c[#c + 1] = "game:" .. g.key end
+  return c
 end
 
 S.last = {}
@@ -113,7 +162,7 @@ function S.CleanName(name)
   local ext = name:match("%.(%a+)$")
   if not ext then return nil end
   ext = ext:lower()
-  if ext ~= "ogg" and ext ~= "mp3" then return nil end
+  if ext ~= "ogg" and ext ~= "mp3" and ext ~= "wav" then return nil end   -- .wav only if the client plays it (Test says)
   return name
 end
 
@@ -147,13 +196,11 @@ function S:Play(kind, test)
 
   if A:Get("customSounds") then
     if file then
-      local ok, willPlay = pcall(PlaySoundFile, DIR .. file, channel)
-      -- some clients return nothing on success, so only an explicit "false" means the file could not be played
-      if ok and willPlay ~= false then
+      if PlayFrom(file, channel) then
         self.result[kind] = "played your file " .. file
         return true
       end
-      self.result[kind] = "could not play " .. file .. " (not found, or not a valid .ogg/.mp3). Used the game's own sound."
+      self.result[kind] = "could not play " .. file .. " (not found, or a kind this client cannot play). Used the game's own sound."
     else
       self.result[kind] = "the file name is empty or not allowed. Used the game's own sound."
     end

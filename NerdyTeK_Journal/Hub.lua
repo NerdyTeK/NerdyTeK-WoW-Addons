@@ -74,6 +74,26 @@ function H:OneIcon()
   return S.hub.oneIcon
 end
 
+-- "Glass windows": every NerdyTeK window see-through. Shared like the coin, and written into every
+-- addon's own settings so it is still on after a reload whichever addon loads first.
+function H:Glass()
+  if S.hub.glass ~= nil then return S.hub.glass end
+  S.hub.glass = (NS.db and NS.db.glass) and true or false
+  return S.hub.glass
+end
+
+function H:SetGlass(on)
+  S.hub.glass = on and true or false
+  for _, a in ipairs(self:All()) do
+    local T = a.A
+    if type(T) == "table" then
+      if type(T.db) == "table" then T.db.glass = S.hub.glass end
+      if T.Kit and T.Kit.ApplyTheme then pcall(T.Kit.ApplyTheme, T.Kit) end
+    end
+  end
+  if NS.db then NS.db.glass = S.hub.glass end
+end
+
 function H:SetOneIcon(on)
   S.hub.oneIcon = on and true or false
   if NS.db then NS.db.oneIcon = S.hub.oneIcon end
@@ -314,7 +334,7 @@ function H:Build()
   self.footer = CreateFrame("Frame", nil, f)
   self.footer:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 18, 14)
   self.footer:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -18, 14)
-  self.footer:SetHeight(130)
+  self.footer:SetHeight(178)   -- room for the two switch rows under the looks (at 130 the first one overlapped them)
   K.Round(self.footer, 12, COL.card, 0)
 
   local th = K.Text(self.footer, K.Font("bold"), COL.gold, "ALL OF THEM AT ONCE", W - 60)
@@ -334,6 +354,13 @@ function H:Build()
     "One coin for everything",
     "On: a single NerdyTeK coin on the minimap, which opens this menu. Off: every addon gets its own.")
   self.oneSw:SetPoint("BOTTOMRIGHT", self.footer, "BOTTOMRIGHT", -14, 10)
+
+  self.glassLbl = K.Text(self.footer, K.Font("bold"), COL.text, "Glass windows (see-through)", W - 130)
+  self.glassLbl:SetPoint("BOTTOMLEFT", self.footer, "BOTTOMLEFT", 14, 50)
+  self.glassSw = K.Switch(self.footer, function(on) H:SetGlass(on) H:Paint() end,
+    "Glass windows",
+    "On: every NerdyTeK window is see-through, so the game shows softly behind it. Off: solid, as before.")
+  self.glassSw:SetPoint("BOTTOMRIGHT", self.footer, "BOTTOMRIGHT", -14, 46)
 
   self.sendBtn = K.Button(f, 210, 26, "Copy the problems", function() H:ReportAll() end,
     "gold", "Copy the problems",
@@ -413,10 +440,11 @@ function H:Paint()
   -- and the old sum never left room for it, so it landed on top of the last addon's quick buttons.
   -- Anything that appears conditionally has to be in the height, not just in the layout.
   local extra = 36   -- the row above the footer: Report a bug, and Send the problems when there are some
-  self.frame:SetHeight(60 + n * (ROW_H + 6) + 150 + extra)
+  self.frame:SetHeight(60 + n * (ROW_H + 6) + 198 + extra)
   local t = (NS.ThemeName and NS:ThemeName()) or "horde"
   if self.segA then self.segA:Select(t) self.segB:Select(t) end
   if self.oneSw then self.oneSw:SetOn(self:OneIcon()) end
+  if self.glassSw then self.glassSw:SetOn(self:Glass()) end
   if self.frame.coin then
     self.frame.coin:SetTexture("Interface\\AddOns\\" .. ADDON .. "\\Media\\icon" ..
       ((t == "horde") and "" or ("_" .. t)))
@@ -1217,7 +1245,9 @@ function H:BugWindow(key)
   local items = {}
   for _, a in ipairs(self:All()) do items[#items + 1] = { id = a.key, label = (tostring(a.name):gsub("NerdyTeK ", "")) } end
   if f.pick then f.pick.frame:Hide() end
-  f.pick = K.Segmented(f.pickHost, 516, items, function(id) f.key = id end, "Which addon")
+  -- the choice has to SHOW: without the Select the click worked but the gold pill never moved, so it
+  -- looked like the buttons were dead (TeK, 3 Dec 2026: "i cannot click on anything")
+  f.pick = K.Segmented(f.pickHost, 516, items, function(id) f.key = id f.pick:Select(id) end, "Which addon")
   f.pick.frame:SetPoint("TOPLEFT", f.pickHost, "TOPLEFT", 0, 0)
   f.key = key or (self.spec and self.spec.key) or (items[1] and items[1].id)
   if f.key then f.pick:Select(f.key) end
@@ -1227,6 +1257,7 @@ function H:BugWindow(key)
   f.link:Hide()
   f.hint:SetText("Then copy the link it makes. Nothing is sent from the game: you send it from your browser.")
   f:Show()
+  if f.Raise then pcall(f.Raise, f) end
   f.what:SetFocus()
   return f
 end

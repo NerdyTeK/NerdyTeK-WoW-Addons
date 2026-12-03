@@ -204,6 +204,15 @@ local swinging, autoShot, channeling = false, false, false
 local CAST_WINDOW = 1.6       -- a spell's hit can land this long after the cast (travel time)
 local PROC_GAP = 0.06         -- hits this close to an explained one came from the same swing / spell
 local castAt, castUsed = -99, {}          -- your last cast, and the mobs it has already explained a hit on
+local castKey                             -- the mob you were targeting when you cast (groups: only that one)
+local swingStart = -99                    -- when you started auto-attacking / shooting
+-- IN A GROUP other players hit the same mobs all the time, so a group needs more proof than solo
+-- (Grok review, 3 Dec 2026: "prefer missing a crit over false credit"). On your own nothing changes.
+--   * your spell explains a hit only on the mob you cast it at (no AoE guess on other mobs)
+--   * a hit in the same instant as one of yours is NOT taken as your proc
+--   * a swing (yours or your pet's) must land on your weapon's rhythm: about one swing after the last one
+--     (0.8x to 1.3x the swing time), or right after you start attacking, or after a long pause
+local RHYTHM_LO, RHYTHM_HI, RESYNC, FIRST_SWING = 0.8, 1.3, 2.5, 0.8
 local petCastAt, petCastUsed = -99, {}
 local lastSwingHit, lastPetHit = {}, {}   -- per mob: when your last swing / your pet's last swing landed
 local lastExplained = {}                  -- per mob: when the last explained hit landed
@@ -251,19 +260,34 @@ end
 
 -- Can something of yours explain a hit on unit u (key k) right now? Uses the explanation up.
 -- Returns the reason, or nil.
+-- is a swing landing now on the rhythm of the last one? (solo: at least 0.75 of a swing since the last)
+local function OnBeat(last, now, speed, group, started)
+  if not last then
+    if not group then return true end
+    return started == nil or now - started <= FIRST_SWING or now - started >= speed * RESYNC
+  end
+  local gap = now - last
+  if not group then return gap >= speed * 0.75 end
+  return (gap >= speed * RHYTHM_LO and gap <= speed * RHYTHM_HI) or gap >= speed * RESYNC
+end
+C.OnBeat = OnBeat
+
 function C:Explain(u, k, now, isTarget)
-  if lastExplained[k] and now - lastExplained[k] <= PROC_GAP then return "same swing" end
-  if now - castAt <= CAST_WINDOW and not castUsed[k] then castUsed[k] = true return "your spell" end
+  local group = InGroup()
+  if not group and lastExplained[k] and now - lastExplained[k] <= PROC_GAP then return "same swing" end
+  if now - castAt <= CAST_WINDOW and not castUsed[k] and (not group or castKey == k) then
+    castUsed[k] = true return "your spell"
+  end
   if channeling and (not lastTick[k] or now - lastTick[k] >= 0.25) then lastTick[k] = now return "your channel" end
   if isTarget and swinging then
-    if not lastSwingHit[k] or now - lastSwingHit[k] >= SwingSpeed("player") * 0.75 then lastSwingHit[k] = now return "your swing" end
+    if OnBeat(lastSwingHit[k], now, SwingSpeed("player"), group, swingStart) then lastSwingHit[k] = now return "your swing" end
   end
   if isTarget and autoShot then
-    if not lastSwingHit[k] or now - lastSwingHit[k] >= ShotSpeed() * 0.75 then lastSwingHit[k] = now return "your auto shot" end
+    if OnBeat(lastSwingHit[k], now, ShotSpeed(), group, swingStart) then lastSwingHit[k] = now return "your auto shot" end
   end
   if A:Get("critPets") and Sec.Truth(UnitExists, "pet") and Sec.Truth(UnitIsUnit, "pettarget", u) then
     if now - petCastAt <= CAST_WINDOW and not petCastUsed[k] then petCastUsed[k] = true return "your pet's spell" end
-    if not lastPetHit[k] or now - lastPetHit[k] >= SwingSpeed("pet") * 0.75 then lastPetHit[k] = now return "your pet" end
+    if OnBeat(lastPetHit[k], now, SwingSpeed("pet"), group, nil) then lastPetHit[k] = now return "your pet" end
   end
   return nil
 end
@@ -338,7 +362,10 @@ end
 local function OnCast(event, unit, _, spellID)
   local u = Sec.Str(unit)
   if u == "player" then
-    if Harmful(spellID) then castAt = GetTime() castUsed = {} end
+    if Harmful(spellID) then
+      castAt = GetTime() castUsed = {}
+      castKey = Sec.Truth(UnitExists, "target") and Key("target") or nil
+    end
   elseif u == "pet" then
     petCastAt = GetTime() petCastUsed = {}
   end
@@ -525,9 +552,9 @@ function C:Apply()
   if valid and Sec.Truth(valid, "UNIT_SPELLCAST_EMPOWER_STOP") == true then
     A:On("UNIT_SPELLCAST_EMPOWER_STOP", C, OnCast)       -- evoker empowered spells, on clients that have them
   end
-  A:On("PLAYER_ENTER_COMBAT", C, function() swinging = true end)
+  A:On("PLAYER_ENTER_COMBAT", C, function() swinging = true swingStart = GetTime() end)
   A:On("PLAYER_LEAVE_COMBAT", C, function() swinging = false end)
-  A:On("START_AUTOREPEAT_SPELL", C, function() autoShot = true end)
+  A:On("START_AUTOREPEAT_SPELL", C, function() autoShot = true swingStart = GetTime() end)
   A:On("STOP_AUTOREPEAT_SPELL", C, function() autoShot = false end)
   if not A:Get("crit") then C.source = nil return end
   -- Count fights ourselves. The bug badge's "read nothing after three fights" check used to look at

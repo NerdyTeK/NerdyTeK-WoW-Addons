@@ -1,7 +1,7 @@
 ﻿NerdyTeK Alerts
 ============================================================
 
-Version 1.9.3 · made by TeK (NerdyTeK)
+Version 1.9.7 · made by TeK (NerdyTeK)
 
 For World of Warcraft: Forever only (client 1.60, interface 16001). Not made or tested for retail,
 Classic or any other version.
@@ -85,7 +85,10 @@ The settings window is a column of cards:
   Look                          Theme, alert size, the screen flash, the minimap button, Move the
                                 alerts and Reset positions.
   How the crit alert looks / How the interrupt alert looks
-      The picture behind the text, its size and strength, and the colour.
+      The picture behind the text (fifteen to choose from: Burst, Shockwave, Slash, Claw, Ring,
+      Banner, Star, Lightning, Comet, Hex, Shield, Target, the spell's own icon, your own file, or
+      nothing), its size and strength, the colour, and how it arrives (seventeen ways, from Slam and
+      Double punch to Earthquake and Breathe; the arrows step through them and show each one).
   Help and fixes                The help book, a tour, the setup again, a report to copy, status,
                                 other addons, safe mode, and reset.
 
@@ -116,6 +119,8 @@ GETTING THE CRIT NUMBER RIGHT
     proper fight.
   - Your best crit is remembered between sessions, so the button gets more accurate the more you
     play.
+  - "No size to set this from"? Some game clients hide the damage number from addons. Then every
+    crit shows an alert and the button tells you so. Nothing is broken.
 
 WHICH CASTS IT WARNS YOU ABOUT
 ------------------------------
@@ -149,17 +154,23 @@ Allow lets a silenced spell alert again. Show my list prints your list in chat.
 SOUNDS
 ------
 
-Each alert has its own sound. In the Sound card, press > to hear one and Use to keep it. The game's
-own alert sounds are in the same list.
+Each alert has its own sound. In the Sound card, press > to hear one and Use to keep it. There are
+eleven made for this addon (for crits: Snap, Boom, Heavy boom, Supernova, Thunder, Chime and Zap;
+for interrupts: Two beeps, Alert tone, Alarm and Bell) and the game's own alert sounds are in the
+same list.
 
 Using your own sound file:
 
-  1. Put the file in Interface\AddOns\NerdyTeK_Alerts\Sounds\.
-  2. It must be mono, .ogg or .mp3, and short (under about two seconds). The game will not play a
-     stereo file and gives no error, so that is the usual reason a sound is silent.
+  1. Make a folder Interface\AddOns\NerdyTeK_MySounds\ and put the file there. Updates never touch
+     that folder, so your sounds stay. (The addon's own Sounds folder works too, but an update can
+     replace it.)
+  2. .ogg is best, and short (under about two seconds). Mono always works. Some game clients play a
+     stereo file as silence with no error: if yours is silent, save it as mono. .mp3 and .wav work
+     only if your game client plays them, and Test tells you.
   3. Restart the game once: it only looks for new files when it starts.
   4. Type the file name in the box at the bottom of the list and press Test. It plays it and tells
-     you whether the game really played it. Then press Use file.
+     you whether the game really played it. Then press Use file. Once it has played it stays in the
+     sound lists, saved with your settings.
 
 PVP KILLS
 ---------
@@ -235,6 +246,8 @@ Every NerdyTeK addon uses a TeK coin on the edge of the minimap.
   - Moving the coin: drag it round the edge of the minimap.
   - Looks: eight themes shared by every NerdyTeK addon (Horde, Alliance, Forsaken, Goblin, Void,
     Forest, Frost, Graphite). Change it at the bottom of the NerdyTeK menu and every addon follows.
+  - Glass windows: a switch under the looks makes every NerdyTeK window see-through, so the game
+    shows softly behind it. Off unless you turn it on.
   - A red number on the coin means something is actually wrong. Click the coin to see what, with a
     button to copy it. No number means nothing is wrong.
 

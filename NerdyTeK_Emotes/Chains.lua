@@ -14,6 +14,34 @@ C.running = nil         -- { steps, index, name }
 
 function C:All() return A:Mine("chains") end
 
+-- 1.5.6: a few ready-made ones, so the Chains drawer is not empty and nobody has to learn a command
+-- first. Added once per character; delete any you do not want, and /tem chain presets brings them back.
+C.PRESETS = {
+  { name = "Hello",     steps = { "WAVE", "BOW", "SMILE" } },
+  { name = "Thanks",    steps = { "THANK", "BOW", "CHEER" } },
+  { name = "Party",     steps = { "CHEER", "DANCE", "LAUGH", "APPLAUD" } },
+  { name = "Victory",   steps = { "ROAR", "FLEX", "VICTORY", "CHEER" } },
+  { name = "Sorry",     steps = { "SORRY", "BOW", "SIGH" } },
+  { name = "Goodnight", steps = { "YAWN", "WAVE", "SLEEP" } },
+}
+function C:Seed(again)
+  local mark = A:Mine("chainsSeeded")
+  if mark.done and not again then return 0 end
+  mark.done = true
+  local all, added = self:All(), 0
+  for _, p in ipairs(C.PRESETS) do
+    local have = false
+    for _, c in ipairs(all) do if tostring(c.name):lower() == p.name:lower() then have = true break end end
+    if not have and #all < 12 then
+      local copy = {}
+      for i, s in ipairs(p.steps) do copy[i] = s end
+      all[#all + 1] = { name = p.name, steps = copy }
+      added = added + 1
+    end
+  end
+  return added
+end
+
 function C:Add(name, steps)
   name = tostring(name or ""):gsub("^%s+", ""):gsub("%s+$", "")
   if name == "" then return false, "give it a name first" end
@@ -85,4 +113,4 @@ function C:Run(name)
 end
 
 A:On("PLAYER_REGEN_DISABLED", C, function() C:Stop("a fight started") end)
-A:RegisterModule("chains", { Apply = function() end })
+A:RegisterModule("chains", { Apply = function() C:Seed() end })

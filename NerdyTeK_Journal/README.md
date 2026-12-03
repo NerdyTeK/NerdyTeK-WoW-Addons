@@ -1,6 +1,6 @@
 # NerdyTeK Journal
 
-**Version 1.5.3** · made by TeK (NerdyTeK)
+**Version 1.5.4** · made by TeK (NerdyTeK)
 
 > **For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail, Classic or any other version.
 
@@ -166,6 +166,8 @@ Every NerdyTeK addon uses a TeK coin on the edge of the minimap.
 - **Moving the coin:** drag it round the edge of the minimap.
 - **Looks:** eight themes shared by every NerdyTeK addon (Horde, Alliance, Forsaken, Goblin, Void,
   Forest, Frost, Graphite). Change it at the bottom of the NerdyTeK menu and every addon follows.
+- **Glass windows:** a switch under the looks makes every NerdyTeK window see-through, so the game shows
+  softly behind it. Off unless you turn it on.
 - **A red number on the coin** means something is actually wrong. Click the coin to see what, with a
   button to copy it. No number means nothing is wrong.
 

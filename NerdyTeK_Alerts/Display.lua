@@ -52,10 +52,16 @@ D.ART = {
   claw      = { label = "Claw",       file = "art_claw" },
   ring      = { label = "Ring",       file = "art_ring" },
   banner    = { label = "Banner",     file = "art_banner" },
+  star      = { label = "Star",       file = "art_star" },
+  bolt      = { label = "Lightning",  file = "art_bolt" },
+  comet     = { label = "Comet",      file = "art_comet" },
+  hex       = { label = "Hex",        file = "art_hex" },
+  shield    = { label = "Shield",     file = "art_shield" },
+  target    = { label = "Target",     file = "art_target" },
   icon      = { label = "Spell icon", file = nil, spellIcon = true },
   custom    = { label = "My own file", file = nil, custom = true },
 }
-D.ART_ORDER = { "none", "burst", "shockwave", "slash", "claw", "ring", "banner", "icon", "custom" }
+D.ART_ORDER = { "none", "burst", "shockwave", "slash", "claw", "ring", "banner", "star", "bolt", "comet", "hex", "shield", "target", "icon", "custom" }
 
 D.COLOURS = {
   gold   = { 1.00, 0.82, 0.15, label = "Gold" },
@@ -125,8 +131,65 @@ D.ANIMS = {
               local k = (t < 0.45) and (1 - t / 0.45) or 0
               return p, 1.7 - 0.7 * p, math.sin(t * 60) * 9 * k, math.cos(t * 71) * 6 * k
             end },
+  -- 3 Dec 2026: more ways in. Each one says in a few words what it does, for the picker.
+  -- (Those that keep moving while it shows answer for any t; scale from fn(1, t) is used while it shows.)
+  zoom   = { label = "Zoom", desc = "grows from tiny with a springy overshoot", inTime = 0.34,
+             fn = function(p)
+               local s = 0.2 + 0.8 * p + 0.25 * math.sin(p * math.pi) * (1 - p) * 2
+               return math.min(1, p * 2), s, 0, 0
+             end },
+  bounce = { label = "Bounce", desc = "drops in from above and bounces twice", inTime = 0.5,
+             fn = function(p)
+               local y
+               if p < 0.5 then y = 90 * (1 - p / 0.5) ^ 2
+               elseif p < 0.8 then local q = (p - 0.5) / 0.3 y = 22 * math.sin(q * math.pi)
+               else local q = (p - 0.8) / 0.2 y = 7 * math.sin(q * math.pi) end
+               return math.min(1, p * 3), 1, 0, y
+             end },
+  pulse  = { label = "Heartbeat", desc = "slams in, then beats while it shows", inTime = 0.14,
+             fn = function(p, t)
+               if p < 1 then return p, 1.7 - 0.7 * p, 0, 0 end
+               return 1, 1 + 0.06 * math.max(0, math.sin(t * 9)), 0, 0
+             end },
+  wobble = { label = "Wobble", desc = "slides in and sways side to side", inTime = 0.2,
+             fn = function(p, t)
+               local k = (t < 1.0) and (1 - t / 1.0) or 0
+               return p, 1, -160 * (1 - p) * (1 - p) + math.sin(t * 16) * 12 * k, 0
+             end },
+  float  = { label = "Float up", desc = "rises in and keeps drifting up", inTime = 0.22,
+             fn = function(p, t) return p, 1, 0, -50 * (1 - p) + 14 * t end },
+  flicker = { label = "Flicker", desc = "flickers on like a sign, then holds", inTime = 0.3,
+             fn = function(p, t)
+               if p >= 1 then return 1, 1, 0, 0 end
+               return (math.floor(t * 28) % 2 == 0) and 1 or 0.25, 1, 0, 0
+             end },
 }
-D.ANIM_ORDER = { "slam", "punch", "shake", "rise", "drop", "slide", "none" }
+-- 3 Dec 2026 (later): four more.
+D.ANIMS.slideR = { label = "Slide from the right", desc = "slides in from the right", inTime = 0.22,
+                   fn = function(p) return p, 1, 220 * (1 - p) * (1 - p), 0 end }
+D.ANIMS.twice  = { label = "Double punch", desc = "punches out twice, the second one bigger", inTime = 0.42,
+                   fn = function(p)
+                     local s
+                     if p < 0.25 then s = 0.6 + 0.5 * (p / 0.25)
+                     elseif p < 0.45 then s = 1.1 - 0.2 * ((p - 0.25) / 0.2)
+                     elseif p < 0.75 then s = 0.9 + 0.35 * ((p - 0.45) / 0.3)
+                     else s = 1.25 - 0.25 * ((p - 0.75) / 0.25) end
+                     return math.min(1, p * 4), s, 0, 0
+                   end }
+D.ANIMS.quake  = { label = "Earthquake", desc = "lands hard and rumbles for a second", inTime = 0.12,
+                   fn = function(p, t)
+                     local k = (t < 1.1) and (1 - t / 1.1) ^ 2 or 0
+                     return p, 1.5 - 0.5 * p, math.sin(t * 47) * 14 * k, math.sin(t * 61 + 1) * 10 * k
+                   end }
+D.ANIMS.breathe = { label = "Breathe", desc = "fades in softly and breathes while it shows", inTime = 0.4,
+                   fn = function(p, t)
+                     if p < 1 then return p * p, 0.92 + 0.08 * p, 0, 0 end
+                     return 1, 1 + 0.035 * math.sin(t * 3.2), 0, 0
+                   end }
+D.ANIMS.slam.desc, D.ANIMS.punch.desc, D.ANIMS.shake.desc = "comes in big and slams down", "punches out past full size and settles", "slams down and shakes"
+D.ANIMS.rise.desc, D.ANIMS.drop.desc, D.ANIMS.slide.desc = "rises up into place", "drops down into place", "slides in from the left"
+D.ANIMS.none.desc = "just appears"
+D.ANIM_ORDER = { "slam", "punch", "twice", "shake", "quake", "zoom", "bounce", "pulse", "breathe", "wobble", "rise", "float", "drop", "slide", "slideR", "flicker", "none" }
 
 function D:Anim(kind)
   return D.ANIMS[A:Get(kind .. "Anim")] or D.ANIMS.slam
@@ -360,9 +423,9 @@ local function StepCrit(a, dt)
     alpha = 1 - (t - a.hold) / 0.5
     if alpha <= 0 then Hide(a) return end
   else
-    -- a few of them keep moving after the entrance (the shake), so ask anyway
-    local _, _, sx, sy = anim.fn(1, t)
-    ox, oy = sx or 0, sy or 0
+    -- a few of them keep moving after the entrance (the shake, the heartbeat), so ask anyway
+    local _, hs, sx, sy = anim.fn(1, t)
+    scale, ox, oy = hs or 1, sx or 0, sy or 0
   end
   local beat, sx, sy = TierFx(a, t)
   a.frame:SetAlpha(alpha)
@@ -387,8 +450,8 @@ local function StepInterrupt(a, dt)
   if a.t < anim.inTime then
     alpha, scale, ox, oy = anim.fn(a.t / anim.inTime, a.t)
   else
-    local _, _, sx, sy = anim.fn(1, a.t)
-    ox, oy = sx or 0, sy or 0
+    local _, hs, sx, sy = anim.fn(1, a.t)
+    scale, ox, oy = hs or 1, sx or 0, sy or 0
   end
   D.Nudge(a, ox, oy)
   if not a.dying and a.expires and now >= a.expires then a.dying, a.dt = true, 0 end

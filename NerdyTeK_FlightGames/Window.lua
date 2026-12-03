@@ -84,6 +84,15 @@ function W:Build()
   self.homeBtn = K.Button(f, 104, 26, "All games", function() W:Back() end, nil, "All games",
     "Back to the list of games. The one you are playing stops; your best score is kept.")
   self.homeBtn:SetPoint("RIGHT", close, "LEFT", -8, 0)
+  -- three tabs on the home screens (TeK, 3 Dec 2026): Arcade, Casino, Trivia. Hidden while a game is on.
+  self.tabs = K.Segmented(f, 252, {
+    { id = "arcade", label = "Arcade", tip = "Eight quick games: Pong, Bricks, Snake and the rest." },
+    { id = "lobby", label = "Casino", tip = "Six casino games with pretend chips. Your gold is never touched." },
+    { id = "trivia", label = "Trivia", tip = "Ten questions a round: games, movies, music, or a mix." },
+  }, function(id)
+    if id == "lobby" then W:Casino() elseif id == "trivia" then W:Trivia() else W:Home() end
+  end, "Flight Games")
+  self.tabs.frame:SetPoint("RIGHT", close, "LEFT", -10, 0)
 
   -- the board
   local board = _G["NerdyTeKFlightGamesBoard"] or CreateFrame("Frame", "NerdyTeKFlightGamesBoard", f)
@@ -132,8 +141,12 @@ end
 -- the home screen: a card for every game, laid over the board
 function W:BuildArcade()
   self.cards = {}
-  self.arcade = self:BuildGrid(G.order)
+  -- the Casino has a tab of its own now, so its card is not on the Arcade as well (TeK, 3 Dec 2026)
+  local arcade = {}
+  for _, id in ipairs(G.order) do if G[id] and not G[id].lobby then arcade[#arcade + 1] = id end end
+  self.arcade = self:BuildGrid(arcade)
   self.lobby = self:BuildGrid(G.casinoOrder)
+  self.quiz = self:BuildGrid(G.triviaOrder or {})
 end
 
 -- a screen of game cards (the arcade, or the casino room). Nine or six fit three across; else four.
@@ -143,7 +156,7 @@ function W:BuildGrid(list)
   home:SetAllPoints(board)
   home:SetFrameLevel((board:GetFrameLevel() or 1) + 5)
   local n = #list
-  local cols = (n == 6 or n == 9) and 3 or 4
+  local cols = (n == 4) and 2 or ((n == 6 or n == 9) and 3 or 4)     -- four (the Trivia tab) sit two by two
   local rows = math.ceil(n / cols)
   local pad, gap = 12, 10
   -- more than two rows of games: smaller cards (picture, name and best; the rest is in the tooltip)
@@ -264,7 +277,7 @@ function W:FlightLine()
     local s = math.floor(F:Seconds())
     return string.format("On a flight path - %d:%02d in the air", math.floor(s / 60), s % 60)
   end
-  return "On the ground - it closes by itself when you land or fight"
+  return "On the ground. Closes if you fight."
 end
 
 function W:Home()
@@ -278,7 +291,29 @@ function W:Home()
   self.cover:Hide()
   self:PaintBests()
   self.lobby:Hide()
+  self.quiz:Hide()
   self.arcade:Show()
+  self.tabs.frame:Show() self.tabs:Select("arcade")
+  self.sub:SetWidth(228)        -- the tabs sit to the right of it: a long line must not run under them
+  self:Footer(true)
+end
+
+-- the Trivia tab: a mixed round and one for each subject
+function W:Trivia()
+  self:Build()
+  self:Stop()
+  E:Clear()
+  self.state, self.game, self.gameId = "trivia", nil, nil
+  self.title:SetText("Trivia")
+  self.sub:SetText("Ten questions a round. Pick a subject.")
+  self.homeBtn:Hide()
+  self.cover:Hide()
+  self:PaintBests()
+  self.arcade:Hide()
+  self.lobby:Hide()
+  self.quiz:Show()
+  self.tabs.frame:Show() self.tabs:Select("trivia")
+  self.sub:SetWidth(228)
   self:Footer(true)
 end
 
@@ -301,18 +336,20 @@ function W:Casino()
   self.state, self.game, self.gameId = "lobby", nil, nil
   self.title:SetText("Casino")
   self.sub:SetText("Pretend chips only - you have " .. A.Casino.ui.Commas(A.Casino:Get()) .. " chips")
-  self.homeBtn.label:SetText("All games")
-  self.homeBtn:Show()
+  self.homeBtn:Hide()          -- the tabs are the way back now
   self.cover:Hide()
   self:PaintBests()
   self.arcade:Hide()
+  self.quiz:Hide()
   self.lobby:Show()
+  self.tabs.frame:Show() self.tabs:Select("lobby")
+  self.sub:SetWidth(228)
   self:Footer(true)
 end
 
 -- "back": from a casino game to the casino room, from anything else to all games
 function W:Back()
-  if self.game and self.game.casino then self:Casino() else self:Home() end
+  if self.game and self.game.casino then self:Casino() elseif self.game and self.game.trivia then self:Trivia() else self:Home() end
 end
 
 -- show a game on the board, ready to go. Nothing moves until you click.
@@ -325,8 +362,11 @@ function W:Start(id)
   self.state = "ready"
   self.arcade:Hide()
   self.lobby:Hide()
-  self.homeBtn.label:SetText(g.casino and "Casino" or "All games")
-  self.backBtn.label:SetText(g.casino and "Casino" or "All games")
+  self.quiz:Hide()
+  self.tabs.frame:Hide()
+  self.sub:SetWidth(300)
+  self.homeBtn.label:SetText(g.casino and "Casino" or (g.trivia and "Trivia" or "All games"))
+  self.backBtn.label:SetText(g.casino and "Casino" or (g.trivia and "Trivia" or "All games"))
   self.homeBtn:Show()
   self.title:SetText(g.name)
   self.sub:SetText(self:FlightLine())

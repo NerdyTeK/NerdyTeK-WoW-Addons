@@ -1,6 +1,6 @@
 # NerdyTeK Emotes
 
-**Version 1.5.4** · made by TeK (NerdyTeK)
+**Version 1.6.0** · made by TeK (NerdyTeK)
 
 > **For World of Warcraft: Forever only** (client 1.60, interface 16001). Not made or tested for retail, Classic or any other version.
 
@@ -53,7 +53,8 @@ set, and shows you the wheel. You can run it again from the settings (**Run the 
 2. **Hold the key**, move the mouse towards the emote you want, and **let go**.
 
 - Letting go near the **middle** picks nothing, so you can always back out.
-- **Scroll the mouse wheel** while it is open to turn the page (more rings of emotes).
+- **Scroll the mouse wheel** while it is open to turn the page (more rings of emotes). It works wherever
+  your mouse is, one notch a page, and every page is full.
 - No key? Type `/tem wheel` and **click** a slice instead. Clicking always works.
 - It also closes with **Escape**, a click anywhere else, or by itself after ten seconds.
 - The middle shows the name of who you are targeting.
@@ -95,10 +96,24 @@ With no favourites set, the wheel fills itself from what you use most, so it is 
 
 A chain is a few emotes in a row with a pause between them, like wave, bow, smile.
 
-- **Make one:** `/tem chain add hello wave bow smile` makes a chain called *hello*.
+**Six are ready-made** the first time you log in: Hello, Thanks, Party, Victory, Sorry and Goodnight.
+They are in the **Chains** drawer of the window. Delete any you do not want; `/tem chain presets` brings
+them back.
+
+**Make your own by clicking. Nothing to type:**
+
+1. Open the window (`/tem`) and press **Make a chain**, the gold button under the list.
+2. **Click the emotes you want, in order.** While you are building, a click adds the emote to the chain
+   and does not play it. The steps are written along the bottom as you go.
+3. Type a **name** if you want one. Leave it empty and it is called Chain 1, Chain 2 and so on.
+4. Press **Save**. The window jumps to the **Chains** drawer with your new chain ready to click.
+
+**Undo** takes the last emote off. **Cancel** throws the chain away.
+
 - **Run it:** click it in the **Chains** drawer, or type `/tem chain hello`.
-- **Stop it:** the **Stop the chain** button or `/tem stop`. A chain also stops by itself when a fight starts.
-- **Delete it:** `/tem chain remove hello`.
+- **Stop it:** the **Stop** button or `/tem stop`. A chain also stops by itself when a fight starts.
+- **Delete it:** the small **x** at the end of its row, or `/tem chain remove hello`.
+- **From chat, if you prefer:** `/tem chain add hello wave bow smile` makes a chain called *hello*.
 - **The pause between steps:** **Pause in a chain** in the settings.
 
 Up to eight steps per chain and twelve chains.
@@ -150,6 +165,7 @@ Typing is optional: everything is also in the window and the settings.
 | `/tem suggest` | fill your favourites with a sensible starting set |
 | `/tem chain add <name> <a> <b> ...` | build a chain, e.g. /tem chain add hello wave bow smile |
 | `/tem chain remove <name>` | delete one |
+| `/tem chain presets` | bring the six ready-made chains back |
 | `/tem chain <name>` | run one |
 | `/tem stop` | stop a running chain |
 | `/tem e <words>` | send your own emote line, the same as /e |
@@ -178,6 +194,8 @@ Every NerdyTeK addon uses a TeK coin on the edge of the minimap.
 - **Moving the coin:** drag it round the edge of the minimap.
 - **Looks:** eight themes shared by every NerdyTeK addon (Horde, Alliance, Forsaken, Goblin, Void,
   Forest, Frost, Graphite). Change it at the bottom of the NerdyTeK menu and every addon follows.
+- **Glass windows:** a switch under the looks makes every NerdyTeK window see-through, so the game shows
+  softly behind it. Off unless you turn it on.
 - **A red number on the coin** means something is actually wrong. Click the coin to see what, with a
   button to copy it. No number means nothing is wrong.
 

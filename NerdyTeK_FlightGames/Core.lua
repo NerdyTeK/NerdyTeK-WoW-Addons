@@ -12,7 +12,7 @@
 
 local ADDON, A = ...
 A.name = ADDON
-A.version = "2.2.2"
+A.version = "2.4.1"
 NerdyTeKFlightGames = A
 
 local PREFIX = "|cffffd133NerdyTeK Flight Games|r: "
@@ -41,7 +41,7 @@ local RULES = {
   enabled = "bool", sound = "bool", sharelook = "bool", minimap = "bool",
   after = { 0, 600 }, scale = { 0.5, 2.0 },
   autoOpen = { "ask", "open", "never" },
-  game = { "pong", "bricks", "dodge", "pegs", "snake", "gryphon", "pairs", "whack",
+  game = { "pong", "bricks", "dodge", "pegs", "snake", "gryphon", "pairs", "whack", "trivia", "triviagames", "triviamovies", "triviamusic",
            "blackjack", "poker", "plinko", "roulette", "slots", "wheel" },
   difficulty = { "easy", "normal", "hard" },
   effects = "bool",
@@ -330,7 +330,7 @@ A:On("PLAYER_LOGIN", A, function()
     A.Hub:Register({
       key = "flightgames",
       name = "NerdyTeK Flight Games",
-      blurb = "Eight games for a long flight",
+      blurb = "Arcade, casino and trivia for a flight",
       open = function() A.Window:Open() end,
       setTheme = function(t) A:Set("theme", t) end,
       report = function() return A:Report(true) end,

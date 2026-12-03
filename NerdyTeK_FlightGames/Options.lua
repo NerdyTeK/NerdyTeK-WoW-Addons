@@ -244,7 +244,7 @@ function O:Register()
   t2:SetWordWrap(false)
   t2:SetPoint("LEFT", t, "LEFT", (t:GetStringWidth() or 78) + 7, 0)
   local d = K.Text(panel, K.Font("text"), COL.dim,
-    "Eight small games for a long flight path. They only appear on a taxi and close the moment you land. Type /fg.", 460)
+    "An arcade, a casino and trivia for a long flight path. They only appear on a taxi and close the moment you land. Type /fg.", 460)
   d:SetPoint("TOPLEFT", pin, "BOTTOMLEFT", 0, -14)
   local open = K.Button(panel, 240, 34, "Open NerdyTeK Flight Games", function() O:Open() end, "gold",
     "Open the settings", "Opens the settings window on top of this one.")
