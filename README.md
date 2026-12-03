@@ -63,7 +63,7 @@ Big, clear alerts for the moments that matter in a fight.
 - **Only your crits.** The game doesn't say whose hit a crit was, so a crit only counts when your spell, channel tick, swing, auto shot or pet explains it. Other players' crits on your mob are left out, for every class. Prefer to see everything? Turn on *Count every crit I see*.
 - **Interrupt warnings.** When an enemy starts a cast you can and should interrupt: the spell, the caster, a shrinking timer bar and a red pulse.
 - **PvP kills.** KILL! stamped on the screen, then DOUBLE and TRIPLE KILL if you keep going.
-- **Make it yours.** Fifteen pictures behind the alert, seventeen ways for it to arrive, and eleven sounds made for it.
+- **Make it yours.** Twelve pictures to put behind the alert (or the spell's own icon, or your own file), sixteen ways for it to arrive, and eleven sounds made for it.
 - **Your own sounds.** Pick a bundled sound, one of the game's, or drop your own `.ogg` / `.mp3` into the `Sounds` folder.
 
 <img src="docs/img/bigcrit.webp" width="49%" alt="BIG CRIT"> <img src="docs/img/killstreak.webp" width="49%" alt="TRIPLE KILL">
