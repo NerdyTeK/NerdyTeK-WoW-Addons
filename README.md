@@ -15,6 +15,8 @@
 <p align="center">Four free addons that share one look and one coin on your minimap.<br>
 Big crit and kill alerts, an emote wheel, a journal that writes your character's story, and games for long flight paths.</p>
 
+<p align="center">Also on <b>Wago</b>: <a href="https://addons.wago.io/addons/nerdytek-alerts">Alerts</a> · <a href="https://addons.wago.io/addons/nerdytek-emotes">Emotes</a> · <a href="https://addons.wago.io/addons/nerdytek-journal">Journal</a> · <a href="https://addons.wago.io/addons/nerdytek-flight-games">Flight Games</a></p>
+
 <p align="center"><b>For World of Warcraft: Forever only.</b> Not made or tested for retail, Classic or any other version.</p>
 
 <p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="#install"><b>Install</b></a> · <a href="#questions">Questions</a> · <a href="CHANGELOG.md">What's new</a> · <a href="../../issues/new/choose">Report a bug</a> · made by TeK</p>
@@ -34,7 +36,7 @@ All four share eight looks, and a **Glass windows** switch in the NerdyTeK menu 
 ## Install
 
 1. **Close the game.**
-2. **Download** a zip from [Releases](../../releases/latest) (or CurseForge) and unzip it
+2. **Download** a zip from [Releases](../../releases/latest) (or CurseForge or Wago) and unzip it
    (right-click → **Extract All**).
 3. **Move each `NerdyTeK_…` folder** into your WoW Forever folder's `_forever_\Interface\AddOns`.
    Open the folder you moved: you should see its `.toc` file straight away, not another folder with the same name.

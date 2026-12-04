@@ -1,4 +1,4 @@
-# Builds the addon zips, publishes a GitHub release and uploads each addon to CurseForge.
+# Builds the addon zips, publishes a GitHub release and uploads each addon to CurseForge and Wago.
 # Start it from the Actions tab: Release -> Run workflow (or by pushing a tag named release-...).
 # The zips are made from the folders in this repository, so the release always matches the code.
 # "What's new" is the newest entry of CHANGELOG.md. Each addon's README.md is its full guide.
@@ -112,5 +112,30 @@ jobs:
               --form-string "metadata=$meta" -F "file=@dist/$d-$v.zip" "$api/projects/$id/upload-file")
             echo "$d $v -> project $id: HTTP $code $(cat resp.txt)"
             [ "$code" = "200" ] || fail=1
+          done
+          exit $fail
+
+      # Wago Addons (addons.wago.io): same zips. Needs the repository secret WAGO_API_TOKEN (made by TeK at
+      # addons.wago.io/account/apikeys, never pasted anywhere else). Without it this step only says so.
+      - name: Upload to Wago
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+        run: |
+          if [ -z "$WAGO_API_TOKEN" ]; then echo "No WAGO_API_TOKEN secret yet: skipping Wago."; exit 0; fi
+          prev=$(gh release list --limit 2 --json tagName -q '.[1].tagName' 2>/dev/null || true)
+          had=$( [ -n "$prev" ] && gh release view "$prev" --json assets -q '.assets[].name' 2>/dev/null || true)
+          fail=0
+          for pair in NerdyTeK_Alerts:nGv9MDKx NerdyTeK_Emotes:BNBwzq6x NerdyTeK_Journal:L6JbzW6v NerdyTeK_FlightGames:Q6aqzZ6W; do
+            d=${pair%%:*}; id=${pair##*:}
+            v=$(grep -m1 '^## Version:' "$d/$d.toc" | sed 's/## Version:[[:space:]]*//' | tr -d '\r')
+            if echo "$had" | grep -qx "$d-$v.zip"; then echo "$d $v: already on Wago (same version as $prev), skipped"; continue; fi
+            meta=$(jq -nc --arg l "$v" --rawfile c dist/whatsnew.md \
+              '{label: $l, stability: "stable", changelog: $c, supported_forever_patch: "1.60.1", supported_forever_patches: ["1.60.1"]}')
+            code=$(curl -sS -o resp.txt -w '%{http_code}' -H "Authorization: Bearer $WAGO_API_TOKEN" -H "Accept: application/json" \
+              --form-string "metadata=$meta" -F "file=@dist/$d-$v.zip" "https://addons.wago.io/api/projects/$id/version")
+            echo "$d $v -> Wago $id: HTTP $code $(cat resp.txt)"
+            case "$code" in 2*) ;; *) fail=1 ;; esac
           done
           exit $fail
