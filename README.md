@@ -3,6 +3,7 @@
 <h1 align="center">NerdyTeK WoW Addons</h1>
 
 <p align="center">▶ <a href="https://youtu.be/b1dP_FlbFqk"><b>Watch the 3-minute video of everything</b></a></p>
+<p align="center">Shorts: <a href="https://youtube.com/shorts/TZqbY7hLOuY">Alerts</a> · <a href="https://youtube.com/shorts/UndzkRkZQaw">Emotes</a> · <a href="https://youtube.com/shorts/mYCQyRxg4WM">Journal</a> · <a href="https://youtube.com/shorts/UpCaUGCG5N4">Flight Games</a></p>
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/NerdyTeK/NerdyTeK-WoW-Addons?style=for-the-badge&label=latest&color=b37dff" alt="Latest release"></a>
