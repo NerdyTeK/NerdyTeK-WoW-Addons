@@ -1,0 +1,19 @@
+# Temporary: proves the WAGO_API_TOKEN upload works. Deleted right after the test.
+name: Wago test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Upload one test file to Wago (alpha)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+        run: |
+          [ -n "$WAGO_API_TOKEN" ] || { echo "no secret"; exit 1; }
+          gh release download release-2026-12-03-2023 -R ${{ github.repository }} -p 'NerdyTeK_Journal-1.5.5.zip'
+          meta=$(jq -nc '{label: "1.5.5-test", stability: "alpha", changelog: "Test upload, will be deleted.", supported_forever_patch: "1.60.1", supported_forever_patches: ["1.60.1"]}')
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -H "Authorization: Bearer $WAGO_API_TOKEN" -H "Accept: application/json" \
+            --form-string "metadata=$meta" -F "file=@NerdyTeK_Journal-1.5.5.zip" "https://addons.wago.io/api/projects/L6JbzW6v/version")
+          echo "HTTP $code $(cat resp.txt)"
+          case "$code" in 2*) ;; *) exit 1 ;; esac
