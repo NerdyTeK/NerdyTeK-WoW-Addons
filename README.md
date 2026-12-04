@@ -2,6 +2,8 @@
 
 <h1 align="center">NerdyTeK WoW Addons</h1>
 
+<p align="center">▶ <a href="https://youtu.be/b1dP_FlbFqk"><b>Watch the 3-minute video of everything</b></a></p>
+
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/NerdyTeK/NerdyTeK-WoW-Addons?style=for-the-badge&label=latest&color=b37dff" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/WoW-Forever%201.60-ffd12e?style=for-the-badge" alt="For World of Warcraft: Forever 1.60">
